@@ -3,8 +3,16 @@
   "name": "Noahpinion",
   "homepage": "https://www.noahpinion.blog/",
   "feed": "https://www.noahpinion.blog/feed",
-  "checked_at": "2026-11-30T00:04:11+00:00",
+  "checked_at": "2026-11-30T08:05:03+00:00",
   "posts": [
+    {
+      "title": "Why rabbits?",
+      "url": "https://www.noahpinion.blog/p/why-rabbits-0d2",
+      "published_at": "2026-11-30",
+      "author": "Noah Smith",
+      "description": "A repost.",
+      "published_time": "2026-11-30T01:01:33+00:00"
+    },
     {
       "title": "It’s now or never for permitting reform in Congress",
       "url": "https://www.noahpinion.blog/p/its-now-or-never-for-permitting-reform",
