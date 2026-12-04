@@ -3,8 +3,16 @@
   "name": "Noahpinion",
   "homepage": "https://www.noahpinion.blog/",
   "feed": "https://www.noahpinion.blog/feed",
-  "checked_at": "2026-12-03T17:15:24+00:00",
+  "checked_at": "2026-12-04T09:38:41+00:00",
   "posts": [
+    {
+      "title": "AI biosecurity: What can we do?",
+      "url": "https://www.noahpinion.blog/p/ai-biosecurity-what-can-we-do",
+      "published_at": "2026-12-04",
+      "author": "Noah Smith",
+      "description": "More thoughts about the scariest thing on Earth.",
+      "published_time": "2026-12-04T08:01:56+00:00"
+    },
     {
       "title": "Democrats must reject degrowth",
       "url": "https://www.noahpinion.blog/p/democrats-must-reject-degrowth",
