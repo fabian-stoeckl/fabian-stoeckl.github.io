@@ -2,7 +2,23 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const fs=require('node:fs');
-const latestFixtureDay=JSON.parse(fs.readFileSync('Privat/Pressespiegel/data/index.json','utf8')).dates[0];
+const [latestFixtureDay,olderFixtureDay]=JSON.parse(fs.readFileSync('Privat/Pressespiegel/data/index.json','utf8')).dates;
+assert.ok(latestFixtureDay&&olderFixtureDay,'Date switching needs two indexed editions');
+const fixtureArticle=(day,name)=>({
+ id:'browser-fixture-'+day+'-'+name,
+ title:'Fixture article: '+name,
+ url:'https://example.org/pressespiegel/'+day+'/'+name,
+ source:'Browser fixture',
+ published_at:day,
+ summary:'This synthetic analysis supplies stable article data for the browser checks.',
+ topic:'Browser test',
+ article_type:'analysis',
+ evidence_level:'read'
+});
+const novelCases=[
+ ['perspective-one','A source-based counterintuitive link between productive innovation and public policy.'],
+ ['perspective-two','A documented unconventional perspective on familiar economic trade-offs and institutions.']
+];
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  try{
@@ -43,23 +59,28 @@ const latestFixtureDay=JSON.parse(fs.readFileSync('Privat/Pressespiegel/data/ind
    await page.route(/\/Privat\/Pressespiegel\/data\/\d{4}-\d{2}-\d{2}\.json(?:\?.*)?$/,async route=>{
      const response=await route.fetch();
      const sample=await response.json();
+     // Exercise positive and negative cases independently of real editorial selection.
+     // Only browser-intercepted responses change; actual issue files are verified separately.
+     if(sample.date===olderFixtureDay){
+       sample.articles=[fixtureArticle(olderFixtureDay,'no-markers')];
+       await route.fulfill({response,json:sample});
+       return;
+     }
+     if(sample.date!==latestFixtureDay){
+       await route.fulfill({response,json:sample});
+       return;
+     }
+     sample.articles=[fixtureArticle(latestFixtureDay,'ordinary'),...novelCases.map(([name,reason])=>({
+       ...fixtureArticle(latestFixtureDay,name),new_perspective:reason
+     }))];
      sample.articles[0].related_article={title:'Independent follow-up',source:'Another publisher',url:'https://example.org/follow-up'};
-     // Only the latest test edition gets an injected counterposition.
-     if(sample.date===latestFixtureDay)sample.articles[0].counterposition={
+     sample.articles[0].counterposition={
        title:'Alternative study: properly designed wealth taxes can work',
        summary:'An independent original analysis argues that carefully designed wealth taxes can fund public priorities, while noting that avoidance and administrative difficulties require concrete safeguards.',
        source:'Independent Institute',kind:'Analysis',published_at:'2024-03-01',
        url:'https://evidence.example.org/independent-analysis',evidence_level:'read'
      };
      sample.preview=false; // Synthetic real-edition correction fixture.
-     // Synthetic Neues example: tested only, NEVER written to public edition.
-     // Clear real editorial selections in the in-memory fixture first: the published
-     // edition may already contain Neues items and this test must still create exactly two.
-     if(sample.date===latestFixtureDay)for(const item of sample.articles)delete item.new_perspective;
-     if(sample.date===latestFixtureDay&&sample.articles.length>=3){
-       sample.articles.at(-2).new_perspective='A source-based counterintuitive link between productive innovation and public policy.';
-       sample.articles.at(-1).new_perspective='A documented unconventional perspective on familiar economic trade-offs and institutions.';
-     }
      sample.articles[0].correction={
        corrected_at:'2026-10-29T12:00:00+01:00',
        previous_summary:'Falsche ursprüngliche Zusammenfassung',
@@ -175,12 +196,12 @@ const latestFixtureDay=JSON.parse(fs.readFileSync('Privat/Pressespiegel/data/ind
    assert.match(await general.inputValue(),/Thema interessiert/);
    await page.locator('#tab-articles').click();
    assert.equal(await page.locator('#articles').isVisible(),true);
-   const published=JSON.parse(fs.readFileSync('Privat/Pressespiegel/data/'+latestFixtureDay+'.json','utf8'));
+   const fixtureArticleCount=1+novelCases.length;
    assert.equal(await page.locator('#neues').isVisible(),true,'Neues appears only with editorial selections');
    assert.equal(await page.locator('#neues > h2').innerText(),'Neues');
    assert.equal(await page.locator('#neues article').count(),2,'Only the selected two articles appear under Neues');
-   assert.equal(await page.locator('#articles article').count(),published.articles.length,'No duplicated or lost article');
-   assert.equal(await page.locator('#articles > .lead-grid article, #articles > .article-list article').count(),published.articles.length-2,
+   assert.equal(await page.locator('#articles article').count(),fixtureArticleCount,'No duplicated or lost article');
+   assert.equal(await page.locator('#articles > .lead-grid article, #articles > .article-list article').count(),fixtureArticleCount-novelCases.length,
      'Neues items must not reappear in the ordinary article list');
    assert.equal(await page.locator('#neues article .new-perspective-rationale').count(),2);
    assert.equal(await page.locator('#neues').evaluate(el=>el.nextElementSibling.classList.contains('section-save')),true,
@@ -241,20 +262,14 @@ const latestFixtureDay=JSON.parse(fs.readFileSync('Privat/Pressespiegel/data/ind
    assert.ok(revisedRating.ratings.find(r=>r.id===correctedId)?.reason.includes('konkreten rechtlichen Einordnung'));
    assert.ok(!revisedRating.ratings.find(r=>r.id===correctedId)?.suggested_reasons?.includes(quotedReason),
      'Edited article explanation is not saved as an exact clicked template');
-   // Older genuine editions lack the optional Neues markers; no empty section.
-   const older=JSON.parse(fs.readFileSync('Privat/Pressespiegel/data/index.json','utf8')).dates.find(day=>{
-      if(day===latestFixtureDay)return false;
-      const historical=JSON.parse(fs.readFileSync('Privat/Pressespiegel/data/'+day+'.json','utf8'));
-      return historical.articles.length>0&&!historical.articles.some(a=>a.new_perspective||a.counterposition);
-    });
-    assert.ok(older,'A historical issue without Neues/counterposition markers is required for this test');
-   await page.locator('#date').selectOption(older);
+   // A short edition with no optional metadata must not render empty sections.
+   await page.locator('#date').selectOption(olderFixtureDay);
    await page.waitForFunction(date=>{
      const formatted=new Intl.DateTimeFormat('de-AT',{dateStyle:'full',timeZone:'Europe/Vienna'})
        .format(new Date(date+'T12:00:00Z'));
      return document.querySelector('#edition-meta').textContent.includes(formatted)&&!document.querySelector('#neues');
-   },older);
-   assert.equal(await page.locator('#neues').count(),0,'Historical editions without markers show no Neues section');
+   },olderFixtureDay);
+   assert.equal(await page.locator('#neues').count(),0,'An edition with one unmarked article shows no Neues section');
    assert.equal(await page.locator('#articles .article-counterposition').count(),0,
      'Historical issues without counterposition metadata show no stray alternative boxes');
    await page.locator('#date').selectOption(latestFixtureDay);
