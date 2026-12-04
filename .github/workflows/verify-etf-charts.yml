@@ -40,7 +40,8 @@ permissions:
   contents: read
 jobs:
   build-and-browser:
-    runs-on: ubuntu-latest
+    # Playwright 1.55.1 does not support Chromium on the Ubuntu 26.04 image.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1
