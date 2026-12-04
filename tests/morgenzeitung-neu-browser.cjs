@@ -2,10 +2,11 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const fs=require('node:fs');
+const {createHash}=require('node:crypto');
 const [latestFixtureDay,olderFixtureDay]=JSON.parse(fs.readFileSync('Privat/Pressespiegel/data/index.json','utf8')).dates;
 assert.ok(latestFixtureDay&&olderFixtureDay,'Date switching needs two indexed editions');
 const fixtureArticle=(day,name)=>({
- id:'browser-fixture-'+day+'-'+name,
+ id:createHash('sha256').update('browser-fixture-'+day+'-'+name).digest('hex').slice(0,16),
  title:'Fixture article: '+name,
  url:'https://example.org/pressespiegel/'+day+'/'+name,
  source:'Browser fixture',
@@ -239,7 +240,7 @@ const novelCases=[
    await group.locator('.v3-reason-choice').first().click();
    await group.locator('.personal-reason-choice').first().click();
    await page.locator('#feedback-form button[type=submit]').click();
-   await page.waitForFunction(()=>document.querySelector('#feedback-status').textContent.includes('gespeichert.'));
+   await page.waitForFunction(()=>document.querySelector('#feedback-status').textContent.includes('auf GitHub gespeichert.'));
    assert.equal(issues.length,1);
    assert.match(issues[0].body,/MORGENZEITUNG_NEU_FEEDBACK_V1/);
    const payload=JSON.parse(issues[0].body.slice(issues[0].body.indexOf('\n')+1));
