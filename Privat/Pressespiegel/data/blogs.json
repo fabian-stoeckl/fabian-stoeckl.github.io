@@ -3,8 +3,16 @@
   "name": "Noahpinion",
   "homepage": "https://www.noahpinion.blog/",
   "feed": "https://www.noahpinion.blog/feed",
-  "checked_at": "2026-12-06T11:45:08+00:00",
+  "checked_at": "2026-12-06T20:24:41+00:00",
   "posts": [
+    {
+      "title": "A requiem for Bitcoin",
+      "url": "https://www.noahpinion.blog/p/a-requiem-for-bitcoin",
+      "published_at": "2026-12-06",
+      "author": "Noah Smith",
+      "description": "It’s been a wild, stupid ride.",
+      "published_time": "2026-12-06T18:52:35+00:00"
+    },
     {
       "title": "AI biosecurity: What can we do?",
       "url": "https://www.noahpinion.blog/p/ai-biosecurity-what-can-we-do",
