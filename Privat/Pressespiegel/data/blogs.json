@@ -3,8 +3,16 @@
   "name": "Noahpinion",
   "homepage": "https://www.noahpinion.blog/",
   "feed": "https://www.noahpinion.blog/feed",
-  "checked_at": "2026-12-08T18:10:31+00:00",
+  "checked_at": "2026-12-09T03:43:11+00:00",
   "posts": [
+    {
+      "title": "America needs safe subways",
+      "url": "https://www.noahpinion.blog/p/america-needs-safe-subways",
+      "published_at": "2026-12-09",
+      "author": "Noah Smith",
+      "description": "It’s not about race, it’s about public spaces that work for everyone.",
+      "published_time": "2026-12-09T00:36:57+00:00"
+    },
     {
       "title": "A requiem for Bitcoin",
       "url": "https://www.noahpinion.blog/p/a-requiem-for-bitcoin",
