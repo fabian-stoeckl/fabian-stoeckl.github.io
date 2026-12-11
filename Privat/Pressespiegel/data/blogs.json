@@ -3,8 +3,16 @@
   "name": "Noahpinion",
   "homepage": "https://www.noahpinion.blog/",
   "feed": "https://www.noahpinion.blog/feed",
-  "checked_at": "2026-12-10T09:30:09+00:00",
+  "checked_at": "2026-12-11T05:48:45+00:00",
   "posts": [
+    {
+      "title": "Roundup #92: China, India, and more",
+      "url": "https://www.noahpinion.blog/p/roundup-92-china-india-and-more",
+      "published_at": "2026-12-10",
+      "author": "Noah Smith",
+      "description": "Health costs; Chinese manufacturing; AI and hiring; Industrial-age inequality; TikTok; Indian development; Chinese taxes; College town YIMBYism",
+      "published_time": "2026-12-10T22:43:13+00:00"
+    },
     {
       "title": "America needs safe subways",
       "url": "https://www.noahpinion.blog/p/america-needs-safe-subways",
