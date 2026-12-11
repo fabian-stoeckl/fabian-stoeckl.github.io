@@ -1,7 +1,7 @@
 <!-- website-area: {"name": "Hochzeit", "paths": ["Hochzeit/", "hochzeit/"]} -->
 # Bereichsprotokoll: Hochzeit
 
-**Stand:** 11.12.2026. **Status:** Hochzeitswebsite veröffentlicht; Abstand der Gästerückmeldung am Laptop als Entwurf in Prüfung.
+**Stand:** 11.12.2026. **Status:** Hochzeitswebsite veröffentlicht; Korrektur des Abstands der Gästerückmeldung am Laptop live.
 
 ## Geltungsbereich
 - `Hochzeit/index.html`: öffentliche Hochzeitsstartseite und Gästerückmeldung
@@ -58,7 +58,7 @@
 - Checkbox „Meine Angaben auf diesem Gerät ... merken“ entfernt und jede Speicherung von Namen/E-Mail-Angaben in `localStorage` abgeschaltet.
 - Beim ersten Öffnen der neuen Seite werden ggf. zuvor gespeicherte Formulardaten unter dem alten `localStorage`-Schlüssel gelöscht. Die bestehende Teilnahme- und Namensvalidierung bleibt aktiv, FormSubmit-Versand an Fabian und Melanie bleibt unverändert.
 
-## 11.12.2026: Gästerückmeldung bei Laptop-Fensterhöhen (Entwurf)
+## 11.12.2026: Gästerückmeldung bei Laptop-Fensterhöhen
 - In `Hochzeit/index.html` bleibt die Schaltfläche links am Einladungstext ausgerichtet. Ab 641 px Fensterbreite sitzt sie tiefer und erhält bei niedrigen Fenstern kompaktere vertikale Innenabstände, damit die Trauungszeit frei bleibt. Handyregeln, Linkziel und Formular bleiben unverändert.
 - Branch `fix/hochzeit-rsvp-laptop`; Ausgangs- und Rücknahmebasis `ad84d49c12054bed4223025e2b6aed7032577271`. Vorher- und Nachheransicht stammen aus dem gleichen lokalen Chromium-Test. Getestet: 1440 × 900, 1366 × 650, 1280 × 600, 1024 × 500, 700 × 320, 390 × 844 und 320 × 640; kein horizontaler Überlauf, der Anker öffnet das Formular, Mobilgeometrie unverändert. Kein Formularversand im Test.
-- Kontext- und Routentests lokal bestanden. Jekyll-Build über PR-CI vorgesehen (lokal fehlt Ruby). Vorschaufreigabe, Veröffentlichung und Live-Prüfung ausstehend.
+- Kontext- und Routentests lokal bestanden; Verify site (einschließlich Jekyll-Build und Browsertests) und Prepublication Gate in PR #372 erfolgreich. Die konkrete Vorschau wurde vor der Veröffentlichung freigegeben. GitHub Pages meldet die Bereitstellung des Merge-Commits `f4c87678ac0777da924279324f9333cb2a88f2e2` als erfolgreich. Live-HTML und SVG per HTTPS abgerufen und mit den geprüften Dateien verglichen; Chromium-Test mit den ausgelieferten Dateien in allen sieben Ansichten bestanden. Kein Produktiv-Formularversand.
