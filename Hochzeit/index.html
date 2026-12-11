@@ -42,6 +42,10 @@
     .footer{background:var(--wine);padding:24px 20px;text-align:center;color:#fff1e9;font-size:12px;letter-spacing:.07em}
     [hidden]{display:none!important}
     @media (min-width:1200px){.hero-title{font-size:145px}}
+    @media (min-width:641px){
+      .hero-original{width:min(100%,831px,max(320px,66svh))}
+      .cta{bottom:1.75%;min-width:min(265px,77%);padding-block:clamp(7px,1.5svh,15px)}
+    }
     @media (max-width:640px){.cta{min-width:0;left:11.5%;right:11.5%;max-width:none;bottom:3%;padding:12px 14px;font-size:12px}.form-section{padding:60px 18px 90px}.form-card{box-shadow:7px 7px 0 #f7d2af}}
     @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
   </style>
