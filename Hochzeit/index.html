@@ -34,8 +34,6 @@
     .option{display:flex;align-items:center;gap:9px;border:1px solid #cda9ae;padding:14px 16px;background:#fffaf3;cursor:pointer;flex:1 1 180px;border-radius:2px}
     .option:has(input:checked){border-color:var(--wine);background:#fce5da}.option input{accent-color:var(--wine);width:17px;height:17px}
     .guest-rows{border-top:1px solid #e9d4cf;margin-top:8px;padding-top:24px}
-    .guest-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-    .guest-heading strong{font-size:16px}.count{font-size:12px;white-space:nowrap;color:#865b69}
     .send{border:0;display:flex;justify-content:space-between;align-items:center;width:100%;background:var(--wine);color:#fff;padding:18px 21px;margin-top:13px;text-transform:uppercase;letter-spacing:.12em;font-size:14px;font-weight:700;cursor:pointer}
     .send:hover,.send:focus-visible{background:#5a0e2b}.send:active{transform:translateY(1px)}
     .helper{font-size:12px;line-height:1.6;color:#8a6472;margin:16px 0 0}.error{display:none;color:#a21c35;background:#fff0ec;padding:12px 15px;margin:0 0 18px;border-left:3px solid #a21c35;font-size:14px}.error.visible{display:block}
@@ -86,15 +84,15 @@
           </fieldset>
           <div class="guest-rows" id="guestRows">
             <div class="field">
-              <div class="guest-heading"><label for="adults">Erwachsene</label><span class="count" id="countAdults">0 Personen</span></div>
+              <label for="adults">Erwachsene</label>
               <textarea id="adults" name="Erwachsene_ab_14" maxlength="2200"></textarea>
             </div>
             <div class="field">
-              <div class="guest-heading"><label for="teenagers">Jugendliche <span class="optional">U14</span></label><span class="count" id="countTeenagers">0 Personen</span></div>
+              <label for="teenagers">Jugendliche <span class="optional">U14</span></label>
               <textarea id="teenagers" name="Jugendliche_3_bis_13" maxlength="1500"></textarea>
             </div>
             <div class="field">
-              <div class="guest-heading"><label for="children">Kinder <span class="optional">U3</span></label><span class="count" id="countChildren">0 Personen</span></div>
+              <label for="children">Kinder <span class="optional">U3</span></label>
               <textarea id="children" name="Kinder_unter_3" maxlength="1500"></textarea>
             </div>
           </div>
@@ -113,16 +111,10 @@
       const form=document.getElementById("rsvpForm");
       const guestRows=document.getElementById("guestRows");
       const error=document.getElementById("formError");
-      const names={adults:"countAdults",teenagers:"countTeenagers",children:"countChildren"};
-      const num=text=>text.split(/\r?\n/).map(s=>s.trim()).filter(Boolean).length;
       function render() {
         const yes=form.querySelector('input[name="Teilnahme"]:checked').value==="Ja";
         guestRows.hidden=!yes;
         ["adults","teenagers","children"].forEach(id=>document.getElementById(id).disabled=!yes);
-        for(const [id,output] of Object.entries(names)){
-          const n=num(document.getElementById(id).value);
-          document.getElementById(output).textContent=n===1?"1 Person":n+" Personen";
-        }
         error.classList.remove("visible");
       }
       form.addEventListener("input",render);
@@ -130,7 +122,7 @@
       render();
       form.addEventListener("submit",event=>{
         const attending=form.querySelector('input[name="Teilnahme"]:checked').value==="Ja";
-        if(attending && !["adults","teenagers","children"].some(id=>num(document.getElementById(id).value)>0)){
+        if(attending && !["adults","teenagers","children"].some(id=>document.getElementById(id).value.trim()!=="")){
           event.preventDefault();
           error.textContent="Bitte tragt mindestens eine teilnehmende Person ein.";
           error.classList.add("visible");
