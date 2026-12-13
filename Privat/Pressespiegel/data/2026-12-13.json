@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-13",
+  "researched_at": "2026-12-13T13:27:34+01:00",
+  "preview": false,
+  "editorial_note": "Kompakte Sonntagsausgabe: wichtige Entwicklungen der vergangenen Tage und zwei Vertiefungen.",
+  "headlines": [
+    {
+      "title": "Italien blockiert Reform des EU-Emissionshandels",
+      "source": "Handelsblatt",
+      "url": "https://www.handelsblatt.com/politik/international/europa-italien-blockiert-reform-des-eu-emissionshandels/100277295.html",
+      "summary": "Italien führte nach eigenen Angaben die Sperrminorität an. Die Regierung in Rom begründet ihre Ablehnung mit der Wettbewerbsfähigkeit der Industrie. Der irische Ratsvorsitz bestätigte, dass keine Einigung zustande kam. Die Reform ist damit nicht erledigt, aber der Rat hat noch kein gemeinsames Verhandlungsmandat. Der Bericht belegt nicht, welche konkrete Änderung an der Exportentlastung Italien letztlich verlangt.",
+      "published_at": "2026-12-12",
+      "article_type": "report",
+      "evidence_level": "read",
+      "event_key": "eu-ets-rat-ohne-einigung-dez-2026",
+      "id": "d26ebecf515c8fb2",
+      "region": "International"
+    },
+    {
+      "title": "Einkommensschwache Haushalte in Österreich geben fast die Hälfte für Wohnen und Essen aus",
+      "source": "Statistik Austria",
+      "url": "https://www.statistik.at/fileadmin/announcement/2026/12/20261211Konsumerhebung202425AusgabenEinkommen.pdf#page=1",
+      "summary": "Bei einkommensschwächeren Haushalten fließt knapp die Hälfte der Konsumausgaben in diese beiden Bereiche, bei der einkommensstärksten Gruppe knapp ein Drittel. Der Befund erklärt, warum sich Preissteigerungen bei Wohnen und Lebensmitteln trotz derselben allgemeinen Inflationsrate sehr unterschiedlich anfühlen können. Die Anteile beziehen sich auf die Ausgaben, nicht das Einkommen.",
+      "published_at": "2026-12-11",
+      "article_type": "report",
+      "evidence_level": "read",
+      "event_key": "at-konsumerhebung-ausgaben-einkommen-2026",
+      "id": "39dd27cd5ea4fe8a",
+      "region": "Österreich"
+    },
+    {
+      "title": "OeNB: Digitaler Euro und Annahmepflicht für Bargeld fix",
+      "source": "OeNB",
+      "url": "https://www.oenb.at/news-und-events/presse/presseaussendungen/2026/20261210.html",
+      "summary": "Rat und Parlament haben sich auf den Rechtsrahmen geeinigt. Der digitale Euro soll Bargeld ergänzen. Das Paket stärkt zugleich die Rolle von Bargeld. Die politische Einigung ist noch keine Ausgabeentscheidung: Die formelle Annahme der Texte steht aus.",
+      "published_at": "2026-12-10",
+      "article_type": "report",
+      "evidence_level": "read",
+      "event_key": "digitaler-euro-trilog-dez-2026",
+      "id": "d8a0cb41f834b738",
+      "region": "International"
+    },
+    {
+      "title": "EU backs Christmas and New Year ceasefire initiative in Ukraine war",
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/12/eu-backs-christmas-and-new-year-ceasefire-initiative-in-ukraine-war",
+      "summary": "The EU backed the initiative after the US reported progress in talks with Moscow. This is diplomatic support for a proposal, not proof the ceasefire has taken effect or that fighting has stopped.",
+      "published_at": "2026-12-12",
+      "article_type": "report",
+      "evidence_level": "teaser",
+      "event_key": "ukraine-feiertags-waffenruhe-initiative-2026",
+      "id": "66001dbc1d2e5c6f",
+      "region": "International"
+    }
+  ],
+  "articles": [
+    {
+      "title": "Höheres Pensionsalter, Sparen bei Gesundheit: Fiskalrat will ans Eingemachte ran",
+      "source": "Der Standard",
+      "url": "https://www.derstandard.at/story/3000000353480/hoeheres-pensionsalter-sparen-bei-gesundheit-fiskalrat-will-ans-eingemachte-ran",
+      "summary": "Höhere Zins-, Gesundheits- und Pensionsausgaben machen laut Fiskalrat einen beträchtlichen Teil der Konsolidierung zunichte. Eine Koppelung des Pensionsalters an die Lebenserwartung ist ein Vorschlag, kein Beschluss, und würde dem Artikel zufolge frühestens in den 2030ern greifen. Der Zeitunterschied ist entscheidend: Eine Strukturreform kann den langfristigen Ausgabenpfad verändern, ohne das Defizitziel 2028 zu retten.",
+      "published_at": "2026-12-10",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "event_key": "at-fiskalrat-dez-2026",
+      "id": "c05a3d90ec018125",
+      "topic": "Fiskalpolitik"
+    },
+    {
+      "title": "DIW erwartet weniger Wachstum für Deutschland",
+      "source": "Tagesschau",
+      "url": "https://www.tagesschau.de/wirtschaft/konjunktur/diw-prognose-steigende-inflation-wachstum-100.html",
+      "summary": "Das DIW erwartet 1,3 % reales Wachstum für 2026, dann 0,9 % für 2027 und 0,4 % für 2028. Der Bericht trennt den kurzfristigen Impuls der öffentlichen Ausgaben von der Frage, ob private Investitionen und Konsum anziehen. Wenn beides schwach bleibt und der fiskalische Impuls nachlässt, kann das Wachstum trotz des vorübergehenden Aufschwungs wieder abflachen. Das ist die Diagnose hinter der Prognose, kein bereits gemessener Effekt.",
+      "published_at": "2026-12-09",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "event_key": "de-diw-winterprognose-2026",
+      "id": "a5862e24573110cd",
+      "topic": "Konjunktur"
+    }
+  ]
+}
