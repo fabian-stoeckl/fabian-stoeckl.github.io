@@ -99,6 +99,30 @@
       "evidence_level": "read",
       "region": "International",
       "id": "49365e85532c9160"
+    },
+    {
+      "title": "Abgeordnete ebnen Weg für Impfmöglichkeit in Apotheken",
+      "source": "Parlament Österreich",
+      "url": "https://www.parlament.gv.at/aktuelles/news/Abgeordnete-ebnen-Weg-fuer-Impfmoeglichkeit-in-Apotheken",
+      "published_at": "2026-12-11",
+      "event_key": "at-apothekengesetz-impfen-nr-dez-2026",
+      "summary": "Der Nationalrat hat die gesetzliche Grundlage für bestimmte Impfungen in Apotheken beschlossen. Die Gesundheitsministerin soll per Verordnung konkretisieren, welche Impfungen möglich sind und welche Qualifikation nötig ist. Der Beschluss ist noch kein Starttermin für einzelne Apotheken.",
+      "article_type": "report",
+      "evidence_level": "read",
+      "region": "Österreich",
+      "id": "2007a99da41077f1"
+    },
+    {
+      "title": "Erschwinglicher Strom: Rat legt Standpunkt zu Netzentgelten fest",
+      "source": "Rat der EU",
+      "url": "https://www.consilium.europa.eu/de/press/press-releases/2026/12/10/affordable-electricity-council-agrees-position-on-network-charges/",
+      "published_at": "2026-12-10",
+      "event_key": "eu-netzentgelt-verordnung-ratsposition-dez-2026",
+      "summary": "Der EU-Rat hat seinen Standpunkt zur Netzentgelt-Verordnung beschlossen. Die Vorschläge setzen auf transparentere Entgelte und eine effizientere Nutzung der Netze, darunter intelligente Zähler. Das Mandat ist noch kein fertiger Rechtsakt und keine bereits wirksame Senkung der Stromrechnung.",
+      "article_type": "report",
+      "evidence_level": "read",
+      "region": "International",
+      "id": "10adb2cddcd702f0"
     }
   ],
   "articles": [
@@ -173,6 +197,30 @@
       "evidence_level": "read",
       "topic": "Steuerpolitik",
       "id": "7350caa0e8c6f20c"
+    },
+    {
+      "title": "Wozu noch Programmieren und KI studieren? Was am Jobmarkt künftig zählt",
+      "source": "Der Standard",
+      "url": "https://www.derstandard.at/story/3000000352009/wozu-noch-programmieren-und-ki-studieren-was-am-jobmarkt-kuenftig-zaehlt",
+      "published_at": "2026-12-10",
+      "event_key": "at-it-fh-ki-berufseinstieg-dez-2026",
+      "summary": "Österreichische Fachhochschulen bauen KI-Studienangebote aus, während der Berufseinstieg laut dem Beitrag schwieriger wird. Die Befragten setzen auf Systemarchitektur, Datenarbeit und die Fähigkeit, KI-Ergebnisse zu prüfen. Hagenberg lässt Studierende deshalb zunächst bewusst ohne KI programmieren, bevor sie Arbeitsschritte automatisieren.",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "topic": "Bildung und Technologie",
+      "id": "ee0eafea13d1e45b"
+    },
+    {
+      "title": "Oil Market Report - December 2026",
+      "source": "International Energy Agency",
+      "url": "https://www.iea.org/reports/oil-market-report-december-2026",
+      "published_at": "2026-12-11",
+      "event_key": "global-iea-oil-market-report-dez-2026",
+      "summary": "The IEA estimates that global oil supply fell in November. It also cut its 2027 supply forecast while still projecting a market surplus under its baseline. The distinction matters: an expected surplus does not rule out price swings if supply disruptions persist.",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "topic": "Energie und Rohstoffmärkte",
+      "id": "f9e8bdd6682ae6e2"
     }
   ]
 }
