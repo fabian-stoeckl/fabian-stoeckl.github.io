@@ -75,6 +75,30 @@
       "evidence_level": "read",
       "region": "Österreich",
       "id": "7f646c629c0c6845"
+    },
+    {
+      "title": "Prime Minister Carney deepens partnership with India across trade, security, energy, and culture",
+      "source": "Government of Canada",
+      "url": "https://www.pm.gc.ca/en/news/news-releases/2026/12/12/prime-minister-carney-deepens-partnership-india-across-trade-security",
+      "published_at": "2026-12-12",
+      "event_key": "canada-india-cepa-talks-dec-2026",
+      "summary": "Canada and India announced that they had concluded negotiations on a comprehensive economic partnership agreement. The announcement marks agreement on the negotiations, not the date when preferential tariffs take effect.",
+      "article_type": "report",
+      "evidence_level": "read",
+      "region": "International",
+      "id": "c38234f06b1c0ead"
+    },
+    {
+      "title": "Simplification: Council greenlights new laws to support growing businesses and fast-track digitalisation",
+      "source": "Council of the EU",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/11/simplification-council-greenlights-new-laws-to-support-growing-businesses-and-fast-track-digitalisation/pdf/",
+      "published_at": "2026-12-11",
+      "event_key": "eu-small-midcap-simplification-final-2026",
+      "summary": "The Council gave final approval to a package extending certain SME measures to small mid-caps. The package also supports digital documentation and simplifies some procedures. It extends specified measures rather than giving larger firms blanket access to all SME rules.",
+      "article_type": "report",
+      "evidence_level": "read",
+      "region": "International",
+      "id": "49365e85532c9160"
     }
   ],
   "articles": [
@@ -125,6 +149,30 @@
       "evidence_level": "teaser",
       "topic": "Technologie und Handel",
       "id": "f62157a8d1b2a52d"
+    },
+    {
+      "title": "Beschäftigungsquote von Ukrainern verdreifacht – aber immer noch viele Hilfeempfänger im Saarland",
+      "source": "SR / Tagesschau",
+      "url": "https://www.tagesschau.de/inland/regional/saarland/sr-beschaeftigungsquote-von-ukrainern-verdreifacht--aber-immer-noch-viele-hilfeempfaenger-im-saarland-100.html",
+      "published_at": "2026-12-13",
+      "event_key": "de-saarland-ukraine-beschaeftigungsquote-dez-2026",
+      "summary": "Im Saarland stieg der Anteil der Beschäftigten unter ukrainischen Staatsangehörigen von 15 bis 65 Jahren laut SR von rund 12 auf 34,5 Prozent. Gleichzeitig beziehen viele weiter Grundsicherung. Der regionale Befund zeigt, warum Arbeitsmarktintegration und Leistungsbezug getrennt gemessen werden sollten.",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "topic": "Arbeitsmarkt und Migration",
+      "id": "9454530fe85664d4"
+    },
+    {
+      "title": "Economic and Financial Affairs Council, 11 December 2026",
+      "source": "Council of the EU",
+      "url": "https://www.consilium.europa.eu/en/meetings/ecofin/2026/12/11/",
+      "published_at": "2026-12-11",
+      "event_key": "eu-ecofin-tax-administrative-cooperation-recast-2026",
+      "summary": "EU finance ministers agreed to streamline administrative cooperation on taxation. The recast consolidates the earlier DAC texts and aims to make exchanges between national tax authorities easier. This concerns tax administration and information exchange, not a harmonisation of tax rates.",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "topic": "Steuerpolitik",
+      "id": "7350caa0e8c6f20c"
     }
   ]
 }
