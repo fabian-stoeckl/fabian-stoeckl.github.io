@@ -2,7 +2,7 @@
   "date": "2026-12-13",
   "researched_at": "2026-12-13T13:27:34+01:00",
   "preview": false,
-  "editorial_note": "Kompakte Sonntagsausgabe: wichtige Entwicklungen der vergangenen Tage und zwei Vertiefungen.",
+  "editorial_note": "Sonntagsausgabe vom 13. Dezember 2026, im Tagesverlauf redaktionell ergänzt.",
   "headlines": [
     {
       "title": "Italien blockiert Reform des EU-Emissionshandels",
@@ -51,6 +51,30 @@
       "event_key": "ukraine-feiertags-waffenruhe-initiative-2026",
       "id": "66001dbc1d2e5c6f",
       "region": "International"
+    },
+    {
+      "title": "Nationalrat: Grünes Licht für Strompreiskrisenmechanismus, Industriestrom und Verbesserungen beim Erneuerbaren Ausbau",
+      "source": "Parlament Österreich",
+      "url": "https://www.parlament.gv.at/aktuelles/pk/jahr_2026/pk1226",
+      "published_at": "2026-12-11",
+      "event_key": "at-nationalrat-stromkrise-dez-2026",
+      "summary": "Der Nationalrat hat ein Paket mit einem Krisenmechanismus für Strompreise, Entlastungen für energieintensive Betriebe sowie Änderungen an der Erneuerbaren-Förderung verabschiedet. Die Zweidrittelmehrheit für den Krisenmechanismus kam mit den Grünen zustande. Der Beschluss ist keine Aussage darüber, dass der Mechanismus bereits aktiviert ist.",
+      "article_type": "report",
+      "evidence_level": "read",
+      "region": "Österreich",
+      "id": "af636601d4652521"
+    },
+    {
+      "title": "Fahrplanumstellung bringt neue Verbindungen",
+      "source": "ORF Kärnten",
+      "url": "https://kaernten.orf.at/stories/3383459/",
+      "published_at": "2026-12-13",
+      "event_key": "at-fahrplanwechsel-kaernten-dez-2026",
+      "summary": "Mit dem Fahrplanwechsel gibt es direkte Westbahn-Verbindungen zwischen Wien und Spittal an der Drau. Im Gitschtal kommt eine Buslinie hinzu. Der ORF-Beitrag zeigt, was sich konkret für Fahrgäste in Kärnten ändert.",
+      "article_type": "report",
+      "evidence_level": "read",
+      "region": "Österreich",
+      "id": "7f646c629c0c6845"
     }
   ],
   "articles": [
@@ -77,6 +101,30 @@
       "event_key": "de-diw-winterprognose-2026",
       "id": "a5862e24573110cd",
       "topic": "Konjunktur"
+    },
+    {
+      "title": "Ukrainischen Landwirten droht die Pleite",
+      "source": "Tagesschau",
+      "url": "https://www.tagesschau.de/ausland/europa/ukraine-getreideexporte-100.html",
+      "published_at": "2026-12-12",
+      "event_key": "ukraine-getreide-export-logistik-dez-2026",
+      "summary": "Die ARD-Reportage zeigt, warum Ausweichrouten den Ausfall der Schwarzmeerexporte nicht einfach wettmachen. Der Transport über EU-Nachbarländer ist teurer; bei niedrigen Inlandspreisen bleibt den Betrieben weniger vom Verkauf. Die EU arbeitet laut Bericht an Engpässen auf den Landrouten.",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "topic": "Welthandel und Landwirtschaft",
+      "id": "955dbaf808e941cd"
+    },
+    {
+      "title": "Niederlande laufen Sturm gegen US-Verbote für ASML",
+      "source": "Handelsblatt",
+      "url": "https://www.handelsblatt.com/politik/international/chipkonzern-niederlande-laufen-sturm-gegen-us-verbote-fuer-asml/100274770.html",
+      "published_at": "2026-12-03",
+      "event_key": "nl-asml-us-exportkontrollen-dez-2026",
+      "summary": "Der Beitrag berichtet über den Widerstand im niederländischen Parlament gegen einen US-Gesetzesvorschlag, der ASML-Lieferungen nach China weiter einschränken könnte. Dahinter steht die Frage, wie weit Washington die Exportpolitik verbündeter Länder mitbestimmen kann. Es geht um einen Vorschlag, nicht um ein bereits geltendes neues Verbot.",
+      "article_type": "analysis",
+      "evidence_level": "teaser",
+      "topic": "Technologie und Handel",
+      "id": "f62157a8d1b2a52d"
     }
   ]
 }
