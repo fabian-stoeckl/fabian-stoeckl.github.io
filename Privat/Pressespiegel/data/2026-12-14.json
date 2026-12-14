@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-14",
+  "researched_at": "2026-12-14T03:48:49.625Z",
+  "preview": false,
+  "editorial_note": "Montagsausgabe vom 14. Dezember 2026.",
+  "headlines": [
+    {
+      "title": "G20-Treffen in Miami: Hoffnung auf Wachstum, Sorge vor Eskalation",
+      "source": "Tagesschau",
+      "url": "https://www.tagesschau.de/ausland/amerika/g20-miami-perspektive-china-100.html",
+      "summary": "Xi Jinping nimmt am Gipfel in Miami teil. Die ARD beschreibt, warum der Termin trotz schwacher Weltkonjunktur kaum Raum für einen einfachen Schulterschluss lässt: Die US-chinesische Zollpause läuft laut Bericht am 10. Jänner aus. Ohne Verlängerung könnten Zölle und Exportkontrollen wieder zum Problem für Lieferketten werden.",
+      "published_at": "2026-12-14",
+      "article_type": "report",
+      "evidence_level": "read",
+      "event_key": "g20-miami-2026",
+      "region": "International",
+      "id": "be8c633b034e2be8"
+    },
+    {
+      "title": "Inflationsanpassung für Familienleistungen kommt ab 2029 wieder",
+      "source": "ORF",
+      "url": "https://on.orf.at/video/14351700/16204802/inflationsanpassung-fuer-familienleistungen-kommt-ab-2029-wieder",
+      "summary": "Familienministerin Claudia Bauer will die Familienbeihilfe und weitere Leistungen ab dem Doppelbudget 2029 wieder an die Inflation anpassen. Für das laufende Budget verweist sie auf den Sparzwang. Das ist die angekündigte Stoßrichtung, keine bereits erfolgte Erhöhung.",
+      "published_at": "2026-12-13",
+      "article_type": "report",
+      "evidence_level": "teaser",
+      "event_key": "at-familienleistungen-valorisierung-2029",
+      "region": "Österreich",
+      "id": "7c62080a7fa105d8"
+    },
+    {
+      "title": "Suche nach dem Co-Parteichef: SPD-Arbeitnehmerflügel unterstützt Heil",
+      "source": "Tagesschau",
+      "url": "https://www.tagesschau.de/inland/innenpolitik/spd-parteivorsitz-heil-100.html",
+      "summary": "Der Bundesvorstand des SPD-Arbeitnehmerflügels spricht sich für Hubertus Heil an der Seite von Manuela Schwesig aus. Mehrere SPD-Oberbürgermeister warben dagegen für Leipzigs Oberbürgermeister Burkhard Jung. Gewählt wird die Parteispitze erst auf dem Parteitag im Jänner.",
+      "published_at": "2026-12-14",
+      "article_type": "report",
+      "evidence_level": "read",
+      "event_key": "de-spd-co-vorsitz-dez-2026",
+      "region": "International",
+      "id": "faace158aafcca77"
+    },
+    {
+      "title": "Israels neue Regierung: Kommission soll 7. Oktober untersuchen",
+      "source": "Tagesschau",
+      "url": "https://www.tagesschau.de/ausland/asien/eisenkot-israel-untersuchungskommission-7-oktober-100.html",
+      "summary": "Premier Gadi Eisenkot will im Kabinett eine staatliche Untersuchungskommission einsetzen lassen. Angehörige drängen seit Langem auf eine Aufarbeitung der politischen und militärischen Verantwortung. Die Einrichtung stand zum Berichtszeitpunkt noch aus.",
+      "published_at": "2026-12-13",
+      "article_type": "report",
+      "evidence_level": "read",
+      "event_key": "israel-eisenkot-untersuchungskommission-2026",
+      "region": "International",
+      "id": "8a2c18256357a8dc"
+    },
+    {
+      "title": "Was sich mit dem Fahrplanwechsel bei der Bahn ändert",
+      "source": "Tagesschau",
+      "url": "https://www.tagesschau.de/wirtschaft/verbraucher/bahn-db-fahrplanwechsel-reisen-100.html",
+      "summary": "Der neue deutsche Fahrplan bringt weitere Auslandsverbindungen; Bauarbeiten führen zugleich zu Sperren und Umleitungen. Neu ist, dass sich DB- und FlixTrain-Teilstrecken in einem Kauf buchen lassen. Es bleiben aber getrennte Tickets, was Ansprüche bei einem verpassten Anschluss einschränken kann.",
+      "published_at": "2026-12-13",
+      "article_type": "report",
+      "evidence_level": "read",
+      "event_key": "de-bahn-fahrplanwechsel-dez-2026",
+      "region": "International",
+      "id": "1990ff60ca6f269f"
+    },
+    {
+      "title": "Erfolgreicher Start für die Wohnungsvergabe NEU",
+      "source": "Wiener Bezirksblatt",
+      "url": "https://wienerbezirksblatt.at/wohnungsvergabe-neu-erfolgreicher-start-in-wien/",
+      "summary": "Seit September wurden laut Stadt über 26.500 neue Wohn-Tickets ausgestellt und knapp 2.400 Gemeindewohnungen und geförderte Wohnungen vermittelt. Das neue Punktesystem berücksichtigt etwa Familienzuwachs oder Alleinerziehung. Für berechtigte Inhaber älterer Wohn-Tickets ist der Startbonus noch bis Jahresende möglich.",
+      "published_at": "2026-12-11",
+      "article_type": "report",
+      "evidence_level": "read",
+      "event_key": "wien-wohnungsvergabe-erstbilanz-2026",
+      "region": "Österreich",
+      "id": "8741ca25baf43e10"
+    },
+    {
+      "title": "Ausschreitungen im Libanon: Eine erbitterte Machtprobe",
+      "source": "Tagesschau",
+      "url": "https://www.tagesschau.de/ausland/asien/libanon-hisbollah-machtkampf-ausschreitungen-100.html",
+      "summary": "Die ARD ordnet die Proteste im Libanon als Machtkonflikt zwischen Regierung und Hisbollah ein. Premier Nawaf Salam pocht darauf, dass Entscheidungen über Krieg und Frieden beim Staat liegen. Der Bericht erklärt, warum weder ein rasches Nachgeben der Regierung noch eine durchsetzbare Entwaffnung absehbar ist.",
+      "published_at": "2026-12-14",
+      "article_type": "report",
+      "evidence_level": "read",
+      "event_key": "libanon-regierung-hisbollah-machtprobe-2026",
+      "region": "International",
+      "id": "49f3d47d88bef73b"
+    }
+  ],
+  "articles": [
+    {
+      "title": "Wirtschaftsministerium sagt fünf Milliarden Euro für Industrie zu",
+      "source": "Handelsblatt",
+      "url": "https://www.handelsblatt.com/politik/deutschland/klimaneutralitaet-wirtschaftsministerium-sagt-fuenf-milliarden-euro-fuer-industrie-zu/100277310.html",
+      "summary": "Für 13 Industrievorhaben sind bis zu 4,92 Milliarden Euro über CO₂-Differenzverträge vorgesehen. Gebote konkurrieren über den Zuschuss pro vermiedener Tonne CO₂. Die Obergrenze ist nicht die erwartete Auszahlung: Was der Bund tatsächlich zahlt, hängt über die 15-jährige Laufzeit unter anderem von Energie- und CO₂-Preisen ab.",
+      "published_at": "2026-12-13",
+      "article_type": "analysis",
+      "evidence_level": "teaser",
+      "event_key": "de-co2-differenzvertraege-gebote-2026",
+      "topic": "Industriepolitik",
+      "id": "c663d3848df94bfe"
+    },
+    {
+      "title": "Council recommendation allowing Portugal to deviate from the maximum growth rates of net expenditure",
+      "source": "Rat der EU",
+      "url": "https://data.consilium.europa.eu/doc/document/ST-16439-2026-INIT/en/pdf#page=5",
+      "summary": "Der Rat hat Portugals Antrag am 11. Dezember genehmigt. Die Empfehlung begrenzt die Flexibilität für förderfähige Energiesicherheitsmaßnahmen auf 0,3 Prozent des BIP im Jahr und zusammen 0,6 Prozent bis Ende 2028. Die Obergrenze von 1,5 Prozent für Verteidigung und Energie zusammen bleibt bestehen. Die Flexibilität betrifft den Nettoausgabenpfad.",
+      "published_at": "2026-12-04",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "event_key": "eu-portugal-energie-ausweichklausel-2026",
+      "topic": "EU-Fiskalpolitik",
+      "id": "b3efccdd68847430"
+    },
+    {
+      "title": "JD Vance warns CEOs that growing economic inequality will lead to US socialism",
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/us-news/2026/dec/12/jd-vance-ai-worker-benefits",
+      "summary": "Vance warnt vor politischem Widerstand, falls KI zwar die Produktivität steigert, Beschäftigte aber nicht über höhere Löhne davon profitieren. Der Beitrag zeigt, wie die US-Regierung die Verteilung der KI-Gewinne politisch diskutiert. Die Rede selbst ist kein empirischer Nachweis für die behaupteten Effekte.",
+      "published_at": "2026-12-12",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "event_key": "us-vance-ki-produktivitaet-loehne-2026",
+      "topic": "Produktivität und Verteilung",
+      "id": "2866802854b9b732"
+    },
+    {
+      "title": "Vor Dänemarks Küste startet Europas erster Kohlendioxid-Großspeicher",
+      "source": "Handelsblatt",
+      "url": "https://www.handelsblatt.com/unternehmen/industrie/industrie-vor-daenemarks-kueste-startet-europas-erster-kohlendioxid-grossspeicher/100254638.html",
+      "summary": "Lesehinweis: Der Bericht aus dem September beschreibt den Start des Projekts Greensand in der dänischen Nordsee. Flüssiges CO₂ gelangt per Schiff zu einer früheren Förderplattform und wird im Meeresboden gespeichert. Der sichtbare Artikelanfang belegt den Projektstart, aber keine Aussage zu realisierten Speichermengen oder Kosten.",
+      "published_at": "2026-09-18",
+      "article_type": "analysis",
+      "evidence_level": "teaser",
+      "event_key": "dk-greensand-kommerzieller-start-2026",
+      "topic": "CO₂-Speicherung",
+      "id": "1ca0e2822253a718"
+    }
+  ]
+}
