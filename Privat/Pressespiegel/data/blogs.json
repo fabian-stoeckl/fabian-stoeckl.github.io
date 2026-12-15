@@ -3,8 +3,16 @@
   "name": "Noahpinion",
   "homepage": "https://www.noahpinion.blog/",
   "feed": "https://www.noahpinion.blog/feed",
-  "checked_at": "2026-12-14T13:55:46+00:00",
+  "checked_at": "2026-12-15T11:58:45+00:00",
   "posts": [
+    {
+      "title": "How to Take Care of Rabbits",
+      "url": "https://www.noahpinion.blog/p/how-to-take-care-of-rabbits",
+      "published_at": "2026-12-15",
+      "author": "Noah Smith",
+      "description": "A short but definitive guide.",
+      "published_time": "2026-12-15T09:12:05+00:00"
+    },
     {
       "title": "What’s the purpose of banning Chinese cars?",
       "url": "https://www.noahpinion.blog/p/whats-the-purpose-of-banning-chinese",
