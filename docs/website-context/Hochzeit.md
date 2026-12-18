@@ -1,7 +1,7 @@
 <!-- website-area: {"name": "Hochzeit", "paths": ["Hochzeit/", "hochzeit/"]} -->
 # Bereichsprotokoll: Hochzeit
 
-**Stand:** 18.12.2026. **Entwurf:** Formspark-Umstellung in PR #385. **Status:** Hochzeitswebsite veröffentlicht; Korrektur des Abstands der Gästerückmeldung am Laptop live.
+**Stand:** 18.12.2026. **Status:** Formspark veröffentlicht, Bestätigung des zweiten Empfängers offen.
 
 ## Geltungsbereich
 - `Hochzeit/index.html`: öffentliche Hochzeitsstartseite und Gästerückmeldung
@@ -19,13 +19,12 @@
 - Rückmeldefrist: 14. Februar 2027, sichtbar im Einleitungstext.
 - Essenswahl vollständig entfernt; keine dazugehörigen Hinweise auf der Seite.
 - Keine Gastkonten, kein individueller QR-Code. Änderungswünsche: erneute Rückmeldung per Formular; jüngste Mail gilt, keine serverseitige automatische Zusammenführung. Kein automatisches Speichern auf dem Gerät: Änderungen erfordern erneutes Ausfüllen des Formulars.
-- Statische GitHub-Pages-Seite. E-Mail-Versand über FormSubmit.co, mit `_captcha=false` und bestehendem Honeypot gegen einfache Bots (Restrisiko von Spam und providerseitigen Beschränkungen): Hauptempfänger `fabian-stoeckl@hotmail.com`, Kopie (_cc) an `Melanie.Koch@hotmail.com`. Der Hauptempfänger muss das Formular einmalig aktivieren; eine erfolgreiche Zustellung an beide Adressen muss vor dem realen Einsatz getestet werden.
+- Statische GitHub-Pages-Seite. Seit PR #385 Versand über Formspark an die im Dashboard eingerichteten Empfänger. Die historischen FormSubmit-Einstellungen sind abgelöst.
 - Kein Backend und kein GitHub Token für Gäste. Website sollte von Suchmaschinen nicht indexiert werden.
 - Hochzeitsgästendaten nicht im öffentlichen GitHub-Repository ablegen.
 
-## Offene Aufgaben vor endgültigem Produktivbetrieb
-- PR-Prüfungen und responsives Layout testen, anschließend veröffentlichen und HTTPS prüfen.
-- Einmalige FormSubmit-Empfängeraktivierung, echte Testübermittlung und Prüfung des E-Mail-Eingangs durch den Nutzer.
+## Offene Aufgaben
+- Gastempfänger muss die Formspark-Mail bestätigen. Eingang dort noch nicht geprüft.
 - Änderungen am Gästefragebogen nur nach erneuter Abstimmung; Rückmeldeschluss 14.02.2027 ist bereits sichtbar.
 - Optional: geschützter Datenbestand, falls automatische geräteübergreifende Korrekturen statt aktualisierter E-Mails gewünscht werden.
 
@@ -68,6 +67,12 @@
 - Branch `fix/hochzeit-ohne-personenzaehler`; Rücknahmebasis `61c9a85205006a1a463ee9dfd5eac3263d288fb3`. Chromium-Vorschau bei Laptop- und Handybreite geprüft: leere Zusage wird abgewiesen, Zusage mit Name und Absage werden angenommen, kein echter Versand. Vorschau freigegeben; Verify site (einschließlich Build) und Prepublication Gate in PR #374 erfolgreich. GitHub Pages hat `4e056801cb64e43ab1fea6cfd2034fbe3c875981` erfolgreich bereitgestellt. Ausgeliefertes HTML per HTTPS mit dem geprüften Stand verglichen; Chromium-Test mit dem Live-HTML am Laptop und am Handy bestanden, ohne Test-Rückmeldung zu verschicken.
 
 ## 18.12.2026: Formspark für Gästerückmeldungen (Entwurf)
-- PR #385, Branch fix/hochzeit-versand-timeout, Rücknahmebasis 5924f92fb442204dfae122b31b7ba7f922980946. Live weiterhin FormSubmit. Der Entwurf in Hochzeit/index.html wechselt zu Formspark. Empfänger im Dashboard eingerichtet, Gastbestätigung ausstehend. Anbieter archiviert Antworten, kostenloses Kontingent insgesamt 250.
+- PR #385, Branch fix/hochzeit-versand-timeout, Rücknahmebasis 5924f92fb442204dfae122b31b7ba7f922980946. Vor dem Merge war FormSubmit aktiv. Der Entwurf in Hochzeit/index.html wechselt zu Formspark. Empfänger im Dashboard eingerichtet, Gastbestätigung ausstehend. Anbieter archiviert Antworten, kostenloses Kontingent insgesamt 250.
 - Formular und QR-Ziel bleiben erhalten. JSON-Versand mit Honeypot, Zeitlimit 12 Sekunden, Danke-Seite nach erfolgreicher Annahme. Bei Fehler bleiben Eingaben im offenen Formular, Wiederholung oder manueller Versand über die eigene E-Mail-App möglich.
 - Chromium mit simuliertem Versand bei 390 und 1366 px geprüft (Validierung, Zusage, Absage, Timeout, 402 bzw. 403, Erfolg). Offene Punkte: echte Zustellung, Freigabe, CI und Live-Prüfung.
+
+## 18.12.2026: Formspark veröffentlicht
+- PR #385, fix/hochzeit-versand-timeout, Hochzeit/index.html, Vorschau 7a843af nach Test freigegeben, Merge bc4df19fed6494bbcd7b1f7cd9125e267d8c1f2a. Rücknahmebasis 5924f92fb442204dfae122b31b7ba7f922980946.
+- Test vor Veröffentlichung mit synthetischen Angaben aus dem Formular über separaten HTTPS-Client wegen Zertifikatsfehler im Testbrowser. Formspark HTTP 200 und Eingang im Hauptpostfach bestätigt. Zweiter Empfänger laut letzter Prüfung unbestätigt. Restkontingent nach Test 249.
+- PR-Prüfungen, Verify site und Pages-Deployment 50352219341 erfolgreich. HTTPS-Abruf von /Hochzeit/ identisch zum freigegebenen HTML. Chromium mit ausgeliefertem HTML, SVG und Danke-Seite bei 390 und 1366 px geprüft. Anker, Validierung, Überlauf, Erhalt der Eingaben bei Timeout, Ablehnung und Weiterleitung bei Erfolg geprüft. Versand beim Nachtest simuliert, keine weitere E-Mail.
+- Nachpflege über separaten Dokumentations-PR, dessen Prüf- und Merge-Status in GitHub steht.
