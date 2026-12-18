@@ -67,14 +67,10 @@
           <h2 class="section-title" id="rsvp-title">Wir freuen uns<br>auf euch.</h2>
           <p class="intro-copy">Schön, wenn ihr unseren Tag mit uns feiert! Sagt uns bitte bis 14. Februar 2027 Bescheid, ob ihr kommt und wer euch begleitet.</p>
         </div>
-        <form class="form-card" id="rsvpForm" action="https://formsubmit.co/fabian-stoeckl@hotmail.com" method="POST" accept-charset="UTF-8">
-          <input type="hidden" name="_subject" id="mailSubject" value="Hochzeit Fabian & Melanie – Gästerückmeldung">
-          <input type="hidden" name="_cc" value="Melanie.Koch@hotmail.com">
-          <input type="hidden" name="_next" value="https://www.fabian-stoeckl.com/Hochzeit/danke.html">
-          <input type="hidden" name="_url" value="https://www.fabian-stoeckl.com/Hochzeit/">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <form class="form-card" id="rsvpForm" action="https://submit-form.com/ySqqcJ4cU" method="POST" accept-charset="UTF-8">
+          <input type="hidden" name="_email.subject" id="mailSubject" value="Hochzeit Fabian & Melanie – Gästerückmeldung">
+          <input type="hidden" name="_redirect" value="https://www.fabian-stoeckl.com/Hochzeit/danke.html">
+          <input type="text" name="_honeypot" style="display:none" tabindex="-1" autocomplete="off">
           <div class="row">
             <div class="field"><label for="contact">Dein Name *</label><input id="contact" name="Kontaktperson" type="text" maxlength="120" autocomplete="name" required></div>
             <div class="field"><label for="email">Deine E-Mail <span class="optional">(optional)</span></label><input id="email" name="Kontakt E-Mail" type="email" maxlength="180" autocomplete="email"></div>
@@ -136,12 +132,12 @@
       const originalLabel=label.textContent;
       function updateBackup(){
         const data=new FormData(form);
-        const to=new URL(form.action).pathname.slice(1);
-        const cc=data.get("_cc");
+        const to="fabian-stoeckl@hotmail.com";
+        const cc="Melanie.Koch@hotmail.com";
         const body=Array.from(data).filter(([key])=>!key.startsWith("_"))
           .map(([key,value])=>key.replaceAll("_"," ")+": "+value).join("\r\n");
         document.getElementById("mailBackup").href="mailto:"+to+"?cc="+encodeURIComponent(cc)
-          +"&subject="+encodeURIComponent(data.get("_subject"))+"&body="+encodeURIComponent(body);
+          +"&subject="+encodeURIComponent(data.get("_email.subject"))+"&body="+encodeURIComponent(body);
         document.getElementById("copyBackup").textContent=to+", "+cc+"\n\n"+body;
       }
       form.addEventListener("input",()=>{if(!fallback.hidden) updateBackup()});
@@ -158,21 +154,23 @@
           return;
         }
         const data=new FormData(form);
-        data.delete("_next");
+        data.delete("_redirect");
+        const payload=Object.fromEntries(data);
+        payload._email={subject:data.get("_email.subject")};
+        delete payload["_email.subject"];
         const controller=new AbortController();
         const timer=setTimeout(()=>controller.abort(),12000);
         const controls=Array.from(form.elements).filter(field=>!field.disabled);
         controls.forEach(field=>field.disabled=true);
         label.textContent="WIRD GESENDET … ";
         try {
-          const endpoint=new URL(form.action);
-          endpoint.pathname="/ajax"+endpoint.pathname;
-          const response=await fetch(endpoint,{method:"POST",body:data,
-            headers:{Accept:"application/json"},signal:controller.signal});
-          if(!response.ok) throw new Error("HTTP error");
+          const response=await fetch(form.action,{method:"POST",body:JSON.stringify(payload),
+            headers:{Accept:"application/json","Content-Type":"application/json"},
+            redirect:"error",signal:controller.signal});
+          if(response.status!==200) throw new Error("HTTP error");
           const result=await response.json();
-          if(result.success!==true && result.success!=="true") throw new Error("Unconfirmed");
-          location.assign(form.elements.namedItem("_next").value);
+          if(!result || typeof result!=="object" || Array.isArray(result) || result.error) throw new Error("Unconfirmed");
+          location.assign(form.elements.namedItem("_redirect").value);
         } catch {
           controls.forEach(field=>field.disabled=false);
           label.textContent=originalLabel;
