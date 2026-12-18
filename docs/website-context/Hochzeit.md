@@ -66,3 +66,7 @@
 ## 11.12.2026: Anzeigen zur Personenzahl entfernt
 - Die drei sichtbaren Personenzähler entfallen auf der Gästerückmeldung. Die Namensfelder und deren Zuordnung nach Altersgruppen, die Teilnahmeauswahl sowie die Prüfung, ob bei einer Zusage mindestens ein Name vorliegt, bleiben unverändert. Kein Eingriff in den Versand.
 - Branch `fix/hochzeit-ohne-personenzaehler`; Rücknahmebasis `61c9a85205006a1a463ee9dfd5eac3263d288fb3`. Chromium-Vorschau bei Laptop- und Handybreite geprüft: leere Zusage wird abgewiesen, Zusage mit Name und Absage werden angenommen, kein echter Versand. Vorschau freigegeben; Verify site (einschließlich Build) und Prepublication Gate in PR #374 erfolgreich. GitHub Pages hat `4e056801cb64e43ab1fea6cfd2034fbe3c875981` erfolgreich bereitgestellt. Ausgeliefertes HTML per HTTPS mit dem geprüften Stand verglichen; Chromium-Test mit dem Live-HTML am Laptop und am Handy bestanden, ohne Test-Rückmeldung zu verschicken.
+
+## 18.12.2026: Versand bei Verbindungsproblemen (Entwurf)
+- Hochzeit/index.html nutzt den FormSubmit-AJAX-Endpunkt mit 12 Sekunden Wartezeit. Nur bei bestätigter Annahme folgt die Danke-Seite. Bei fehlender Bestätigung bleiben Angaben im Formular und können erneut oder über die eigene E-Mail-App an beide Empfänger gesendet werden. Keine zusätzliche Speicherung.
+- Branch fix/hochzeit-versand-timeout, Rücknahmebasis 5924f92fb442204dfae122b31b7ba7f922980946. Freigabe, vollständige Tests, echte Zustellprüfung und Live-Kontrolle ausstehend.
