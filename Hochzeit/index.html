@@ -46,6 +46,10 @@
     }
     @media (max-width:640px){.cta{min-width:0;left:11.5%;right:11.5%;max-width:none;bottom:3%;padding:12px 14px;font-size:12px}.form-section{padding:60px 18px 90px}.form-card{box-shadow:7px 7px 0 #f7d2af}}
     @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+    .send:disabled{opacity:.7;cursor:wait}
+    #fallback{line-height:1.55;overflow-wrap:anywhere}
+    #fallback a{color:inherit;font-weight:bold}
+    #fallback[hidden]{display:none}
   </style>
 </head>
 <body>
@@ -97,6 +101,12 @@
             </div>
           </div>
           <div id="formError" class="error" role="alert"></div>
+          <div id="fallback" class="error visible" role="alert" hidden>
+            <strong>Wir konnten den Versand nicht bestätigen.</strong><br>
+            Eure Angaben sind noch da. Versucht es erneut oder
+            <a id="mailBackup">öffnet eure E-Mail-App</a> und schickt die vorbereitete Nachricht dort ab.
+            <details><summary>Adressen und Angaben zum Kopieren</summary><div style="white-space:pre-wrap" id="copyBackup"></div></details>
+          </div>
           <button type="submit" class="send">RÜCKMELDUNG ABSCHICKEN <span aria-hidden="true">↗</span></button>
           <p class="helper">Änderungen? Ihr könnt das Formular jederzeit erneut abschicken.</p>
         </form>
@@ -120,14 +130,57 @@
       form.addEventListener("input",render);
       form.addEventListener("change",render);
       render();
-      form.addEventListener("submit",event=>{
+      const fallback=document.getElementById("fallback");
+      const button=form.querySelector(".send");
+      const label=button.firstChild;
+      const originalLabel=label.textContent;
+      function updateBackup(){
+        const data=new FormData(form);
+        const to=new URL(form.action).pathname.slice(1);
+        const cc=data.get("_cc");
+        const body=Array.from(data).filter(([key])=>!key.startsWith("_"))
+          .map(([key,value])=>key.replaceAll("_"," ")+": "+value).join("\r\n");
+        document.getElementById("mailBackup").href="mailto:"+to+"?cc="+encodeURIComponent(cc)
+          +"&subject="+encodeURIComponent(data.get("_subject"))+"&body="+encodeURIComponent(body);
+        document.getElementById("copyBackup").textContent=to+", "+cc+"\n\n"+body;
+      }
+      form.addEventListener("input",()=>{if(!fallback.hidden) updateBackup()});
+      form.addEventListener("change",()=>{if(!fallback.hidden) updateBackup()});
+      form.addEventListener("submit",async event=>{
+        event.preventDefault();
+        if(button.disabled) return;
+        fallback.hidden=true;
         const attending=form.querySelector('input[name="Teilnahme"]:checked').value==="Ja";
         if(attending && !["adults","teenagers","children"].some(id=>document.getElementById(id).value.trim()!=="")){
-          event.preventDefault();
           error.textContent="Bitte tragt mindestens eine teilnehmende Person ein.";
           error.classList.add("visible");
           error.scrollIntoView({behavior:"smooth",block:"center"});
           return;
+        }
+        const data=new FormData(form);
+        data.delete("_next");
+        const controller=new AbortController();
+        const timer=setTimeout(()=>controller.abort(),12000);
+        const controls=Array.from(form.elements).filter(field=>!field.disabled);
+        controls.forEach(field=>field.disabled=true);
+        label.textContent="WIRD GESENDET … ";
+        try {
+          const endpoint=new URL(form.action);
+          endpoint.pathname="/ajax"+endpoint.pathname;
+          const response=await fetch(endpoint,{method:"POST",body:data,
+            headers:{Accept:"application/json"},signal:controller.signal});
+          if(!response.ok) throw new Error("HTTP error");
+          const result=await response.json();
+          if(result.success!==true && result.success!=="true") throw new Error("Unconfirmed");
+          location.assign(form.elements.namedItem("_next").value);
+        } catch {
+          controls.forEach(field=>field.disabled=false);
+          label.textContent=originalLabel;
+          updateBackup();
+          fallback.hidden=false;
+          fallback.scrollIntoView({block:"center"});
+        } finally {
+          clearTimeout(timer);
         }
       });
     })();
