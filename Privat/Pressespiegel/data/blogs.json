@@ -3,8 +3,16 @@
   "name": "Noahpinion",
   "homepage": "https://www.noahpinion.blog/",
   "feed": "https://www.noahpinion.blog/feed",
-  "checked_at": "2026-12-18T21:53:49+00:00",
+  "checked_at": "2026-12-19T05:00:01+00:00",
   "posts": [
+    {
+      "title": "The internet failed as a social technology",
+      "url": "https://www.noahpinion.blog/p/the-internet-failed-as-a-social-technology",
+      "published_at": "2026-12-19",
+      "author": "Noah Smith",
+      "description": "We gave a voice to the voiceless, but we didn’t like what they had to say.",
+      "published_time": "2026-12-19T01:32:00+00:00"
+    },
     {
       "title": "America, the adaptable nation",
       "url": "https://www.noahpinion.blog/p/america-the-adaptable-nation",
