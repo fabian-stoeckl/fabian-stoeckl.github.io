@@ -3,8 +3,16 @@
   "name": "Noahpinion",
   "homepage": "https://www.noahpinion.blog/",
   "feed": "https://www.noahpinion.blog/feed",
-  "checked_at": "2026-12-21T05:26:08+00:00",
+  "checked_at": "2026-12-21T14:59:15+00:00",
   "posts": [
+    {
+      "title": "The Universe has memory now",
+      "url": "https://www.noahpinion.blog/p/the-universe-has-memory-now",
+      "published_at": "2026-12-21",
+      "author": "Noah Smith",
+      "description": "Thinking about a future where less of us is lost.",
+      "published_time": "2026-12-21T05:49:57+00:00"
+    },
     {
       "title": "The internet failed as a social technology",
       "url": "https://www.noahpinion.blog/p/the-internet-failed-as-a-social-technology",
