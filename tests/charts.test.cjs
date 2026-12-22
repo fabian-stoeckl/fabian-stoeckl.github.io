@@ -61,6 +61,17 @@ const assert = require('assert');
     assert.equal(await page.locator('#performanceView canvas').count(),9);
     const issues = await page.evaluate(()=>{
       const issues=[];
+      const tickValues=[7.200000000000001,-0.000000000001,-2.6999999999999997,0,9.25];
+      const labels=['7,2 %','0 %','-2,7 %','0 %','9,25 %'];
+      for(const chart of charts){
+        if(tickValues.some((v,i)=>chart.options.scales.y.ticks.callback(v)!==labels[i]))issues.push('unformatted percentage axis');
+        if(chart.scales.y.ticks.some(t=>! /^-?[0-9.]+(?:,[0-9]{1,2})? %$/.test(t.label)))issues.push('invalid percentage tick label');
+        if(new Set(chart.scales.y.ticks.map(t=>t.label)).size!==chart.scales.y.ticks.length)issues.push('duplicate percentage labels');
+        if(chart!==Chart.getChart(document.querySelector('.fx-card canvas'))){
+          const label=chart.options.plugins.tooltip.callbacks.label({dataset:{label:'2027'},parsed:{y:7.200000000000001}});
+          if(label!=='2027: +7,20 %')issues.push('unformatted performance tooltip');
+        }
+      }
       if(document.documentElement.scrollWidth>innerWidth)issues.push('horizontal overflow');
       for(const canvas of document.querySelectorAll('#performanceView canvas')){
         const c=Chart.getChart(canvas);
@@ -119,6 +130,8 @@ const assert = require('assert');
       for(const chart of charts){
         for(const [i,d] of chart.data.datasets.entries()){
           if(d.label==='2028'&&d.data.at(-1)?.date!=='2028-06-30')issues.push('future line');
+          if(chart.options.plugins.tooltip.callbacks.label({dataset:d,parsed:{y:1234.560000000001}})!==d.label+': '+fullEuro(1234.56))issues.push('unformatted forecast tooltip');
+          if(chart.options.scales.y.ticks.callback(1234.560000000001)!==euro(1235))issues.push('unformatted forecast axis');
           if(d.isTarget&&(d.clip!==false||chart.width-chart.getDatasetMeta(i).data[0].x<7))issues.push('clipped target');
         }
       }
@@ -131,6 +144,10 @@ const assert = require('assert');
     assert.equal(await page.locator('#weightRows tr').count(),6);
     await page.locator('#longTab').click();
     assert.equal(await page.locator('#longSummary .model-metric').count(),3);
+    assert.deepEqual(await page.evaluate(()=>{
+      const c=Chart.getChart(document.querySelector('#longCanvas'));
+      return [c.options.scales.y.ticks.callback(1234.560000000001)===euro(1235),c.options.plugins.tooltip.callbacks.label({dataset:{label:'Basis'},parsed:{y:1234.560000000001}})==='Basis: '+fullEuro(1234.56),c.options.plugins.tooltip.callbacks.title([{parsed:{x:2052}}])==='31.12.2051'];
+    }),[true,true,true]);
     assert.equal(await page.locator('#longAtxSummary .model-metric').count(),3);
     assert.equal(await page.locator('#yearControls').isVisible(),false);
     assert.equal(await page.locator('#longInflation').isEnabled(),false);
