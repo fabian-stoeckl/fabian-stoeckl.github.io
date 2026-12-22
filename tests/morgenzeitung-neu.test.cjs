@@ -14,7 +14,7 @@ assert.match(page,/id="feedback-section"/);
 assert.match(page,/id="feedback" rows="4"/);
 assert.match(page,/id="tab-headlines"/);
 assert.match(page,/id="tab-articles"/);
-assert.match(page,/id="tab-blogs"/);
+assert.doesNotMatch(page,/id="tab-blogs"/);
 assert.match(page,/<title>Pressespiegel<\/title>/);
 assert.match(page,/DEIN PRESSESPIEGEL/);
 assert.match(home,/aria-label="Pressespiegel öffnen"/);
@@ -23,21 +23,9 @@ for(const removed of ['Morgenzeitung-Neu','Persoenliche-Zeitung','Pressespiegel-
 }
 assert.equal(fs.existsSync(path+'data/historisch'),false,'No unused historical files in active Pressespiegel');
 
-assert.match(page,/id="blogs" aria-label="Blogs"/);
-assert.match(page,/raw.githubusercontent.com/);
 const blogData=JSON.parse(fs.readFileSync(path+'data/blogs.json','utf8'));
 assert.ok(blogData.posts.length>=5,'RSS fallback retains five or more posts');
 assert.equal(blogData.author,'Noah Smith');
-assert.match(fs.readFileSync(path+'app.js','utf8'),/blogLastCheck/);
-assert.match(fs.readFileSync(path+'app.js','utf8'),/blogVisibleCount\+10/);
-assert.match(fs.readFileSync(path+'app.js','utf8'),/Weitere 10 Beiträge anzeigen/);
-assert.match(fs.readFileSync(path+'style.css','utf8'),/blogs-view/);
-assert.match(page,/id="blog-trash-dialog"/);
-assert.match(page,/id="blog-trash-list"/);
-assert.match(fs.readFileSync(path+'app.js','utf8'),/pressespiegel:deleted-blog-posts:v1/);
-assert.match(fs.readFileSync(path+'app.js','utf8'),/blogCrossIcon/);
-assert.match(fs.readFileSync(path+'style.css','utf8'),/place-items:center/);
-assert.match(fs.readFileSync(path+'app.js','utf8'),/blog-summary-origin/);
 assert.match(fs.readFileSync('scripts/sync_blogs.py','utf8'),/prior_summaries/);
 assert.match(fs.readFileSync(path+'rating-reasons.js','utf8'),/begruendungsvorschlaege.json/);
 assert.match(fs.readFileSync(path+'app.js','utf8'),/details.open=true/);
