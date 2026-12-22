@@ -46,14 +46,22 @@ async function run(){
    await page.locator('#forecastTab').click();
    assert.equal(await page.locator('#forecastView canvas').count(),8);
    assert.equal(await page.locator('#weightRows tr').count(),6);
-   assert.equal(await page.locator('#forecastBreakdown .model-metric').count(),2);
+   assert.equal(await page.locator('#forecastBreakdown .model-metric').count(),1);
    await page.locator('#longTab').click();
    await page.locator('#longMode').selectOption('real');
    assert.equal(await page.locator('#longSummary .model-metric').count(),3);
    assert.equal(await page.locator('#longCanvas').count(),1);
+   assert.equal(await page.locator('#longAtxSummary').count(),0);
+   assert.equal(await page.locator('#longSavingsRows tr').count(),7);
+   assert.equal(await page.locator('#longBreakdown .model-metric').count(),1);
+   assert.deepEqual(await page.locator('#longInflation option').evaluateAll(options=>options.map(o=>o.value)),['1.5','2','2.5']);
+   await page.locator('#longInflation').selectOption('2.5');
+   assert.equal(await page.locator('#longBreakdown .model-big').innerText(),await page.locator('#longSummary .model-big').nth(1).innerText());
+   await page.locator('#longInflation').selectOption('2');
    const verified=await page.evaluate(()=>{
     const p=longProjection(0,false,0),b=breakdown(totalAsset,2027,daysInYear(2027)),r=longProjection(0,false,.02);
-    return p.length===26&&Math.abs(b.start+b.paid+b.growth-b.value)<1e-6&&Math.abs(p.at(-1).value/Math.pow(1.02,25)-r.at(-1).value)<1e-6&&document.documentElement.scrollWidth<=innerWidth;
+    const lb=longBreakdown(.02);
+    return percentTick(7.200000000000001)==='7,2 %'&&Math.abs(lb.start+lb.paid+lb.growth-lb.value)<1e-6&&p.length===26&&Math.abs(b.start+b.paid+b.growth-b.value)<1e-6&&Math.abs(p.at(-1).value/Math.pow(1.02,25)-r.at(-1).value)<1e-6&&document.documentElement.scrollWidth<=innerWidth;
    });
    assert.ok(verified,'Modellrechnung oder Layout fehlerhaft');
    assert.deepEqual(errors,[]);

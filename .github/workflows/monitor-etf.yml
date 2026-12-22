@@ -7,6 +7,8 @@ on:
     branches: [main]
     paths:
       - .github/workflows/monitor-etf.yml
+      - scripts/monitor-etf.cjs
+      - Privat/ETFs/index.html
 permissions:
   contents: read
   issues: write
