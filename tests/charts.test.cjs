@@ -148,7 +148,7 @@ const assert = require('assert');
       const c=Chart.getChart(document.querySelector('#longCanvas'));
       return [c.options.scales.y.ticks.callback(1234.560000000001)===euro(1235),c.options.plugins.tooltip.callbacks.label({dataset:{label:'Basis'},parsed:{y:1234.560000000001}})==='Basis: '+fullEuro(1234.56),c.options.plugins.tooltip.callbacks.title([{parsed:{x:2052}}])==='31.12.2051'];
     }),[true,true,true]);
-    assert.equal(await page.locator('#longAtxSummary .model-metric').count(),3);
+    assert.equal(await page.locator('#longAtxSummary').count(),0);
     assert.equal(await page.locator('#yearControls').isVisible(),false);
     assert.equal(await page.locator('#longInflation').isEnabled(),false);
     const nominal=await page.locator('#longSummary .model-big').nth(1).innerText();

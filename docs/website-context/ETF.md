@@ -124,3 +124,5 @@ Quelle: ältere Chats insbesondere 02.–07.10.2026 über Personal Context; tech
 - Auftrag: Prozentachsen und Tooltips in allen drei ETF-Ansichten überprüfen, Rundungsartefakte wie 7.200000000000001% beseitigen; Veröffentlichung nach Tests ausdrücklich freigegeben. Keine Änderung der Berechnungen, Bestände, Sparraten, Daten oder des Designs.
 - Prozentachsen auf bis zu zwei Nachkommastellen begrenzen, deutsches Zahlenformat und Leerzeichen vor Prozentzeichen; Prozent-Performance mit zwei Dezimalstellen. Euro-Formatierung bleibt unverändert. Browser-Regression prüft Achsen, tatsächliche Ticks und Tooltip-Callbacks über alle drei Ansichten, inklusive typischer Gleitkommafehler und negativer Null.
 - Dateien: `Privat/ETFs/index.html`, `tests/charts.test.cjs`, dieses Protokoll. Rücknahmebasis: `4d5c42e19295d6ab74f3e5005fe840e0b74a7a0e`. Tests, Vorschau, Deployment und Live-Kontrolle werden nach Durchführung dokumentiert.
+
+- Ergänzender Nutzerwunsch: separate ATX-Langfrist-Szenario-Karten vollständig aus drittem Reiter entfernen. ATX-Jahresperformance und ATX-Depot-Prognose bleiben separat unverändert; Modellberechnungsfunktionen und Daten bleiben erhalten.

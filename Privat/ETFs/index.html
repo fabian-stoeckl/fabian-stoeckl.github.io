@@ -92,7 +92,6 @@ a:hover{color:var(--accent)}
 <div class="long-controls"><label>Wertdarstellung<select id="longMode"><option value="nominal">Nominal in Euro</option><option value="real">Inflationsbereinigt (Euro 2027)</option></select></label><label>Inflation p.a. (%)<input id="longInflation" type="number" min="0" max="10" step="0.5" value="2"></label></div>
 <p class="group-note" style="margin:0 0 12px">Pessimistisch: je ETF −3 Prozentpunkte zur Basisannahme. Optimistisch: je ETF +3 Prozentpunkte. Einzahlungen bleiben nominal konstant; keine persönlichen Steuern, keine Umschichtung. Szenarien sind illustrative Modellannahmen, keine Wahrscheinlichkeiten oder Garantien.</p>
 <div id="longSummary" class="long-summary"></div><div class="chart long-chart"><canvas id="longCanvas"></canvas></div></div></section>
-<section class="separate" aria-labelledby="longAtxTitle"><h2 id="longAtxTitle" class="group-title">Separat · ATX</h2><p class="group-note">Ohne regelmäßige Einzahlungen. Modellannahme 6 % p.a. (Szenarien 3 % / 6 % / 9 %).</p><div id="longAtxSummary" class="long-summary"></div></section>
 </div></main>
 <script>
 let payload,charts=[];
@@ -404,14 +403,14 @@ function renderLong(){
  document.getElementById("longStartNote").textContent=(startValuesAreDemo?"Fiktive Startwerte bis zum Depot-Screenshot. ":"Bestätigte Startwerte vom 01.01.2027. ")+"Modellrechnung ab 01.01.2027 mit denselben fondsbezogenen Renditen und monatlichen Sparraten wie die Depot-Prognose.";
  const label=mode==="real"?"Kaufkraft in Euro 2027":"Nominaler Wert in Euro";
  const series=scenarios.map(sc=>({...sc,points:longProjection(sc.offset,false,inflation)}));
- function cards(data,atx=false){
+ function cards(data){
   return data.map(sc=>{
-   const last=sc.points.at(-1),rate=(atx?.06:totalAsset.rate)+sc.offset;
-   return '<div class="model-metric" style="--scenario:'+sc.color+'"><h3>'+sc.name+'</h3><div class="meta">'+decimalPct(rate*100)+' p.a. '+(atx?"":"· Sparraten-gewichtet")+'</div><div class="model-big">'+euro(last.value)+'</div><div class="meta">'+label+' am 31.12.2051'+(mode==="real"?" · nominal "+euro(last.nominal):"")+'</div></div>';
+   const last=sc.points.at(-1),rate=totalAsset.rate+sc.offset;
+   return '<div class="model-metric" style="--scenario:'+sc.color+'"><h3>'+sc.name+'</h3><div class="meta">'+decimalPct(rate*100)+' p.a. · Sparraten-gewichtet'+'</div><div class="model-big">'+euro(last.value)+'</div><div class="meta">'+label+' am 31.12.2051'+(mode==="real"?" · nominal "+euro(last.nominal):"")+'</div></div>';
   }).join("");
  }
  document.getElementById("longSummary").innerHTML=cards(series);
- document.getElementById("longAtxSummary").innerHTML=cards(scenarios.map(sc=>({...sc,points:longProjection(sc.offset,true,inflation)})),true);
+
  charts.push(new Chart(document.getElementById("longCanvas"),{type:"line",data:{datasets:series.map(sc=>({label:sc.name,data:sc.points.map(p=>({x:p.year,y:p.value})),borderColor:sc.color,backgroundColor:sc.color,pointRadius:0,pointHoverRadius:4,borderWidth:2,tension:0}))},options:{responsive:true,maintainAspectRatio:false,animation:false,layout:{padding:{right:9,top:8}},interaction:{mode:"index",intersect:false},plugins:{legend:{display:true},tooltip:{callbacks:{title(items){const y=items[0]?.parsed.x;return y===2027?"01.01.2027":"31.12."+(y-1)},label(ctx){return ctx.dataset.label+": "+fullEuro(ctx.parsed.y)}}}},scales:{x:{type:"linear",min:2027,max:2052,ticks:{stepSize:5,callback:v=>String(v)},title:{display:true,text:"Jahresbeginn (Endwert des Vorjahres)"}},y:{beginAtZero:true,ticks:{callback:v=>euro(v)},title:{display:true,text:label}}}}}));
 }
 function renderForecast(){document.getElementById("forecastStartNote").textContent=startValuesAreDemo?"Die Startwerte sind fiktiv, bis die tatsächlichen Depotwerte zum 01.01.2027 vorliegen.":"Startwerte: bestätigte Depotwerte vom 01.01.2027.";clearCharts();["forecastGrid","forecastPortfolioGrid","forecastExtraGrid"].forEach(id=>document.getElementById(id).innerHTML="");const chosen=selected();[...assets,totalAsset,assetConfig.at(-1)].forEach(a=>chartAsset(a,chosen));renderBreakdown();}
