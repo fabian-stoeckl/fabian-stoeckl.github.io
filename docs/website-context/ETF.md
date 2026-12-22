@@ -161,3 +161,8 @@ Quelle: ältere Chats insbesondere 02.–07.10.2026 über Personal Context; tech
 
 - [PR #400](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/400), geprüfter Stand 8872f6d5e0ac65e522b62fb7fea263f1d39bead1, Merge 8cfbff75326b7c791b6dd9dc8bc2fe4dc4bd7cde. Freigabe zur Umsetzung erteilt. Lokale Modell-, Kontext- und Routentests, drei Ansichten auf sechs Breiten mit Testdaten einschließlich Vorstart und Abruffehler sowie Desktop- und Mobilvorschau erfolgreich. [Build und Browserprüfung](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51093869177) und Pressespiegel gate erfolgreich.
 - [Pages](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51094213330), [Live-Monitor](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51094216091) mit automatisiertem Browser auf der Produktionsseite bei 390 und 1440 px sowie Verify site auf main erfolgreich. Keine manuelle Prüfung auf physischem Gerät. Nominale Jahresannahmen mit fiktiven Startwerten 7,60 % (2027) und 7,87 % (2051), geldgewichtet 7,73 % p.a. Echte Startwerte weiterhin ausstehend.
+
+## 22.12.2026 – Separate Zukunftsvorschau (freigegebener Entwurf)
+
+- Auf Wunsch alle Ansichten mit simulierten Zukunftswerten ab 2027 zeigen. Branch etf-future-preview, Basis 16e05a69ef92099c88f0222a77ccf08c140c8352. Nur mit ?demo=1 gilt der simulierte Stichtag 30.06.2028. Kennzeichnung und Ausstieg in jeder Ansicht, deterministische Beispielkurse ohne Abruf oder Speicherung. Normaler Einstieg, Datenbestand und Modell unverändert.
+- Dashboard-HTML und Browserprüfung einschließlich Rückkehr zur regulären Ansicht. Tests und Live-Prüfung ausstehend.
