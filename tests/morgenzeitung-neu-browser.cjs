@@ -179,23 +179,13 @@ const novelCases=[
    assert.equal(await page.locator('#blogs .blog-entry h3 a').first().getAttribute('href'),firstBlogUrl,'Restored post returns to original order on reload');
 
    await page.locator('#tab-headlines').click();
-   assert.ok(await page.locator('.feedback-suggestions button').count()>=4);
-   await page.waitForSelector('#feedback-form .feedback-suggestions-private button');
-   assert.equal(await page.locator('#feedback-form .feedback-suggestions-private button').count(),2,
-     'Two adaptive templates from the mocked private config are displayed');
-   const suggestion=await page.locator('.feedback-suggestions button').first().innerText();
-   await page.locator('.feedback-suggestions button').first().click();
    const general=page.locator('#feedback');
-   const privateChoice=page.locator('#feedback-form .feedback-suggestions-private button').first();
-   const adaptiveText=await privateChoice.innerText();
-   await privateChoice.click();
-   assert.ok((await general.inputValue()).includes(adaptiveText));
-   await general.fill((await general.inputValue()).replace(adaptiveText,
-     adaptiveText+' Dafür wünsche ich mir eine konkrete Vergleichszahl.')
-     +'\nFreie eigene Begründung zur Artikelwahl.');
-   assert.match(await general.inputValue(),/Vergleichszahl/);
-   assert.match(await general.inputValue(),/Thema interessiert/);
+   const freeComment='Freie eigene Begründung zur Artikelwahl.';
+   assert.equal(await page.locator('#feedback-form .feedback-suggestions').count(),0);
+   await general.fill(freeComment);
    await page.locator('#tab-articles').click();
+   assert.equal(await page.locator('#feedback-form .feedback-suggestions').count(),0);
+   assert.equal(await general.inputValue(),freeComment);
    assert.equal(await page.locator('#articles').isVisible(),true);
    const fixtureArticleCount=1+novelCases.length;
    assert.equal(await page.locator('#neues').isVisible(),true,'Neues appears only with editorial selections');
@@ -244,12 +234,11 @@ const novelCases=[
    assert.equal(issues.length,1);
    assert.match(issues[0].body,/MORGENZEITUNG_NEU_FEEDBACK_V1/);
    const payload=JSON.parse(issues[0].body.slice(issues[0].body.indexOf('\n')+1));
-   assert.ok(payload.ratings.length>=1&&payload.comment.includes('Thema interessiert'));
+   assert.ok(payload.ratings.length>=1&&payload.comment.includes(freeComment));
    assert.ok(payload.ratings.some(r=>r.id===correctedId),'Correction retains same article rating identity');
    assert.ok(payload.ratings.some(r=>r.id===firstNovelId&&r.section==='Vertiefungen'&&r.rating==='Teilweise relevant'),
      'Neues feedback must persist under original article ID and same Vertiefungen section');
-   assert.deepEqual(payload.comment_suggestions,[suggestion]);
-   assert.ok(payload.comment.includes('Freie eigene Begründung zur Artikelwahl.'));
+   assert.ok(!('comment_suggestions' in payload));
    assert.ok(payload.ratings.some(r=>r.suggested_reasons?.includes('Zu juristisch für ein Randthema')));
    // A selected article template edited substantially is no longer tagged as
    // an exact template line. The authored addition remains in the issue.
@@ -291,19 +280,20 @@ const novelCases=[
 
    await page.waitForSelector('#preference-comment-form .feedback-suggestions-private button');
    assert.equal(await page.locator('#preference-comment-form .feedback-suggestions-private button').count(),2,
-     'Authenticated user sees private personal suggestions also on preferences page');
+     'Authenticated user sees private personal suggestions on preferences page');
    const prefSuggestion=await page.locator('.feedback-suggestions button').first().innerText();
    await page.locator('.feedback-suggestions button').first().click();
    const prefPrivate=page.locator('#preference-comment-form .feedback-suggestions-private button').first();
+   const adaptiveText=await prefPrivate.innerText();
    await prefPrivate.click();
    const pref=page.locator('#preference-comment');
    await pref.fill((await pref.inputValue())+'\nEigenständiger Hinweis von der Präferenzseite.');
    await page.locator('#preference-comment-form button[type=submit]').click();
    await page.waitForFunction(()=>document.querySelector('#preference-comment-status').textContent.startsWith('Gespeichert.'));
    const revised=JSON.parse(issues[0].body.slice(issues[0].body.indexOf('\n')+1));
-   assert.deepEqual(revised.comment_suggestions,[suggestion,adaptiveText],
+   assert.deepEqual(revised.comment_suggestions,[prefSuggestion,adaptiveText],
      'Private suggestion click is tagged but independently written line remains untagged');
-   assert.equal(prefSuggestion,suggestion);
+   assert.ok(revised.comment.includes(freeComment));
    assert.ok(revised.comment.includes('Eigenständiger Hinweis von der Präferenzseite.'));
    await page.evaluate(async()=>{
      DirectFeedback.clearToken();
