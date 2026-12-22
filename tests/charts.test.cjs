@@ -147,6 +147,7 @@ const assert = require('assert');
     assert.equal(await page.locator('#weightRows tr').count(),6);
     await page.locator('#longTab').click();
     assert.equal(await page.locator('#longSummary .model-metric').count(),3);
+    assert.deepEqual(await page.locator('#longSummary .model-metric > .meta:first-of-type').allTextContents(),['4,52 % p.a. · Durchschnitt gemäß Sparplan','7,52 % p.a. · Durchschnitt gemäß Sparplan','10,52 % p.a. · Durchschnitt gemäß Sparplan']);
     assert.deepEqual(await page.evaluate(()=>{
       const c=Chart.getChart(document.querySelector('#longCanvas'));
       return [c.options.scales.y.ticks.callback(1234.560000000001)===euro(1235),c.options.plugins.tooltip.callbacks.label({dataset:{label:'Basis'},parsed:{y:1234.560000000001}})==='Basis: '+fullEuro(1234.56),c.options.plugins.tooltip.callbacks.title([{parsed:{x:2052}}])==='31.12.2051'];

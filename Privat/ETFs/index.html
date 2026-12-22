@@ -416,7 +416,7 @@ function renderLong(){
  function cards(data){
   return data.map(sc=>{
    const last=sc.points.at(-1),rate=totalAsset.rate+sc.offset;
-   return '<div class="model-metric" style="--scenario:'+sc.color+'"><h3>'+sc.name+'</h3><div class="meta">'+(rate*100).toLocaleString('de-AT',{minimumFractionDigits:2,maximumFractionDigits:2})+' p.a. · Durchschnitt gemäß Sparplan'+'</div><div class="model-big">'+euro(last.value)+'</div><div class="meta">'+label+' am 31.12.2051'+(mode==="real"?" · nominal "+euro(last.nominal):"")+'</div></div>';
+   return '<div class="model-metric" style="--scenario:'+sc.color+'"><h3>'+sc.name+'</h3><div class="meta">'+(rate*100).toLocaleString('de-AT',{minimumFractionDigits:2,maximumFractionDigits:2})+' % p.a. · Durchschnitt gemäß Sparplan'+'</div><div class="model-big">'+euro(last.value)+'</div><div class="meta">'+label+' am 31.12.2051'+(mode==="real"?" · nominal "+euro(last.nominal):"")+'</div></div>';
   }).join("");
  }
  document.getElementById("longSummary").innerHTML=cards(series);
