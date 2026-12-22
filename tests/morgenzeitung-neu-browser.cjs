@@ -90,95 +90,15 @@ const novelCases=[
      };
      await route.fulfill({response,json:sample});
    });
-   await page.route('https://raw.githubusercontent.com/**/blogs-live/**',async route=>{
-     const payload=JSON.parse(fs.readFileSync('Privat/Pressespiegel/data/blogs.json','utf8'));
-     // Simulate a retained RSS archive with 28 posts, including guest authors.
-     payload.posts=payload.posts.slice(0,5);
-     // Test-only 108-word fixture, never published.
-     const fixtureText=Array.from({length:12},
-       ()=> 'The article examines economic mechanisms and describes practical tradeoffs.'
-     ).join(' ');
-     payload.posts[0].summary_text=fixtureText;
-     payload.posts[0].summary_source='article';
-     payload.posts[0].summary_language='en';
-     payload.posts[0].summary_access='visible_text_only';
-     payload.posts[0].summary_generated_at='2026-11-06T12:00:00+01:00';
-     payload.posts[0].summary_evidence_url=payload.posts[0].url;
-     for(let n=5;n<28;n++)payload.posts.push({
-       title:'Older Noahpinion entry '+n,
-       url:'https://www.noahpinion.blog/p/test-archive-'+n,
-       published_at:'2026-10-20',
-       author:n%2?'Guest Contributor':'Noah Smith',
-       description:'Feed summary for item '+n
-     });
-     await route.fulfill({status:200,json:payload});
-   });
    const root=(process.env.PREVIEW_URL||'http://127.0.0.1:8766')+'/Privat/Pressespiegel/';
    await page.goto(root);
    await page.waitForSelector('#feedback-section:not([hidden])');
    assert.equal(await page.locator('.value-proposition').count(),0,'Classic reader has no promotional introduction');
    assert.doesNotMatch(await page.locator('#publication-status').innerText(),/Archivierte Beispielausgabe|keine neue Recherche|kein Nachweis für das neue Lernkonzept/);
    assert.equal(await page.locator('#feedback').isVisible(),true,'Open feedback is always visible');
-   await page.locator('#tab-blogs').click();
-   await page.waitForSelector('#blogs .blog-entry');
-   assert.equal(await page.locator('#blogs .blog-entry').count(),5);
-   assert.match(await page.locator('#blogs .blog-entry').first().locator('.blog-description').innerText(),
-     /economic mechanisms/,'Article-checked English summary is displayed');
-   assert.equal(await page.locator('#blogs .blog-entry').first().locator('.blog-summary').getAttribute('lang'),'en');
-   assert.match(await page.locator('#blogs .blog-entry').first().locator('.blog-summary-origin').innerText(),/Redaktionelle Zusammenfassung/);
-   assert.match(await page.locator('#blogs .blog-entry').nth(1).locator('.blog-summary-origin').innerText(),/RSS-Auszug/);
-   assert.equal(await page.locator('#blogs .blog-entry').nth(1).locator('.blog-summary').count(),0,
-     'Unverified RSS excerpt must not be called article summary');
-   const firstBlogUrl=await page.locator('#blogs .blog-entry h3 a').first().getAttribute('href');
-   const cross=page.locator('#blogs .blog-delete').first();
-   assert.equal(await cross.locator('svg path').count(),1,'Delete is a centered SVG icon, not a font glyph');
-   const buttonBox=await cross.boundingBox(),iconBox=await cross.locator('svg').boundingBox();
-   assert.ok(Math.abs((buttonBox.x+buttonBox.width/2)-(iconBox.x+iconBox.width/2))<1,'X is horizontally centered');
-   assert.ok(Math.abs((buttonBox.y+buttonBox.height/2)-(iconBox.y+iconBox.height/2))<1,'X is vertically centered');
-   await cross.click();
-   assert.equal(await page.locator('#blogs .blog-entry').count(),5,'Deleted post is replaced by next visible post');
-   assert.notEqual(await page.locator('#blogs .blog-entry h3 a').first().getAttribute('href'),firstBlogUrl);
-   const stored=await page.evaluate(()=>JSON.parse(localStorage.getItem('pressespiegel:deleted-blog-posts:v1')));
-   assert.equal(stored.length,1,'Deleted article persists locally');
-   await page.locator('#blog-trash-open').click();
-   assert.equal(await page.locator('#blog-trash-dialog').isVisible(),true);
-   assert.equal(await page.locator('#blog-trash-list .blog-trash-entry').count(),1);
-   await page.locator('#blog-trash-list .blog-restore').click();
-   assert.equal(await page.locator('#blogs .blog-entry h3 a').first().getAttribute('href'),firstBlogUrl,'Restoring preserves original feed order');
-   assert.equal(await page.locator('#blog-trash-list .blog-trash-entry').count(),0);
-   await page.locator('#blog-trash-close').click();
-   assert.equal(await page.locator('#blogs .blog-more').count(),1);
-   await page.locator('#blogs .blog-more').click();
-   assert.equal(await page.locator('#blogs .blog-entry').count(),15);
-   await page.locator('#blogs .blog-more').click();
-   assert.equal(await page.locator('#blogs .blog-entry').count(),25);
-   await page.locator('#blogs .blog-more').click();
-   assert.equal(await page.locator('#blogs .blog-entry').count(),28);
-   assert.equal(await page.locator('#blogs .blog-more').count(),0,'No more button after archive end');
-   assert.equal(await page.locator('#blogs .rating-dots').count(),0,'Blogs must never have article ratings');
-   assert.equal(await page.locator('#feedback-section').isVisible(),false,'Blogs have no feedback controls');
-   assert.equal(await page.locator('#blogs .blog-entry a').first().getAttribute('href'),'https://www.noahpinion.blog/p/anthropics-moat-is-claude');
    await page.locator('#tab-headlines').click();
-   assert.equal(await page.locator('#feedback-section').isVisible(),true,'Newspaper ratings remain available');
-   await page.locator('#tab-blogs').click();
-   assert.equal(await page.locator('#blogs .blog-entry').count(),28,'Expanded archive persists across tabs');
-   await page.locator('#blogs .blog-delete').first().click();
-   assert.equal(await page.locator('#blogs .blog-entry').count(),27);
-   assert.equal(await page.locator('#blogs .blog-more').count(),0,'Deletion does not reset expanded list');
-   await page.locator('#tab-headlines').click();
-   await page.locator('#tab-blogs').click();
-   assert.equal(await page.locator('#blogs .blog-entry').count(),27,'Deleted state and expansion persist across tabs');
-   await page.reload();
-   await page.locator('#tab-blogs').click();
-   await page.waitForSelector('#blogs .blog-entry');
-   assert.equal(await page.locator('#blogs .blog-entry').count(),5,'Deletion persists across a reload');
-   await page.locator('#blog-trash-open').click();
-   assert.equal(await page.locator('#blog-trash-list .blog-trash-entry').count(),1);
-   await page.locator('#blog-trash-list .blog-restore').click();
-   await page.locator('#blog-trash-close').click();
-   assert.equal(await page.locator('#blogs .blog-entry h3 a').first().getAttribute('href'),firstBlogUrl,'Restored post returns to original order on reload');
-
-   await page.locator('#tab-headlines').click();
+   assert.deepEqual(await page.locator('.tabs button').evaluateAll(nodes=>nodes.map(n=>n.id)),['tab-headlines','tab-articles']);
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'No horizontal overflow');
    const general=page.locator('#feedback');
    const freeComment='Freie eigene Begründung zur Artikelwahl.';
    assert.equal(await page.locator('#feedback-form .feedback-suggestions').count(),0);
@@ -303,29 +223,6 @@ const novelCases=[
      'Disconnect removes all personalized template buttons');
    assert.ok(await page.locator('#preference-comment-form .feedback-suggestions > button').count()>=6,
      'Default templates and free input remain usable without a private GitHub token');
-   // Prior release stored hidden URL paths under a different localStorage key.
-   // The restored selection must survive upgrading to the new independent dialog.
-   await page.evaluate(()=>{
-     localStorage.removeItem('pressespiegel:deleted-blog-posts:v1');
-     localStorage.setItem('pressespiegel-hidden-blog-posts-v1',JSON.stringify(['/p/anthropics-moat-is-claude']));
-   });
-   await page.goto(root);
-   await page.locator('#tab-blogs').click();
-   await page.waitForSelector('#blogs .blog-entry');
-   assert.notEqual(await page.locator('#blogs .blog-entry h3 a').first().getAttribute('href'),
-     'https://www.noahpinion.blog/p/anthropics-moat-is-claude','Legacy hidden posts must stay hidden');
-   await page.locator('#blog-trash-open').click();
-   assert.equal(await page.locator('#blog-trash-list .blog-trash-entry').count(),1,'Old hidden list migrates');
-   await page.locator('#blog-trash-list .blog-restore').click();
-   await page.locator('#blog-trash-close').click();
-   assert.equal(await page.locator('#blogs .blog-entry h3 a').first().getAttribute('href'),
-     'https://www.noahpinion.blog/p/anthropics-moat-is-claude','Legacy hide can be restored');
-   await page.reload();
-   await page.locator('#tab-blogs').click();
-   await page.waitForSelector('#blogs .blog-entry');
-   assert.equal(await page.locator('#blogs .blog-entry h3 a').first().getAttribute('href'),
-     'https://www.noahpinion.blog/p/anthropics-moat-is-claude','Legacy state is not imported twice');
-   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'No horizontal overflow');
    assert.deepEqual(errors,[],'No JS page errors');
    await context.close();
   }

@@ -140,3 +140,9 @@ Eigenständige neue Zeitung: `Privat/Pressespiegel/`. Die vertraute klassische V
 ### Abschluss 22.12.2026
 - [PR #409](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/409) nach Freigabe der mobilen Vorschau (6f7172e) und drei erfolgreichen PR-Prüfungen einschließlich Mobil- und Desktoptests mit simuliertem Feedback zusammengeführt. Commit `317f46042664c7a2e811ac6fbc2e051ef69d8985`, [Pages erfolgreich](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51177515026).
 - Live im Browser ohne Anmeldung geprüft. In beiden Rubriken folgt auf die Frage direkt das Freitextfeld mit Speicherbutton. „Schon bekannt“ bleibt bei allen 20 Meldungen und 10 Vertiefungen vorhanden. Kein echtes Feedback übermittelt. Keine offenen Schritte für diese Änderung.
+
+## 22.12.2026 – Navigation ohne Blogs
+- Entwurf auf `pressespiegel/zwei-reiter-20261222`, Basis `b2f97aca9d9a4586d85e3de77fe19a6bb1f11ae2`. Der Reader zeigt nur „Heute wichtig“ und „Vertiefungen“. Blogliste, Dialog und Feedabruf im Reader entfallen. RSS-Synchronisierung, gespeicherte Daten und Feedback bleiben unverändert.
+- index.html, app.js, style.css, Reader-Tests und DEVELOPMENT.md angepasst. Vorschau, Freigabe, CI und Liveprüfung ausstehend.
+
+- Ergänzung zu PR #411 nach Freigabe der Navigation. Auch Blogliste, RSS-Workflow, Parser und die zugehörigen Tests entfallen. Der allgemeine Vorschautest wartete noch auf den entfernten Tab und prüft jetzt Vertiefungen. Die separate Datenkopie auf blogs-live wird nach Abschaltung der Synchronisierung entfernt. Bestehende Tagesausgaben bleiben unverändert.
