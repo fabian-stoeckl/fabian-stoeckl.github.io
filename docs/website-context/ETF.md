@@ -112,3 +112,9 @@ Quelle: ältere Chats insbesondere 02.–07.10.2026 über Personal Context; tech
 
 - Tatsächliche Depotwerte weiterhin ab 01.01.2027 nach Screenshot einpflegen.
 - Live-Monitor-Erstlauf und GitHub-Benachrichtigungszustellung überprüfen; kein absichtlich erzeugtes Problem oder Test-Issue im öffentlichen Repository.
+
+## Veröffentlichung der vier Erweiterungen am 22.12.2026
+
+- [PR #393](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/393), final geprüfter Stand `c4fb331effd03c19ffe622ca730d09dbe7066301`, Merge `84960bf7e5d138f0b229a32dbc1f606b84043ab1`. [Verify site](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51076439223) und [Pressespiegel gate](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51076439211) erfolgreich. Lokale ETF-/Kontextchecks, sechs Browserbreiten (320–1440 px), Datenausfall vor Neustart und Frischeprüfung gegen die jüngsten veröffentlichten Kursdaten bestanden.
+- [Pages-Deployment](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51076893683) und [erster Live-Monitor](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51076896595) erfolgreich für den Merge. Öffentliche Seite zusätzlich im Browser tatsächlich geöffnet, beide Prognosereiter bedient: Jahresziel 50.141 € = 35.000 € Start + 12.000 € Einzahlungen + 3.141 € Wertzuwachs (gerundet), sechs Gewichtungszeilen, 25-Jahres-Szenarien, Inflationssteuerung und ATX getrennt sichtbar. Keine tatsächlichen Depotwerte veröffentlicht. Die GitHub-Benachrichtigungszustellung bei einem Fehler wurde mangels echten Fehlers bewusst nicht ausgelöst.
+- Monitor ist für 09:15 UTC täglich aktiviert; siehe Workflow. Erinnerung für den Depot-Screenshot zum 01.01.2027 bleibt bestehen.
