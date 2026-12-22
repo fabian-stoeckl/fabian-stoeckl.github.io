@@ -244,16 +244,8 @@ const c=Chart.getChart(document.querySelector('#longBreakdownCanvas'));
   before.on('request',r=>{if(r.url().includes('etf_data.json'))requests++});
   await before.goto('https://chart-test.invalid/?demo=1');
   await before.waitForFunction(()=>typeof loading!=='undefined'&&!loading);
-  assert.match(await before.locator('#status').innerText(),/Vorschau.*30.06.2028/);
-  assert.equal(await before.locator('#performanceView canvas').count(),9);
-  assert.ok(await before.evaluate(()=>charts.slice(0,8).every(c=>c.data.datasets[0].data.length>240&&c.data.datasets[1].data.at(-1).date==='2028-06-30')&&fxPoints(payload.fx[0],selected()).length>350));
-  await before.locator('#forecastTab').click();
-  assert.ok(await before.evaluate(()=>charts.length===8&&charts.every(c=>c.data.datasets[0].data.at(-1).date==='2027-12-31'&&c.data.datasets[2].data.at(-1).date==='2028-06-30')));
-  await before.locator('#longTab').click();
-  assert.equal(await before.locator('#longView canvas').count(),3);
-  assert.equal(requests,0);
-  await Promise.all([before.waitForURL('https://chart-test.invalid/'),before.locator('#status a').click()]);
-  await before.waitForFunction(()=>typeof loading!=='undefined'&&!loading);
+  // Legacy preview URLs must load the regular feed and respect the real date.
+  assert.doesNotMatch(await before.locator('#status').innerText(),/Vorschau/);
   assert.equal(await before.locator('#toLabel').innerText(),'2027');
   assert.equal(requests,1);
   assert.equal(await before.locator('#status a').count(),0);
