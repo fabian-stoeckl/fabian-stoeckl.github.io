@@ -50,6 +50,7 @@ async function run(){
    await page.locator('#longTab').click();
    await page.locator('#longMode').selectOption('real');
    assert.equal(await page.locator('#longSummary .model-metric').count(),3);
+   assert.ok((await page.locator('#longSummary .model-metric > .meta:first-of-type').allTextContents()).every(t=>t.includes(' % p.a.')));
    assert.equal(await page.locator('#longCanvas').count(),1);
    assert.equal(await page.locator('#longAtxSummary').count(),0);
    assert.equal(await page.locator('#longSavingsRows tr').count(),7);
