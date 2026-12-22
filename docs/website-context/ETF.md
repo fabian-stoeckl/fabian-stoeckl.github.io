@@ -1,7 +1,7 @@
 <!-- website-area: {"name": "ETF", "paths": ["Privat/ETFs/", "Privat/etfs/"]} -->
 # Bereichsprotokoll: ETF
 
-**Stand:** 18.10.2026. **Status:** ETF-Dashboard und automatische Kursaktualisierung vorhanden; laufende Datenstände sind zeitabhängig.
+**Stand:** 22.12.2026. **Status:** Entwurf zur freigegebenen ETF-Vorschau; Tests und Veröffentlichung siehe PR, Live-Kontrolle ausstehend.
 
 ## Geltungsbereich
 
@@ -76,3 +76,19 @@ Quelle: ältere Chats insbesondere 02.–07.10.2026 über Personal Context; tech
 - Deshalb bleibt `Privat/index.html` unverändert im Originalstand (SVG-Kacheln in Blau, Braunorange und Dunkelgrün), während `Privat/ETFs/index.html` exakt das in PR #41 freigegebene und veröffentlichte warme ETF-Design erhält. ETF-CSS-Token und Diagrammfarben kommen aus Merge-Commit `a58a68788616b5969f1ad3f9899b1ebbc6c18f9c`.
 - Auch `tests/charts.test.cjs` entspricht wieder PR #41 und prüft die warmen ETF-Farben gegen die Morgenzeitung. Andere Website-Bereiche, Ausgaben und ETF-Daten bleiben unverändert.
 - PR #46 setzte zwischenzeitlich irrtümlich **auch** die ETF-Farben zurück; diese Fehlinterpretation ist korrigiert. Für spätere Wünsche gelten die beiden getrennten Entscheidungen: alte Kunst-Kacheln auf `/Privat/`, warme ETF-Farben auf `/Privat/ETFs/`.
+
+## 22.12.2026 – Neustart 2027 und Depot-Prognose (freigegebener Entwurf)
+
+- Nutzerfreigabe zur Veröffentlichung nach erfolgreichen Prüfungen am 22.12.2026, einschließlich korrigierter vollständig sichtbarer Jahresend-Zielkreise. Freigegeben wurde die vollständige interaktive Designvorschau mit fiktiven Daten; echte Website verwendet keine fiktiven Kursreihen.
+- Beide Ansichten starten am 01.01.2027, bestehendes warmes Design, Doppelregler, sechs Einzel-ETFs, gewichtet gesamt, ATX separat; Wechselkurse unverändert nur in der Performance. 2026-Schlusskurse bleiben als Berechnungsbasis gespeichert; keine rückwirkende Änderung an gespeicherten Finanzdaten.
+- Sparplan: SXR8 350 €, VWCG 225 €, DBXJ 100 €, IS3N 125 €, SXR1 100 €, IUSN 100 € monatlich; keine Energy/Robotics-Karten. Neuer Fonds: iShares MSCI World Small Cap UCITS ETF USD (Acc), IE00BF4RFH31, IUSN.DE, Modellrendite vorläufig 7 %. Bestehende Einzelannahmen unverändert, Sparraten-gewichtete Annahme 7,52325 % p.a.
+- Neue Sicht summiert sechs einzeln aufgezinste Depotwerte, 1.000 € monatlich zum 2. bzw. nächsten regulären Xetra-Handelstag (Modellannahme; erster modellierter Termin 04.01.2027). ATX ohne Sparrate mit vorläufiger 6-%-Annahme. Renditeannahmen inkl. Thesaurierung und angenommener interner Kosten, vor persönlicher KESt, ohne Spread; Steuerzahlung aus Verrechnungskonto. Kein separater Kursabruf zur Modellrechnung.
+- Startwerte sind bis zum Screenshot ausdrücklich fiktiv (35.000 € plus 650 € ATX). Startwerte per ETF am 01.01. ergänzen, Demo-Kennzeichnung erst dann entfernen. Nutzer hat öffentliche Darstellung erlaubt; keine Screenshots ins Repository. Jahresstart = vorheriges Jahresende; Linien nur bis heute (Wien), Zielwert als eigener Kreis; vor Neustart keine Prognoselinie oder vorgetäuschte Kurse.
+- Dateien: `Privat/ETFs/index.html`, `Privat/ETFs/etfs.json`, `tests/charts.test.cjs`, `tests/forecast.test.cjs`, `package.json`, dieses Protokoll. Kein manueller Kurs-Updater-Lauf. Automatischer Updater übernimmt die geänderte Liste beim nächsten regulären Abruf; bis dahin kann IUSN real keine Daten anzeigen.
+- Rücknahmebasis: `dfc2ba9ebd44b5649be9b6dfb30ec8d3a49aab4c`; Branch `etf-2027-depot-prognose`. Lokale Tests mit Mockdaten; GitHub-CI/Deployment und Live-Check im PR dokumentieren. Freigabe erteilt, Merge nur nach erfolgreichen erforderlichen Checks.
+
+## Offen (Stand 22.12.2026)
+
+- Am 01.01.2027 tatsächliche Einzel-Depotwerte und Sparplan-Ausführung verifizieren; Demo-Werte ersetzen.
+- Small-Cap- und ATX-Renditeannahmen sind vorläufige Modellannahmen, keine zuverlässigen Jahresprognosen.
+- Bestehende Altpositionen außerhalb der sechs ETFs und ATX sind nicht in der Prognose enthalten; Vergleich mit demselben Bestand.
