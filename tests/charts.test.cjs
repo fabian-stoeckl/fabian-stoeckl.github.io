@@ -138,6 +138,14 @@ const assert = require('assert');
       }
       return issues;
     }),[]);
+    assert.ok(await page.evaluate(()=>{
+      const rows=charts[6].data.datasets[0].data;
+      return depositDates(2027).every(day=>{
+        const date=asDate(Date.UTC(2027,0,1)+day*DAY);
+        const [before,after]=rows.filter(r=>r.date===date);
+        return Math.abs(after.y-before.y-1000)<1e-8;
+      });
+    }));
     await page.locator('#forecastGrid .year-key').first().click();
     assert.equal(await page.locator('#forecastGrid .year-key').first().getAttribute('aria-pressed'),'false');
     if(width===390||width===1440)await page.screenshot({path:'artifacts/screenshots/etf-prognose-'+width+'.png',fullPage:true});
@@ -159,7 +167,7 @@ const assert = require('assert');
     assert.deepEqual(await page.locator('#longSummary .model-metric > .meta:first-of-type').allTextContents(),['4,52 % p.a. · Durchschnittliche Renditeannahme gemäß Sparplan','7,52 % p.a. · Durchschnittliche Renditeannahme gemäß Sparplan','10,52 % p.a. · Durchschnittliche Renditeannahme gemäß Sparplan']);
     assert.deepEqual(await page.evaluate(()=>{
       const c=Chart.getChart(document.querySelector('#longCanvas'));
-      return [c.options.scales.y.ticks.callback(1234.560000000001)===euro(1235),c.options.plugins.tooltip.callbacks.label({dataset:{label:'Basis'},parsed:{y:1234.560000000001}})==='Basis: '+fullEuro(1234.56),c.options.plugins.tooltip.callbacks.title([{parsed:{x:2052}}])==='31.12.2051'];
+      return [c.options.scales.y.ticks.callback(1234.560000000001)===euro(1235),c.options.plugins.tooltip.callbacks.label({dataset:{label:'Basis'},parsed:{y:1234.560000000001}})==='Basis: '+fullEuro(1234.56),c.options.scales.x.ticks.callback(2052)==='2051'&&c.options.plugins.tooltip.callbacks.title([{parsed:{x:2052}}])==='31.12.2051'];
     }),[true,true,true]);
     assert.equal(await page.locator('#longAtxSummary').count(),0);
     assert.equal(await page.locator('#yearControls').isVisible(),false);
@@ -233,7 +241,7 @@ const c=Chart.getChart(document.querySelector('#longBreakdownCanvas'));
   });
   await before.goto('https://chart-test.invalid/');
   await before.waitForFunction(()=>typeof loading!=='undefined'&&!loading);
-  assert.equal(await before.locator('#fromLabel').innerText(),'2027');
+  assert.ok(await before.locator('#yearControls').isHidden());
   assert.equal(await before.locator('#toLabel').innerText(),'2027');
   await before.locator('#forecastTab').click();
   assert.equal(await before.locator('#forecastView canvas').count(),8);
