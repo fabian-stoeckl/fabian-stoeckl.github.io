@@ -43,22 +43,47 @@ async function run(){
    const state=await page.evaluate(()=>({payload,loadError}));
    assert.ok(!state.loadError,'Kursdaten-JSON nicht erreichbar oder ungültig');
    assert.deepEqual(checkData(state.payload,Date.now(),config.map(e=>e.ticker)),[]);
+   assert.ok(await page.locator('#performanceView canvas').count()>0);
    await page.locator('#forecastTab').click();
    assert.equal(await page.locator('#forecastView canvas').count(),8);
    assert.equal(await page.locator('#weightRows tr').count(),6);
    assert.equal(await page.locator('#forecastBreakdown .model-metric').count(),1);
    await page.locator('#longTab').click();
-   await page.locator('#longMode').selectOption('real');
+   const checkStack=async()=>assert.ok(await page.evaluate(()=>{
+const c=Chart.getChart(document.querySelector('#longBreakdownCanvas'));
+ const base=Chart.getChart(document.querySelector('#longCanvas')).data.datasets[1].data;
+ const ds=c.data.datasets;
+ const keys=['start','paid','growth'],mode=document.querySelector('#longMode').value,inflation=mode==='real'?Number(document.querySelector('#longInflation').value)/100:0;
+ const parts=longBreakdownSeries(inflation);
+ const near=(a,b)=>Math.abs(a-b)<1e-6;
+ return c.options.scales.y.stacked==='single'&&ds.length===3&&
+  ds.every((d,i)=>d.data.length===26&&d.data.every((p,j)=>p.x===j&&near(p.y,parts[j][keys[i]])))&&
+  parts.every((p,j)=>near(ds.reduce((n,d)=>n+d.data[j].y,0),base[j].y))&&
+  parts.every((p,j)=>Math.abs(c.getDatasetMeta(2).data[j].y-c.scales.y.getPixelForValue(p.value))<.1)&&
+  c.options.plugins.tooltip.callbacks.title([{parsed:{x:0}}])==='01.01.2027'&&
+  c.options.plugins.tooltip.callbacks.title([{parsed:{x:25}}])==='31.12.2051'&&
+  c.options.plugins.tooltip.callbacks.footer([{dataIndex:25}])==='Gesamt: '+fullEuro(parts.at(-1).value)&&
+  c.options.plugins.tooltip.callbacks.label({dataset:{label:'Test'},parsed:{y:1234.56}})==='Test: '+fullEuro(1234.56)&&
+  document.documentElement.scrollWidth<=innerWidth;
+   }),'Gestapelte Vermögensgrafik stimmt nicht mit Modell überein');
+   await checkStack();
+   await page.locator('#longInflation').selectOption('2');
+   assert.equal(await page.locator('#longMode').inputValue(),'real');
+   await checkStack();
    assert.equal(await page.locator('#longSummary .model-metric').count(),3);
    assert.ok((await page.locator('#longSummary .model-metric > .meta:first-of-type').allTextContents()).every(t=>t.includes(' % p.a.')));
    assert.equal(await page.locator('#longCanvas').count(),1);
    assert.equal(await page.locator('#longAtxSummary').count(),0);
    assert.equal(await page.locator('#longSavingsRows tr').count(),7);
    assert.equal(await page.locator('#longBreakdown .model-metric').count(),1);
-   assert.deepEqual(await page.locator('#longInflation option').evaluateAll(options=>options.map(o=>o.value)),['1.5','2','2.5']);
+   assert.deepEqual(await page.locator('#longInflation option:not([disabled])').evaluateAll(options=>options.map(o=>o.value)),['1.5','2','2.5']);
+   await page.locator('#longInflation').selectOption('1.5');
+   await checkStack();
    await page.locator('#longInflation').selectOption('2.5');
+   await checkStack();
    assert.equal(await page.locator('#longBreakdown .model-big').innerText(),await page.locator('#longSummary .model-big').nth(1).innerText());
    await page.locator('#longInflation').selectOption('2');
+   await checkStack();
    const verified=await page.evaluate(()=>{
     const p=longProjection(0,false,0),b=breakdown(totalAsset,2027,daysInYear(2027)),r=longProjection(0,false,.02);
     const lb=longBreakdown(.02);

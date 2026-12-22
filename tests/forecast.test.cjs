@@ -1,7 +1,7 @@
 const fs=require('fs'),assert=require('node:assert/strict');
 const html=fs.readFileSync('Privat/ETFs/index.html','utf8');
 const source=html.slice(html.indexOf('function pct('),html.indexOf('function clearCharts()'));
-const o=new Function(source+';return {initialETFs,savingsWeights,expectedRates,assetConfig,assets,totalAsset,depositDates,yearStart,valueAt,endValue,forecastRows,daysInYear,expectedAnnualReturn,breakdown,modelWeights,modelElapsed,longProjection,longBreakdown};')();
+const o=new Function(source+';return {initialETFs,savingsWeights,expectedRates,assetConfig,assets,totalAsset,depositDates,yearStart,valueAt,endValue,forecastRows,daysInYear,expectedAnnualReturn,breakdown,modelWeights,modelElapsed,longProjection,longBreakdown,longBreakdownSeries};')();
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,a+' != '+b);
 assert.deepEqual(o.initialETFs,JSON.parse(fs.readFileSync('Privat/ETFs/etfs.json','utf8')));
 assert.equal(o.assets.length,6);
@@ -49,3 +49,22 @@ close(nominalBreakdown.start,35000);close(nominalBreakdown.paid,300000);close(no
 close(realBreakdown.start,35000);assert.ok(realBreakdown.paid<300000&&realBreakdown.paid>0);close(realBreakdown.value,o.longProjection(0,false,.02).at(-1).value);close(realBreakdown.start+realBreakdown.paid+realBreakdown.growth,realBreakdown.value);
 assert.ok(o.longBreakdown(.015).value>o.longBreakdown(.025).value);
 console.log('PASS nominal and inflation-adjusted breakdown');
+
+
+for(const inflation of [0,.015,.02,.025]){
+ const parts=o.longBreakdownSeries(inflation),projection=o.longProjection(0,false,inflation);
+ assert.equal(parts.length,26);
+ close(parts[0].start,35000);close(parts[0].paid,0);close(parts[0].growth,0);
+ let cumulative=0;
+ for(let i=0;i<parts.length;i++){
+  const p=parts[i];
+  assert.equal(p.elapsed,i);
+  if(i)for(const d of o.depositDates(2026+i))cumulative+=1000/Math.pow(1+inflation,i-1+d/o.daysInYear(2026+i));
+  close(p.paid,cumulative);close(p.start,35000);
+  close(p.start+p.paid+p.growth,p.value);close(p.value,projection[i].value);
+  assert.ok(p.growth>=0);
+ }
+ const {elapsed,...last}=parts.at(-1);
+ assert.deepEqual(last,o.longBreakdown(inflation));
+}
+console.log('PASS annual stacked breakdown: 26 points, all inflation selections, matching model and end card');
