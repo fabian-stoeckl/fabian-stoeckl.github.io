@@ -166,3 +166,8 @@ Quelle: ältere Chats insbesondere 02.–07.10.2026 über Personal Context; tech
 
 - Auf Wunsch alle Ansichten mit simulierten Zukunftswerten ab 2027 zeigen. Branch etf-future-preview, Basis 16e05a69ef92099c88f0222a77ccf08c140c8352. Nur mit ?demo=1 gilt der simulierte Stichtag 30.06.2028. Kennzeichnung und Ausstieg in jeder Ansicht, deterministische Beispielkurse ohne Abruf oder Speicherung. Normaler Einstieg, Datenbestand und Modell unverändert.
 - Dashboard-HTML und Browserprüfung einschließlich Rückkehr zur regulären Ansicht. Tests und Live-Prüfung ausstehend.
+
+## 22.12.2026 – Zukunftsvorschau veröffentlicht
+
+- [PR #402](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/402), Head 1c9b28b2cb6703bc8629532da915a512fa0f03a6, Merge 98c1b077eacee371c694ab903ac5a5c730ded539. Umsetzung der Vorschau beauftragt. Lokale Modell- und Kontextprüfung sowie Chromium-Vorschau bei 390 und 1440 px erfolgreich. [Verify site](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51101720456) einschließlich Rückkehr ohne simulierte Linien und Pressespiegel gate erfolgreich.
+- [Pages](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51102165160) und [Monitor der regulären Seite](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51102167500) erfolgreich. Alle drei Reiter der [Demo](https://www.fabian-stoeckl.com/Privat/ETFs/?demo=1) im öffentlichen Browser geprüft. Jahresende 2027 und Jahresanfang 2028 im Modell jeweils 50.141 €. Keine Änderung an gespeicherten Kursen. Echte Anfangswerte weiterhin ausstehend.
