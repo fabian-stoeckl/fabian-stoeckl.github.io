@@ -1,7 +1,7 @@
 const fs=require('fs'),assert=require('node:assert/strict');
 const html=fs.readFileSync('Privat/ETFs/index.html','utf8');
 const source=html.slice(html.indexOf('function pct('),html.indexOf('function clearCharts()'));
-const o=new Function(source+';return {initialETFs,savingsWeights,expectedRates,assetConfig,assets,totalAsset,depositDates,yearStart,valueAt,endValue,forecastRows,daysInYear,expectedAnnualReturn,breakdown,modelWeights,modelElapsed,longProjection,longBreakdown,longBreakdownSeries,returnSeries,moneyRate};')();
+const o=new Function(source+';return {initialETFs,savingsWeights,expectedRates,assetConfig,assets,totalAsset,depositDates,yearStart,valueAt,endValue,forecastRows,forecastReturns,daysInYear,expectedAnnualReturn,breakdown,modelWeights,modelElapsed,longProjection,longBreakdown,longBreakdownSeries,returnSeries,moneyRate};')();
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,a+' != '+b);
 assert.deepEqual(o.initialETFs,JSON.parse(fs.readFileSync('Privat/ETFs/etfs.json','utf8')));
 assert.equal(o.assets.length,6);
@@ -79,3 +79,22 @@ rates.forEach(({x,y},i)=>{
 const irr=o.moneyRate()/100;
 close(o.endValue({start:35000,monthly:1000,rate:irr},2051),base.at(-1).nominal);
 console.log('PASS returns',rates[0],rates.at(-1),irr);
+
+for(const year of [2027,2028]){
+  for(const a of o.assetConfig){
+    const rows=o.forecastReturns(a,year);
+    close(rows[0].y,0);
+    const invested=o.yearStart(a,year)?1:1-o.depositDates(year)[0]/o.daysInYear(year);
+    close(rows.at(-1).y,100*((1+a.rate)**invested-1));
+    if(year===2027&&!a.start)assert.equal(rows[0].date,'2027-01-04');
+  }
+  const portfolio=o.forecastReturns(o.totalAsset,year);
+  let base=o.yearStart(o.totalAsset,year),factor=1;
+  for(const d of o.depositDates(year)){
+    const after=o.valueAt(o.totalAsset,year,d);
+    factor*=(after-o.totalAsset.monthly)/base;
+    base=after;
+  }
+  close(portfolio.at(-1).y,100*(factor*o.endValue(o.totalAsset,year)/base-1));
+  assert.ok(o.forecastReturns({start:0,monthly:100,rate:0},year).every(r=>r.y===0));
+}

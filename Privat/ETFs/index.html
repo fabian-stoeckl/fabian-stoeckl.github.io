@@ -66,6 +66,7 @@ a:hover{color:var(--accent)}
 .long-summary .model-metric{border-top:3px solid var(--scenario)}
 @media(max-width:480px){.view-switch button{flex:1 1 90px;padding:9px 5px;font-size:12px}.weights th,.weights td{padding:7px 3px;font-size:11px}.long-chart{height:295px}}
 @media(max-width:480px){.view-switch button{flex:1 1 43%}.view-switch button:last-child{flex-basis:100%}}
+.forecast-unit{margin:0 0 18px}.view-switch.forecast-unit button{flex:1 1 auto;white-space:nowrap}
 </style>
 </head>
 <body><main class="wrap">
@@ -82,10 +83,14 @@ a:hover{color:var(--accent)}
 <section class="separate" aria-labelledby="fxTitle"><h2 id="fxTitle" class="group-title">Euro &amp; Wechselkurse</h2><p class="group-note">Linie steigt: Du bekommst mehr Euro für einen Dollar, Yen oder eine andere Währung. Bleibt der Wert deiner ausländischen Aktien in ihrer Währung gleich, sind sie dadurch für dich mehr Euro wert.</p><div id="fxGrid"></div></section>
 
 </div><div id="forecastView" class="projection" hidden>
+<div class="view-switch forecast-unit" role="group" aria-label="Anzeige der Depot-Prognose">
+<button type="button" id="forecastEuro" aria-pressed="true">Euro (€)</button>
+<button type="button" id="forecastPercent" aria-pressed="false">Prozent (%)</button>
+</div>
 <section aria-labelledby="forecastSavingsTitle"><h2 id="forecastSavingsTitle" class="group-title">Sparplan-ETFs</h2>
-<p class="group-note" style="line-height:1.6;margin:0 0 24px">Erwartete Depotwerte in Euro ab 01.01.2027, einschließlich monatlicher Sparraten und Zinseszins. Die Linien reichen nur bis zum jeweiligen Stichtag; der erwartete Jahresendwert bleibt rechts als einzelner Zielpunkt sichtbar. Alle Renditen sind langfristige Modellannahmen, keine Kursprognosen. Thesaurierung und angenommene fondsinterne Kosten sind in den Renditen enthalten. Persönliche Steuern und Spreads sind nicht abgezogen. Sparraten am 2. bzw. nächsten regulären Xetra-Handelstag (Annahme).</p><div id="forecastGrid" class="grid"></div></section>
+<p class="group-note" style="line-height:1.6;margin:0 0 24px"><span id="euroIntro">Erwartete Depotwerte in Euro ab 01.01.2027, einschließlich monatlicher Sparraten und Zinseszins.</span><span id="percentIntro" hidden>Erwartete Rendite seit Jahresbeginn. Bei einem Startwert von 0 € beginnt die Linie mit der ersten Einzahlung. Einzahlungen zählen nicht als Gewinn.</span> Die Linien reichen nur bis zum jeweiligen Stichtag; der erwartete Jahresendwert bleibt rechts als einzelner Zielpunkt sichtbar. Alle Renditen sind langfristige Modellannahmen, keine Kursprognosen. Thesaurierung und angenommene fondsinterne Kosten sind in den Renditen enthalten. Persönliche Steuern und Spreads sind nicht abgezogen. Sparraten am 2. bzw. nächsten regulären Xetra-Handelstag (Annahme).</p><div id="forecastGrid" class="grid"></div></section>
 <section class="separate" aria-labelledby="forecastPortfolioTitle"><h2 id="forecastPortfolioTitle" class="group-title">Sparplan gesamt</h2>
-<p class="group-note">Summe der sechs ETF-Depotwerte · S&P 500 35 % · Europa 22,5 % · Japan 10 % · Emerging Markets 12,5 % · Pacific 10 % · Small Cap 10 %. Monatlich 1.000 € · durchschnittliche Renditeannahme gemäß Sparplan: 7,52 % p.a. · ohne ATX.</p><div id="forecastPortfolioGrid"></div>
+<p class="group-note"><span id="euroTotal">Summe der sechs ETF-Depotwerte</span><span id="percentTotal" hidden>Die Tagesrenditen der sechs ETFs werden nach ihrem jeweiligen Depotwert gewichtet und über das Jahr miteinander verrechnet. Die folgenden Anteile beziehen sich auf die monatlichen Sparraten</span> · S&P 500 35 % · Europa 22,5 % · Japan 10 % · Emerging Markets 12,5 % · Pacific 10 % · Small Cap 10 %. Monatlich 1.000 € · durchschnittliche Renditeannahme gemäß Sparplan: 7,52 % p.a. · ohne ATX.</p><div id="forecastPortfolioGrid"></div>
 </section>
 <section class="separate" aria-labelledby="forecastAtxTitle"><h2 id="forecastAtxTitle" class="group-title">Separat · ATX</h2>
 <p class="group-note">Eigenständige Anlage außerhalb des Sparplans · vorläufige Modellannahme von 6 % p.a. · ohne regelmäßige Einzahlungen.</p><div id="forecastExtraGrid" class="grid"></div></section>
@@ -330,7 +335,6 @@ function forecastRows(a,y){
   if(elapsed===days)rows[rows.length-1].y=valueAt(a,y,days);
   return rows;
 }
-function yearStartLabel(a,y){return euro(yearStart(a,y))}
 function endValue(a,y){return valueAt(a,y,daysInYear(y))}
 // Shared breakdown and scenario mathematics. No actual depot connection.
 function modelElapsed(y,date=todayISO()){
@@ -400,27 +404,58 @@ function moneyRate(){
  }
  return 100*(lo+hi)/2;
 }
+// Link daily returns after crediting each cash flow at the start of its day.
+function forecastReturns(a,y){
+  const n=daysInYear(y),payments=new Set(depositDates(y)),rows=[];
+  const holdings=(a.isPortfolio?assets:[a]).map(c=>({
+    balance:yearStart(c,y),monthly:c.monthly,growth:Math.pow(1+c.rate,1/n)
+  }));
+  let factor=1;
+  for(let day=0;day<n;day++){
+    let open=0,close=0;
+    for(const h of holdings){
+      if(payments.has(day))h.balance+=h.monthly;
+      open+=h.balance;
+      h.balance*=h.growth;
+      close+=h.balance;
+    }
+    if(!open)continue;
+    const date=asDate(Date.UTC(y,0,1)+day*DAY),x=calendarDay(date);
+    if(!rows.length)rows.push({x,y:0,date});
+    factor*=close/open;
+    rows.push({x,y:100*(factor-1),date});
+  }
+  return rows;
+}
+let inPercent=false;
+function forecastSeries(a,y){
+  if(!inPercent)return {rows:forecastRows(a,y),start:yearStart(a,y),end:endValue(a,y)};
+  const all=forecastReturns(a,y),today=todayISO();
+  const rows=all.filter((r,i)=>r.date<=today&&!(i===1&&today===y+"-01-01"));
+  return {rows,start:yearStart(a,y)>0?0:null,end:all.at(-1)?.y};
+}
 function clearCharts(){charts.forEach(c=>c.destroy());charts=[];}
 let currentView="performance";
 function chartAsset(a,chosen){
   const card=document.createElement("article");card.className="card";
-  const recent=chosen.at(-1),p=forecastRows(a,recent),last=p.at(-1);
+  const series=new Map(chosen.map(y=>[y,forecastSeries(a,y)])),format=inPercent?pct:euro;
+  const recent=chosen.at(-1),last=series.get(recent).rows.at(-1);
   const meta=a.isPortfolio?"6 ETFs · "+euro(a.monthly)+" monatlich":a.ticker+" · "+a.isin+" · "+euro(a.monthly)+"/Monat";
-  const latest=last?euro(last.y):euro(yearStart(a,recent));
-  card.innerHTML='<div class="head"><div><h2>'+a.short+'</h2><div class="meta">'+meta+'</div></div><div class="total"><div class="total-label">Erwarteter Depotwert</div><div class="total-value">'+latest+'</div><div class="expected-total">('+ (a.rate*100).toLocaleString("de-AT",{minimumFractionDigits:2,maximumFractionDigits:2})+' % p.a.'+(a.isPortfolio?' · Durchschnittliche Renditeannahme gemäß Sparplan':'')+')</div><div class="total-period">'+(last?'Stand '+shortDate(last.date):'Startwert · '+shortDate(recent+'-01-01'))+'</div></div></div><div class="year-legend" aria-label="Jahre und erwartete Depotwerte"></div><div class="chart"><canvas></canvas></div>';
+  const latest=format(last?last.y:series.get(recent).start);
+  card.innerHTML='<div class="head"><div><h2>'+a.short+'</h2><div class="meta">'+meta+'</div></div><div class="total"><div class="total-label">'+(inPercent?'Erwartete Rendite':'Erwarteter Depotwert')+'</div><div class="total-value">'+latest+'</div><div class="expected-total">'+(inPercent?'Jahresziel '+pct(series.get(recent).end):'('+ (a.rate*100).toLocaleString("de-AT",{minimumFractionDigits:2,maximumFractionDigits:2})+' % p.a.'+(a.isPortfolio?' · Durchschnittliche Renditeannahme gemäß Sparplan':'')+')')+'</div><div class="total-period">'+(last?'Stand '+shortDate(last.date):'Startwert · '+shortDate(recent+'-01-01'))+'</div></div></div><div class="year-legend" aria-label="Jahre und Prognoseziele"></div><div class="chart"><canvas></canvas></div>';
   const grid=a.isPortfolio?document.querySelector("#forecastPortfolioGrid"):a.ticker==="XB4A.DE"?document.querySelector("#forecastExtraGrid"):document.querySelector("#forecastGrid");grid.appendChild(card);
   const ds=[];
   chosen.forEach(y=>{
     const col=palette[years().indexOf(y)%palette.length];
-    ds.push({label:String(y),data:forecastRows(a,y),borderColor:col,backgroundColor:col,borderWidth:y===years().at(-1)?2.7:1.7,tension:0,pointRadius:0,pointHoverRadius:3});
-    ds.push({label:"Ziel "+y,isTarget:true,data:[{x:366,y:endValue(a,y),date:y+"-12-31"}],borderColor:col,backgroundColor:"#fffaf4",pointBorderWidth:1.6,pointRadius:5,pointHoverRadius:6,showLine:false,clip:false});
+    ds.push({label:String(y),data:series.get(y).rows,borderColor:col,backgroundColor:col,borderWidth:y===years().at(-1)?2.7:1.7,tension:0,pointRadius:0,pointHoverRadius:3});
+    ds.push({label:"Ziel "+y,isTarget:true,data:[{x:366,y:series.get(y).end,date:y+"-12-31"}],borderColor:col,backgroundColor:"#fffaf4",pointBorderWidth:1.6,pointRadius:5,pointHoverRadius:6,showLine:false,clip:false});
   });
-  const chart=new Chart(card.querySelector("canvas"),{type:"line",data:{datasets:ds},options:{responsive:true,maintainAspectRatio:false,animation:false,layout:{padding:{right:9,top:8,bottom:3}},interaction:{mode:"nearest",intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{title(items){return items[0]?.raw?.date?shortDate(items[0].raw.date):""},label(ctx){return ctx.dataset.label+": "+fullEuro(ctx.parsed.y)}}}},scales:{x:{type:"linear",min:1,max:366,grid:{display:false},afterBuildTicks:axis=>{axis.ticks=monthStarts.map(value=>({value}))},ticks:{autoSkip:true,maxRotation:0,callback:v=>monthLabel(v)}},y:{beginAtZero:a.start===0,ticks:{callback:v=>euro(v)},title:{display:true,text:"Erwarteter Depotwert (€)"}}}}});
+  const chart=new Chart(card.querySelector("canvas"),{type:"line",data:{datasets:ds},options:{responsive:true,maintainAspectRatio:false,animation:false,layout:{padding:{right:9,top:8,bottom:3}},interaction:{mode:"nearest",intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{title(items){return items[0]?.raw?.date?shortDate(items[0].raw.date):""},label(ctx){return ctx.dataset.label+": "+(inPercent?pct:fullEuro)(ctx.parsed.y)}}}},scales:{x:{type:"linear",min:1,max:366,grid:{display:false},afterBuildTicks:axis=>{axis.ticks=monthStarts.map(value=>({value}))},ticks:{autoSkip:true,maxRotation:0,callback:v=>monthLabel(v)}},y:{beginAtZero:inPercent||a.start===0,ticks:{callback:inPercent?percentTick:euro},title:{display:true,text:inPercent?"Erwartete Rendite (%)":"Erwarteter Depotwert (€)"}}}}});
   charts.push(chart);
   chosen.forEach((y,i)=>{
-    const col=palette[years().indexOf(y)%palette.length],r=forecastRows(a,y),end=endValue(a,y),current=r.at(-1);
+    const col=palette[years().indexOf(y)%palette.length],{rows,start,end}=series.get(y),current=rows.at(-1);
     const b=document.createElement("button");b.type="button";b.className="year-key";b.setAttribute("aria-pressed","true");b.setAttribute("aria-label",y+": Prognoselinie ein- oder ausblenden");
-    b.innerHTML='<span class="year-name"><span class="year-dot" style="background:'+col+'"></span>'+y+'</span><span class="year-range"><span>01.01.</span><strong>'+yearStartLabel(a,y)+'</strong></span><span class="year-range"><span>31.12. Ziel</span><strong>'+euro(end)+'</strong></span><span class="year-period">'+(current?'Stand '+shortDate(current.date)+' · '+euro(current.y):'')+'</span>';
+    b.innerHTML='<span class="year-name"><span class="year-dot" style="background:'+col+'"></span>'+y+'</span><span class="year-range"><span>01.01.</span><strong>'+format(start)+'</strong></span><span class="year-range"><span>31.12. Ziel</span><strong>'+format(end)+'</strong></span><span class="year-period">'+(current?'Stand '+shortDate(current.date)+' · '+format(current.y):'')+'</span>';
     b.onclick=()=>{const visible=!chart.isDatasetVisible(2*i);chart.setDatasetVisibility(2*i,visible);chart.setDatasetVisibility(2*i+1,visible);b.setAttribute("aria-pressed",String(visible));chart.update()};
     card.querySelector(".year-legend").appendChild(b);
   });
@@ -560,6 +595,19 @@ async function init(){
  f.min=t.min=0;f.max=t.max=ys.length-1;f.step=t.step=1;f.value=Math.max(0,ys.length-2);t.value=ys.length-1;f.oninput=t.oninput=updateRangeUI;
  document.getElementById("performanceTab").onclick=()=>switchView("performance");
  document.getElementById("forecastTab").onclick=()=>switchView("forecast");
+ for(const [id,percent] of [["forecastEuro",false],["forecastPercent",true]]){
+   document.getElementById(id).onclick=()=>{
+     if(inPercent===percent)return;
+     inPercent=percent;
+     document.getElementById("forecastEuro").setAttribute("aria-pressed",String(!percent));
+     document.getElementById("forecastPercent").setAttribute("aria-pressed",String(percent));
+     for(const part of ["Intro","Total"]){
+       document.getElementById("euro"+part).hidden=percent;
+       document.getElementById("percent"+part).hidden=!percent;
+     }
+     renderForecast();
+   };
+ }
  document.getElementById("longTab").onclick=()=>switchView("long");
  document.getElementById("longMode").onchange=renderLong;
  document.getElementById("longInflation").onchange=renderLong;

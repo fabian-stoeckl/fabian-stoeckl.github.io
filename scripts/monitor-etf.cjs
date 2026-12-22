@@ -48,6 +48,15 @@ async function run(){
    assert.equal(await page.locator('#forecastView canvas').count(),8);
    assert.equal(await page.locator('#weightRows').count(),0);
    assert.equal(await page.locator('#forecastBreakdown').count(),0);
+   assert.equal(await page.locator('#forecastEuro').getAttribute('aria-pressed'),'true');
+   await page.locator('#forecastPercent').click();
+   assert.ok(await page.evaluate(()=>charts.length===8&&document.documentElement.scrollWidth<=innerWidth&&charts.every(c=>
+     c.options.scales.y.ticks.callback(1.25)==='1,25 %'&&
+     c.options.plugins.tooltip.callbacks.label({dataset:{label:'Test'},parsed:{y:1.25999}})==='Test: +1,26 %'&&
+     c.data.datasets.every(d=>d.isTarget?d.data[0].y>0&&d.data[0].y<15:!d.data.length||d.data[0].y===0)
+   )));
+   await page.locator('#forecastEuro').click();
+   assert.ok(await page.evaluate(()=>charts.every(c=>c.options.scales.y.ticks.callback(100)===euro(100))));
    await page.locator('#longTab').click();
    const checkStack=async()=>assert.ok(await page.evaluate(()=>{
 const c=Chart.getChart(document.querySelector('#longBreakdownCanvas'));

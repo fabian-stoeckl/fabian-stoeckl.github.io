@@ -145,7 +145,16 @@ const assert = require('assert');
     assert.match(await page.locator('#status').innerText(),/Beispielrechnung mit fiktiven Startwerten/);
     assert.equal(await page.locator('#forecastStartNote').count(),0);
     assert.equal(await page.locator('#weightRows').count(),0);
-    await page.locator('#longTab').click();
+    assert.equal(await page.locator('#forecastEuro').getAttribute('aria-pressed'),'true');
+   await page.locator('#forecastPercent').click();
+   assert.ok(await page.evaluate(()=>charts.length===8&&document.documentElement.scrollWidth<=innerWidth&&charts.every(c=>
+     c.options.scales.y.ticks.callback(1.25)==='1,25 %'&&
+     c.options.plugins.tooltip.callbacks.label({dataset:{label:'Test'},parsed:{y:1.25999}})==='Test: +1,26 %'&&
+     c.data.datasets.every(d=>d.isTarget?d.data[0].y>0&&d.data[0].y<15:!d.data.length||d.data[0].y===0)
+   )));
+   await page.locator('#forecastEuro').click();
+   assert.ok(await page.evaluate(()=>charts.every(c=>c.options.scales.y.ticks.callback(100)===euro(100))));
+   await page.locator('#longTab').click();
     assert.equal(await page.locator('#longSummary .model-metric').count(),3);
     assert.deepEqual(await page.locator('#longSummary .model-metric > .meta:first-of-type').allTextContents(),['4,52 % p.a. · Durchschnittliche Renditeannahme gemäß Sparplan','7,52 % p.a. · Durchschnittliche Renditeannahme gemäß Sparplan','10,52 % p.a. · Durchschnittliche Renditeannahme gemäß Sparplan']);
     assert.deepEqual(await page.evaluate(()=>{
