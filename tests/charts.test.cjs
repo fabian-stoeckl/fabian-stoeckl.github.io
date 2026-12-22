@@ -123,6 +123,7 @@ const assert = require('assert');
     await page.locator('#from').evaluate(e=>{e.value=0;e.dispatchEvent(new Event('input'))});
     await page.locator('#forecastTab').click();
     assert.equal(await page.locator('#forecastView canvas').count(),8);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'forecast overflow');
     assert.deepEqual(await page.evaluate(()=>{
       const issues=[];
       if(document.documentElement.scrollWidth>innerWidth)issues.push('forecast overflow');
@@ -147,19 +148,39 @@ const assert = require('assert');
     assert.equal(await page.locator('#weightRows tr').count(),6);
     await page.locator('#longTab').click();
     assert.equal(await page.locator('#longSummary .model-metric').count(),3);
-    assert.deepEqual(await page.locator('#longSummary .model-metric > .meta:first-of-type').allTextContents(),['4,52 % p.a. · Durchschnitt gemäß Sparplan','7,52 % p.a. · Durchschnitt gemäß Sparplan','10,52 % p.a. · Durchschnitt gemäß Sparplan']);
+    assert.deepEqual(await page.locator('#longSummary .model-metric > .meta:first-of-type').allTextContents(),['4,52 % p.a. · Durchschnittliche Renditeannahme gemäß Sparplan','7,52 % p.a. · Durchschnittliche Renditeannahme gemäß Sparplan','10,52 % p.a. · Durchschnittliche Renditeannahme gemäß Sparplan']);
     assert.deepEqual(await page.evaluate(()=>{
       const c=Chart.getChart(document.querySelector('#longCanvas'));
       return [c.options.scales.y.ticks.callback(1234.560000000001)===euro(1235),c.options.plugins.tooltip.callbacks.label({dataset:{label:'Basis'},parsed:{y:1234.560000000001}})==='Basis: '+fullEuro(1234.56),c.options.plugins.tooltip.callbacks.title([{parsed:{x:2052}}])==='31.12.2051'];
     }),[true,true,true]);
     assert.equal(await page.locator('#longAtxSummary').count(),0);
     assert.equal(await page.locator('#yearControls').isVisible(),false);
-    assert.equal(await page.locator('#longInflation').isEnabled(),false);
+    assert.equal(await page.locator('#longInflation').isEnabled(),true);
+    assert.equal(await page.locator('#longInflation').inputValue(),'');
+    const checkStack=async()=>assert.ok(await page.evaluate(()=>{
+const c=Chart.getChart(document.querySelector('#longBreakdownCanvas'));
+ const base=Chart.getChart(document.querySelector('#longCanvas')).data.datasets[1].data;
+ const ds=c.data.datasets;
+ const keys=['start','paid','growth'],mode=document.querySelector('#longMode').value,inflation=mode==='real'?Number(document.querySelector('#longInflation').value)/100:0;
+ const parts=longBreakdownSeries(inflation);
+ const near=(a,b)=>Math.abs(a-b)<1e-6;
+ return c.options.scales.y.stacked==='single'&&ds.length===3&&
+  ds.every((d,i)=>d.data.length===26&&d.data.every((p,j)=>p.x===j&&near(p.y,parts[j][keys[i]])))&&
+  parts.every((p,j)=>near(ds.reduce((n,d)=>n+d.data[j].y,0),base[j].y))&&
+  parts.every((p,j)=>Math.abs(c.getDatasetMeta(2).data[j].y-c.scales.y.getPixelForValue(p.value))<.1)&&
+  c.options.plugins.tooltip.callbacks.title([{parsed:{x:0}}])==='01.01.2027'&&
+  c.options.plugins.tooltip.callbacks.title([{parsed:{x:25}}])==='31.12.2051'&&
+  c.options.plugins.tooltip.callbacks.footer([{dataIndex:25}])==='Gesamt: '+fullEuro(parts.at(-1).value)&&
+  c.options.plugins.tooltip.callbacks.label({dataset:{label:'Test'},parsed:{y:1234.56}})==='Test: '+fullEuro(1234.56)&&
+  document.documentElement.scrollWidth<=innerWidth;
+    }),'stacked chart mismatch');
+    await checkStack();
     const nominal=await page.locator('#longSummary .model-big').nth(1).innerText();
-    await page.locator('#longMode').selectOption('real');
+    await page.locator('#longInflation').selectOption('2');
+    assert.equal(await page.locator('#longMode').inputValue(),'real');
     assert.equal(await page.locator('#longInflation').isEnabled(),true);
     assert.notEqual(await page.locator('#longSummary .model-big').nth(1).innerText(),nominal);
-    assert.deepEqual(await page.locator('#longInflation option').evaluateAll(options=>options.map(o=>[o.value,o.textContent])),[['1.5','1,5 %'],['2','2,0 %'],['2.5','2,5 %']]);
+    assert.deepEqual(await page.locator('#longInflation option:not([disabled])').evaluateAll(options=>options.map(o=>[o.value,o.textContent])),[['1.5','1,5 %'],['2','2,0 %'],['2.5','2,5 %']]);
     assert.equal(await page.locator('#longInflation').evaluate(o=>o.value),'2');
     assert.equal(await page.locator('#longSavingsRows tr').count(),7);
     assert.equal(await page.locator('#longBreakdown .model-metric').count(),1);
@@ -169,6 +190,7 @@ const assert = require('assert');
       const value=await page.locator('#longSummary .model-big').nth(1).innerText();
       assert.equal(value,await page.evaluate(()=>euro(longProjection(0,false,Number(document.getElementById('longInflation').value)/100).at(-1).value)));
       assert.equal(await page.locator('#longBreakdown .model-big').innerText(),value);
+      await checkStack();
       realValues.push(Number(value.replace(/[^0-9]/g,'')));
     }
     assert.ok(realValues[0]>realValues[1]&&realValues[1]>realValues[2]);
@@ -176,7 +198,9 @@ const assert = require('assert');
     await page.locator('#longMode').selectOption('nominal');
     assert.equal(await page.locator('#longSummary .model-big').nth(1).innerText(),nominal);
     assert.equal(await page.locator('#longBreakdown .model-big').innerText(),nominal);
+    await checkStack();
     await page.locator('#longMode').selectOption('real');
+    await checkStack();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     if(width===390||width===1440)await page.screenshot({path:'artifacts/screenshots/etf-langfrist-'+width+'.png',fullPage:true});
     await page.locator('#performanceTab').click();
@@ -205,5 +229,3 @@ const assert = require('assert');
   await before.close();
   await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});
-
-
