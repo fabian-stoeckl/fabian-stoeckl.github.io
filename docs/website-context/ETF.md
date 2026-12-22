@@ -171,3 +171,9 @@ Quelle: ältere Chats insbesondere 02.–07.10.2026 über Personal Context; tech
 
 - [PR #402](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/402), Head 1c9b28b2cb6703bc8629532da915a512fa0f03a6, Merge 98c1b077eacee371c694ab903ac5a5c730ded539. Umsetzung der Vorschau beauftragt. Lokale Modell- und Kontextprüfung sowie Chromium-Vorschau bei 390 und 1440 px erfolgreich. [Verify site](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51101720456) einschließlich Rückkehr ohne simulierte Linien und Pressespiegel gate erfolgreich.
 - [Pages](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51102165160) und [Monitor der regulären Seite](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51102167500) erfolgreich. Alle drei Reiter der [Demo](https://www.fabian-stoeckl.com/Privat/ETFs/?demo=1) im öffentlichen Browser geprüft. Jahresende 2027 und Jahresanfang 2028 im Modell jeweils 50.141 €. Keine Änderung an gespeicherten Kursen. Echte Anfangswerte weiterhin ausstehend.
+
+## 22.12.2026 – Depot-Prognose in Euro und Prozent (freigegebener Entwurf)
+
+- Euro bleibt Standard. Prozent zeigt die zeitgewichtete Modellrendite ab Jahresbeginn bzw. erster Einzahlung für sechs ETFs, die Summe und den separaten ATX. Die täglichen Anfangswerte enthalten die jeweilige Rate. Die Rendite des Gesamtdepots folgt den modellierten Beständen. Vorschau, fiktive Anfangswerte, Jahresperformance und Langfristprognose bleiben erhalten.
+- Privat/ETFs/index.html, tests/forecast.test.cjs, tests/charts.test.cjs, scripts/monitor-etf.cjs und dieses Protokoll. Branch etf-forecast-return-toggle, Ausgangsstand 75f0f845a00e3cf0fb703fa31ed93c5aa18549bb. Rücknahme über Revert des zugehörigen PR.
+- Lokale Modellprüfung und Chromium-Vorschau aller drei Ansichten bei 390 und 1440 px erfolgreich. CI und Live-Prüfung ausstehend.
