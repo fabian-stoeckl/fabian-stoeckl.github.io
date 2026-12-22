@@ -1,7 +1,7 @@
 <!-- website-area: {"name": "ETF", "paths": ["Privat/ETFs/", "Privat/etfs/"]} -->
 # Bereichsprotokoll: ETF
 
-**Stand:** 22.12.2026. **Status:** Entwurf zur freigegebenen ETF-Vorschau; Tests und Veröffentlichung siehe PR, Live-Kontrolle ausstehend.
+**Stand:** 22.12.2026. **Status:** Neustart 2027 und Depot-Prognose veröffentlicht; Live-Kontrolle am 22.12.2026 erfolgreich; tatsächliche Startwerte ausstehend.
 
 ## Geltungsbereich
 
@@ -77,7 +77,7 @@ Quelle: ältere Chats insbesondere 02.–07.10.2026 über Personal Context; tech
 - Auch `tests/charts.test.cjs` entspricht wieder PR #41 und prüft die warmen ETF-Farben gegen die Morgenzeitung. Andere Website-Bereiche, Ausgaben und ETF-Daten bleiben unverändert.
 - PR #46 setzte zwischenzeitlich irrtümlich **auch** die ETF-Farben zurück; diese Fehlinterpretation ist korrigiert. Für spätere Wünsche gelten die beiden getrennten Entscheidungen: alte Kunst-Kacheln auf `/Privat/`, warme ETF-Farben auf `/Privat/ETFs/`.
 
-## 22.12.2026 – Neustart 2027 und Depot-Prognose (freigegebener Entwurf)
+## 22.12.2026 – Neustart 2027 und Depot-Prognose (freigegeben und veröffentlicht)
 
 - Nutzerfreigabe zur Veröffentlichung nach erfolgreichen Prüfungen am 22.12.2026, einschließlich korrigierter vollständig sichtbarer Jahresend-Zielkreise. Freigegeben wurde die vollständige interaktive Designvorschau mit fiktiven Daten; echte Website verwendet keine fiktiven Kursreihen.
 - Beide Ansichten starten am 01.01.2027, bestehendes warmes Design, Doppelregler, sechs Einzel-ETFs, gewichtet gesamt, ATX separat; Wechselkurse unverändert nur in der Performance. 2026-Schlusskurse bleiben als Berechnungsbasis gespeichert; keine rückwirkende Änderung an gespeicherten Finanzdaten.
@@ -85,10 +85,17 @@ Quelle: ältere Chats insbesondere 02.–07.10.2026 über Personal Context; tech
 - Neue Sicht summiert sechs einzeln aufgezinste Depotwerte, 1.000 € monatlich zum 2. bzw. nächsten regulären Xetra-Handelstag (Modellannahme; erster modellierter Termin 04.01.2027). ATX ohne Sparrate mit vorläufiger 6-%-Annahme. Renditeannahmen inkl. Thesaurierung und angenommener interner Kosten, vor persönlicher KESt, ohne Spread; Steuerzahlung aus Verrechnungskonto. Kein separater Kursabruf zur Modellrechnung.
 - Startwerte sind bis zum Screenshot ausdrücklich fiktiv (35.000 € plus 650 € ATX). Startwerte per ETF am 01.01. ergänzen, Demo-Kennzeichnung erst dann entfernen. Nutzer hat öffentliche Darstellung erlaubt; keine Screenshots ins Repository. Jahresstart = vorheriges Jahresende; Linien nur bis heute (Wien), Zielwert als eigener Kreis; vor Neustart keine Prognoselinie oder vorgetäuschte Kurse.
 - Dateien: `Privat/ETFs/index.html`, `Privat/ETFs/etfs.json`, `tests/charts.test.cjs`, `tests/forecast.test.cjs`, `package.json`, dieses Protokoll. Kein manueller Kurs-Updater-Lauf. Automatischer Updater übernimmt die geänderte Liste beim nächsten regulären Abruf; bis dahin kann IUSN real keine Daten anzeigen.
-- Rücknahmebasis: `dfc2ba9ebd44b5649be9b6dfb30ec8d3a49aab4c`; Branch `etf-2027-depot-prognose`. Lokale Tests mit Mockdaten; GitHub-CI/Deployment und Live-Check im PR dokumentieren. Freigabe erteilt, Merge nur nach erfolgreichen erforderlichen Checks.
+- Rücknahmebasis: `dfc2ba9ebd44b5649be9b6dfb30ec8d3a49aab4c`; Branch `etf-2027-depot-prognose`. Lokale Tests mit Mockdaten; GitHub-CI/Deployment und Live-Check im PR dokumentieren. Freigabe erteilt; Merge nach erfolgreichen erforderlichen Checks, siehe nachfolgenden Prüfvermerk.
 
 ## Offen (Stand 22.12.2026)
 
 - Am 01.01.2027 tatsächliche Einzel-Depotwerte und Sparplan-Ausführung verifizieren; Demo-Werte ersetzen.
 - Small-Cap- und ATX-Renditeannahmen sind vorläufige Modellannahmen, keine zuverlässigen Jahresprognosen.
 - Bestehende Altpositionen außerhalb der sechs ETFs und ATX sind nicht in der Prognose enthalten; Vergleich mit demselben Bestand.
+
+## Veröffentlichung und Live-Kontrolle am 22.12.2026
+
+- [PR #391](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/391), geprüfter Stand `8b1380536739b2063c80a3a75a50eab30668e55b`, Merge `40c9b8e703c33cc4d7c979045423512eb6632e26`. [Verify site](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51070455831) vollständig erfolgreich (Updater-Fehler-/Börsenkalendertests nur mit Fixtures, Kontext, ETF-Mathematik, Jekyll-Build, sechs Bildschirmbreiten, gesamte gebaute Vorschau), [Pressespiegel gate](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51070455816) erfolgreich. Lokale ETF-/Routen-/Kontextchecks und sechs responsive Browsertests ebenfalls bestanden. Keine lokale Jekyll-Installation.
+- Reguläre automatische Kursaktualisierung durch den Merge ausgelöst; [Update ETF data](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51071657822) erfolgreich, einzig geänderte Datei im Kindcommit `0adc70487e98ca068dfeaae8f32bb2f8a16d7fd0`: `Privat/ETFs/data/etf_data.json`. Älterer Pages-Lauf wurde durch neueren Stand abgelöst; [Pages-Deployment](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51071757411) completed/success für diesen Kindcommit.
+- Öffentliche [ETF-Seite](https://www.fabian-stoeckl.com/Privat/ETFs/) am 22.12. tatsächlich im Browser geöffnet und zwischen Jahresperformance und Depot-Prognose umgeschaltet. Sechs Fonds (inkl. IUSN), gewichtetes Gesamt und ATX sichtbar, 2027 als erster Zeitraum; keine erfundenen Ist-Kurse. Modellstatus zeigt Start am 01.01.2027, 35.000 € fiktiver Startwert (ohne ATX), 50.141 € fiktiver Zielwert, ATX separat 650 € Start / 689 € Ziel; Zielkreise im sichtbaren Chart vollständig. Keine Seiten-JavaScript-Fehler festgestellt. Live-Mobilprüfung nicht vorgenommen, responsive Prüfung auf Mock- und Buildstand erfolgreich.
+- Kalendereintrag am 01.01.2027 12:00 Uhr (Wien) zur Zusendung der tatsächlichen Depotwerte bestätigt. Keine tatsächlichen Depotwerte publiziert. Dokumentationsnachpflege erfolgt über eigenen PR.
