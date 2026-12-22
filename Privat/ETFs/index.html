@@ -35,12 +35,39 @@ a:hover{color:var(--accent)}
 .projection .year-range strong{font-weight:750}
 [hidden]{display:none!important}
 @media(max-width:480px){.view-switch{width:100%}.view-switch button{flex:1;padding:10px 8px}.projection .year-key{min-width:0;flex:1 1 200px}}
+/* Additional model views use the existing dashboard palette and cards. */
+.view-switch{flex-wrap:wrap}
+.view-switch button{min-width:0;overflow-wrap:anywhere}
+.model-overview{margin:0 0 24px}
+.model-overview h3,.long-summary h3{margin:0 0 10px;font-size:15px}
+.model-breakdowns,.long-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.model-metric{padding:14px;border:1px solid var(--line);border-radius:11px;background:#f8f1e8;min-width:0}
+.model-big{font-size:23px;font-weight:800;letter-spacing:-.03em;margin:4px 0 12px}
+.model-bar{height:12px;display:flex;overflow:hidden;border-radius:5px;background:var(--line);margin:10px 0}
+.model-bar span{min-width:0}
+.model-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;margin:6px 0;font-variant-numeric:tabular-nums}
+.model-row strong{text-align:right}
+.model-label{display:flex;align-items:center;gap:6px;min-width:0}
+.model-key{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+.weights{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.weights th,.weights td{padding:9px 5px;text-align:right;border-bottom:1px solid var(--line)}
+.weights th:first-child,.weights td:first-child{text-align:left;overflow-wrap:anywhere}
+.weights th{font-size:11px;color:var(--muted);font-weight:750}
+.weights tbody tr:last-child td{border-bottom:0}
+.long-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0}
+.long-controls label{font-size:13px;font-weight:750;display:flex;flex-direction:column;gap:6px}
+.long-controls select,.long-controls input{font:inherit;background:#f8f1e8;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;max-width:100%}
+.long-controls input{width:110px}
+.long-chart{height:390px}
+.long-summary .model-metric{border-top:3px solid var(--scenario)}
+@media(max-width:480px){.view-switch button{flex:1 1 90px;padding:9px 5px;font-size:12px}.weights th,.weights td{padding:7px 3px;font-size:11px}.long-chart{height:295px}}
+@media(max-width:380px){.view-switch button{flex:1 1 43%}.view-switch button:last-child{flex-basis:100%}}
 </style>
 </head>
 <body><main class="wrap">
 <a class="back" href="../">← Privat</a>
 <div class="top"><div><h1 id="pageTitle">ETF Jahresperformance</h1></div><div id="status" class="status" role="status" aria-live="polite">Daten werden geladen …</div></div>
-<nav class="view-switch" aria-label="Ansicht"><button id="performanceTab" type="button" aria-pressed="true">ETF Jahresperformance</button><button id="forecastTab" type="button" aria-pressed="false">Depot-Prognose</button></nav><section class="controls">
+<nav class="view-switch" aria-label="Ansicht"><button id="performanceTab" type="button" aria-pressed="true">ETF Jahresperformance</button><button id="forecastTab" type="button" aria-pressed="false">Depot-Prognose</button><button id="longTab" type="button" aria-pressed="false">Langfristprognose</button></nav><section id="yearControls" class="controls">
 <div class="label">Jahre auswählen</div>
 <div class="range-values"><span id="fromLabel">2027</span><span id="toLabel">2027</span></div>
 <div class="slider-wrap"><div class="track"></div><div id="fill" class="fill"></div><input id="from" type="range"><input id="to" type="range"></div>
@@ -54,9 +81,18 @@ a:hover{color:var(--accent)}
 <section aria-labelledby="forecastSavingsTitle"><h2 id="forecastSavingsTitle" class="group-title">Sparplan-ETFs</h2>
 <p class="group-note" style="line-height:1.6;margin:0 0 24px">Erwartete Depotwerte in Euro ab 01.01.2027, einschließlich monatlicher Sparraten und Zinseszins. Die Linien reichen nur bis zum jeweiligen Stichtag; der erwartete Jahresendwert bleibt rechts als einzelner Zielpunkt sichtbar. <span id="forecastStartNote">Die Startwerte sind fiktiv, bis die tatsächlichen Depotwerte zum 01.01.2027 vorliegen.</span> Alle Renditen sind langfristige Modellannahmen, keine Kursprognosen. Thesaurierung und angenommene fondsinterne Kosten sind in den Renditen enthalten. Persönliche Steuern und Spreads sind nicht abgezogen. Sparraten am 2. bzw. nächsten regulären Xetra-Handelstag (Annahme).</p><div id="forecastGrid" class="grid"></div></section>
 <section class="separate" aria-labelledby="forecastPortfolioTitle"><h2 id="forecastPortfolioTitle" class="group-title">Sparplan gesamt</h2>
-<p class="group-note">Summe der sechs ETF-Depotwerte · S&P 500 35 % · Europa 22,5 % · Japan 10 % · Emerging Markets 12,5 % · Pacific 10 % · Small Cap 10 %. Monatlich 1.000 € · sparratengewichtete Renditeannahme 7,52 % p.a. · ohne ATX.</p><div id="forecastPortfolioGrid"></div></section>
+<p class="group-note">Summe der sechs ETF-Depotwerte · S&P 500 35 % · Europa 22,5 % · Japan 10 % · Emerging Markets 12,5 % · Pacific 10 % · Small Cap 10 %. Monatlich 1.000 € · sparratengewichtete Renditeannahme 7,52 % p.a. · ohne ATX.</p><div id="forecastPortfolioGrid"></div>
+<div class="card model-overview" style="margin-top:18px"><h2 class="group-title" style="margin-top:0;font-size:17px">Anfangsvermögen, Einzahlungen und Wertzuwachs</h2><p class="group-note">Kumuliert seit 01.01.2027, ohne ATX. Alle Beträge sind Modellwerte, keine Depotbuchungen.</p><div id="forecastBreakdown" class="model-breakdowns"></div></div>
+<div class="card"><h2 class="group-title" style="margin-top:0;font-size:17px">Modellierte Depotgewichtung</h2><p id="weightNote" class="group-note"></p><table class="weights"><thead><tr><th scope="col">ETF</th><th scope="col">Sparplan</th><th scope="col">Modell heute*</th><th scope="col">Jahresziel</th></tr></thead><tbody id="weightRows"></tbody></table><p class="meta">* Stand des letzten ausgewählten Jahres. Die Sparplangewichtung ist keine Soll-Depotgewichtung; es wird kein Rebalancing angenommen. Ohne ATX.</p></div></section>
 <section class="separate" aria-labelledby="forecastAtxTitle"><h2 id="forecastAtxTitle" class="group-title">Separat · ATX</h2>
 <p class="group-note">Eigenständige Anlage außerhalb des Sparplans · vorläufige Modellannahme von 6 % p.a. · ohne regelmäßige Einzahlungen.</p><div id="forecastExtraGrid" class="grid"></div></section>
+</div><div id="longView" hidden>
+<section aria-labelledby="longTitle"><h2 id="longTitle" class="group-title">Vermögensentwicklung über 25 Jahre</h2><p class="group-note" id="longStartNote"></p>
+<div class="card"><div class="head"><div><h2>Sparplan gesamt · 2027–2051</h2><div class="meta">25 volle Kalenderjahre bis 31.12.2051 (entspricht Beginn 2052) · 1.000 € monatlich · ohne ATX</div></div></div>
+<div class="long-controls"><label>Wertdarstellung<select id="longMode"><option value="nominal">Nominal in Euro</option><option value="real">Inflationsbereinigt (Euro 2027)</option></select></label><label>Inflation p.a. (%)<input id="longInflation" type="number" min="0" max="10" step="0.5" value="2"></label></div>
+<p class="group-note" style="margin:0 0 12px">Pessimistisch: je ETF −3 Prozentpunkte zur Basisannahme. Optimistisch: je ETF +3 Prozentpunkte. Einzahlungen bleiben nominal konstant; keine persönlichen Steuern, keine Umschichtung. Szenarien sind illustrative Modellannahmen, keine Wahrscheinlichkeiten oder Garantien.</p>
+<div id="longSummary" class="long-summary"></div><div class="chart long-chart"><canvas id="longCanvas"></canvas></div></div></section>
+<section class="separate" aria-labelledby="longAtxTitle"><h2 id="longAtxTitle" class="group-title">Separat · ATX</h2><p class="group-note">Ohne regelmäßige Einzahlungen. Modellannahme 6 % p.a. (Szenarien 3 % / 6 % / 9 %).</p><div id="longAtxSummary" class="long-summary"></div></section>
 </div></main>
 <script>
 let payload,charts=[];
@@ -287,6 +323,39 @@ function forecastRows(a,y){
 }
 function yearStartLabel(a,y){return euro(yearStart(a,y))}
 function endValue(a,y){return valueAt(a,y,daysInYear(y))}
+// Shared breakdown and scenario mathematics. No actual depot connection.
+function modelElapsed(y,date=todayISO()){
+ const days=daysInYear(y),n=Math.floor((stamp(date)-Date.UTC(y,0,1))/DAY)+1;
+ return n<=1?0:Math.min(days,n);
+}
+function investedThrough(a,y,elapsed){
+ if(a.isPortfolio)return assets.reduce((sum,c)=>sum+investedThrough(c,y,elapsed),0);
+ return a.monthly*(12*(y-2027)+depositDates(y).filter(d=>d<elapsed).length);
+}
+function breakdown(a,y,elapsed){
+ const start=yearStart(a,2027),paid=investedThrough(a,y,elapsed);
+ // End-of-day convention matches forecastRows; exact midnight boundary for completed years.
+ const value=valueAt(a,y,elapsed===0||elapsed===daysInYear(y)?elapsed:elapsed-0.000001);
+ return {start,paid,growth:value-start-paid,value};
+}
+function modelWeights(y,elapsed){
+ const parts=assets.map(a=>({a,value:breakdown(a,y,elapsed).value}));
+ const total=parts.reduce((sum,p)=>sum+p.value,0);
+ return parts.map(({a,value})=>({ticker:a.ticker,name:a.short,savings:savingsWeights[a.ticker]*100,weight:total>0?100*value/total:null}));
+}
+const scenarios=[{name:"Pessimistisch",offset:-.03,color:"#884b2d"},{name:"Basis",offset:0,color:"#234f63"},{name:"Optimistisch",offset:.03,color:"#607d44"}];
+function longProjection(offset=0,includeAtx=false,inflation=0){
+ const source=includeAtx?[assetConfig.at(-1)]:assets;
+ const portfolio=source.map(a=>({...a,rate:a.rate+offset}));
+ const start=source.reduce((n,a)=>n+a.start,0),monthly=source.reduce((n,a)=>n+a.monthly,0);
+ const points=[{year:2027,elapsed:0,value:start,paid:0,nominal:start}];
+ for(let i=1;i<=25;i++){
+  const year=2026+i;
+  const nominal=portfolio.reduce((sum,a)=>sum+endValue(a,year),0);
+  points.push({year:year+1,elapsed:i,value:nominal/Math.pow(1+inflation,i),paid:12*i*monthly,nominal});
+ }
+ return points;
+}
 function clearCharts(){charts.forEach(c=>c.destroy());charts=[];}
 let currentView="performance";
 function chartAsset(a,chosen){
@@ -312,12 +381,45 @@ function chartAsset(a,chosen){
     card.querySelector(".year-legend").appendChild(b);
   });
 }
-function renderForecast(){document.getElementById("forecastStartNote").textContent=startValuesAreDemo?"Die Startwerte sind fiktiv, bis die tatsächlichen Depotwerte zum 01.01.2027 vorliegen.":"Startwerte: bestätigte Depotwerte vom 01.01.2027.";clearCharts();["forecastGrid","forecastPortfolioGrid","forecastExtraGrid"].forEach(id=>document.getElementById(id).innerHTML="");const chosen=selected();[...assets,totalAsset,assetConfig.at(-1)].forEach(a=>chartAsset(a,chosen));}
-function renderActive(){if(currentView==="forecast")renderForecast();else render();}
+const breakdownColors=["#9b9184","#234f63","#607d44"];
+const decimalPct=v=>v===null?"–":v.toLocaleString("de-AT",{minimumFractionDigits:1,maximumFractionDigits:1})+" %";
+function renderBreakdown(){
+ const y=selected().at(-1),elapsed=modelElapsed(y),date=elapsed?asDate(Date.UTC(y,0,1)+(elapsed-1)*DAY):y+"-01-01";
+ const items=[{title:"Modellstand · "+shortDate(date),...breakdown(totalAsset,y,elapsed)},{title:"Jahresziel · 31.12."+y,...breakdown(totalAsset,y,daysInYear(y))}];
+ document.getElementById("forecastBreakdown").innerHTML=items.map(b=>{
+  const parts=[["Anfangsvermögen",b.start],["Einzahlungen",b.paid],["Wertzuwachs",b.growth]];
+  const bar=b.growth>=0&&b.value>0?'<div class="model-bar" aria-hidden="true">'+parts.map((p,i)=>'<span style="background:'+breakdownColors[i]+';width:'+Math.max(0,100*p[1]/b.value)+'%"></span>').join("")+'</div>':"";
+  return '<div class="model-metric"><h3>'+b.title+'</h3><div class="model-big">'+euro(b.value)+'</div>'+bar+parts.map((p,i)=>'<div class="model-row"><span class="model-label"><span class="model-key" style="background:'+breakdownColors[i]+'"></span>'+p[0]+'</span><strong>'+euro(p[1])+'</strong></div>').join("")+'</div>';
+ }).join("");
+ const current=modelWeights(y,elapsed),target=modelWeights(y,daysInYear(y));
+ document.getElementById("weightNote").textContent="Rechnerische Verteilung am "+shortDate(date)+" und zum 31.12."+y+" im Vergleich zur monatlichen Sparratenverteilung."+(startValuesAreDemo?" Grundlage: fiktive Startwerte.":"");
+ document.getElementById("weightRows").innerHTML=current.map((w,i)=>'<tr><th scope="row">'+w.name+'</th><td>'+decimalPct(w.savings)+'</td><td>'+decimalPct(w.weight)+'</td><td>'+decimalPct(target[i].weight)+'</td></tr>').join("");
+}
+function renderLong(){
+ clearCharts();
+ const mode=document.getElementById("longMode").value,input=document.getElementById("longInflation");
+ const inflation=mode==="real"?Math.max(0,Math.min(10,Number(input.value)||0))/100:0;
+ input.disabled=mode!=="real";
+ document.getElementById("longStartNote").textContent=(startValuesAreDemo?"Fiktive Startwerte bis zum Depot-Screenshot. ":"Bestätigte Startwerte vom 01.01.2027. ")+"Modellrechnung ab 01.01.2027 mit denselben fondsbezogenen Renditen und monatlichen Sparraten wie die Depot-Prognose.";
+ const label=mode==="real"?"Kaufkraft in Euro 2027":"Nominaler Wert in Euro";
+ const series=scenarios.map(sc=>({...sc,points:longProjection(sc.offset,false,inflation)}));
+ function cards(data,atx=false){
+  return data.map(sc=>{
+   const last=sc.points.at(-1),rate=(atx?.06:totalAsset.rate)+sc.offset;
+   return '<div class="model-metric" style="--scenario:'+sc.color+'"><h3>'+sc.name+'</h3><div class="meta">'+decimalPct(rate*100)+' p.a. '+(atx?"":"· Sparraten-gewichtet")+'</div><div class="model-big">'+euro(last.value)+'</div><div class="meta">'+label+' am 31.12.2051'+(mode==="real"?" · nominal "+euro(last.nominal):"")+'</div></div>';
+  }).join("");
+ }
+ document.getElementById("longSummary").innerHTML=cards(series);
+ document.getElementById("longAtxSummary").innerHTML=cards(scenarios.map(sc=>({...sc,points:longProjection(sc.offset,true,inflation)})),true);
+ charts.push(new Chart(document.getElementById("longCanvas"),{type:"line",data:{datasets:series.map(sc=>({label:sc.name,data:sc.points.map(p=>({x:p.year,y:p.value})),borderColor:sc.color,backgroundColor:sc.color,pointRadius:0,pointHoverRadius:4,borderWidth:2,tension:0}))},options:{responsive:true,maintainAspectRatio:false,animation:false,layout:{padding:{right:9,top:8}},interaction:{mode:"index",intersect:false},plugins:{legend:{display:true},tooltip:{callbacks:{title(items){const y=items[0]?.parsed.x;return y===2027?"01.01.2027":"31.12."+(y-1)},label(ctx){return ctx.dataset.label+": "+fullEuro(ctx.parsed.y)}}}},scales:{x:{type:"linear",min:2027,max:2052,ticks:{stepSize:5,callback:v=>String(v)},title:{display:true,text:"Jahresbeginn (Endwert des Vorjahres)"}},y:{beginAtZero:true,ticks:{callback:v=>euro(v)},title:{display:true,text:label}}}}}));
+}
+function renderForecast(){document.getElementById("forecastStartNote").textContent=startValuesAreDemo?"Die Startwerte sind fiktiv, bis die tatsächlichen Depotwerte zum 01.01.2027 vorliegen.":"Startwerte: bestätigte Depotwerte vom 01.01.2027.";clearCharts();["forecastGrid","forecastPortfolioGrid","forecastExtraGrid"].forEach(id=>document.getElementById(id).innerHTML="");const chosen=selected();[...assets,totalAsset,assetConfig.at(-1)].forEach(a=>chartAsset(a,chosen));renderBreakdown();}
+function renderActive(){if(currentView==="forecast")renderForecast();else if(currentView==="long")renderLong();else render();}
 let loadError=false,loading=true;
 function updateStatus(){
  const status=document.getElementById("status");
  status.classList.remove("warning");
+ if(currentView==="long"){status.textContent=(startValuesAreDemo?"Fiktive Startwerte · ":"")+"25-jährige Modellrechnung · Keine Live-Kurse";return;}
  if(currentView==="forecast"){
   status.textContent=(startValuesAreDemo?"Fiktive Startwerte · ":"")+"Modellrechnung · "+(todayISO()<"2027-01-01"?"Start am 01.01.2027":"Stand "+shortDate(todayISO()))+" · Keine Live-Kurse";
   return;
@@ -333,9 +435,12 @@ function switchView(view){
  currentView=view;
  document.getElementById("performanceView").hidden=view!=="performance";
  document.getElementById("forecastView").hidden=view!=="forecast";
+ document.getElementById("longView").hidden=view!=="long";
+ document.getElementById("yearControls").hidden=view==="long";
  document.getElementById("performanceTab").setAttribute("aria-pressed",String(view==="performance"));
  document.getElementById("forecastTab").setAttribute("aria-pressed",String(view==="forecast"));
- document.getElementById("pageTitle").textContent=view==="performance"?"ETF Jahresperformance":"Depot-Prognose";
+ document.getElementById("longTab").setAttribute("aria-pressed",String(view==="long"));
+ document.getElementById("pageTitle").textContent=view==="performance"?"ETF Jahresperformance":view==="forecast"?"Depot-Prognose":"Langfristprognose";
  updateStatus();renderActive();
 }
 async function init(){
@@ -344,6 +449,9 @@ async function init(){
  f.min=t.min=0;f.max=t.max=ys.length-1;f.step=t.step=1;f.value=Math.max(0,ys.length-2);t.value=ys.length-1;f.oninput=t.oninput=updateRangeUI;
  document.getElementById("performanceTab").onclick=()=>switchView("performance");
  document.getElementById("forecastTab").onclick=()=>switchView("forecast");
+ document.getElementById("longTab").onclick=()=>switchView("long");
+ document.getElementById("longMode").onchange=renderLong;
+ document.getElementById("longInflation").onchange=renderLong;
  updateStatus();updateRangeUI();
  try{const r=await fetch("data/etf_data.json?v="+Date.now());if(!r.ok)throw Error("HTTP "+r.status);payload=normalizePayload(await r.json());}
  catch(e){loadError=true;}
