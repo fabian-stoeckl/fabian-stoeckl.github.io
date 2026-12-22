@@ -136,3 +136,7 @@ Eigenständige neue Zeitung: `Privat/Pressespiegel/`. Die vertraute klassische V
 - Entwurf auf `pressespiegel/gesamtfeedback-20261222`, Basis und Rücknahmestand `8c59ade5bc483b4e4c944eba666c053c850dfbc3`. PR und Commit über die Branch-Historie.
 - In index.html und feedback-suggestions.js entfallen feste und personalisierte Vorlagen nur beim gemeinsamen Gesamtfeedback von „Heute wichtig“ und „Vertiefungen“. Neutraler Platzhalter. Artikelgründe, Präferenzseite und vorhandene Rückmeldungen bleiben erhalten.
 - tests/morgenzeitung-neu-browser.cjs prüft beide Tabs, freie Eingabe und die getrennte Kennzeichnung auf der Präferenzseite. Lokaler Feedbacktest bestanden. Lokales Chromium fehlt. Vorschau, Freigabe, CI, Veröffentlichung und Liveprüfung offen.
+
+### Abschluss 22.12.2026
+- [PR #409](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/409) nach Freigabe der mobilen Vorschau (6f7172e) und drei erfolgreichen PR-Prüfungen einschließlich Mobil- und Desktoptests mit simuliertem Feedback zusammengeführt. Commit `317f46042664c7a2e811ac6fbc2e051ef69d8985`, [Pages erfolgreich](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51177515026).
+- Live im Browser ohne Anmeldung geprüft. In beiden Rubriken folgt auf die Frage direkt das Freitextfeld mit Speicherbutton. „Schon bekannt“ bleibt bei allen 20 Meldungen und 10 Vertiefungen vorhanden. Kein echtes Feedback übermittelt. Keine offenen Schritte für diese Änderung.
