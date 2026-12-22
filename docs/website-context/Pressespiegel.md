@@ -1,7 +1,7 @@
 <!-- website-area: {"name": "Pressespiegel", "paths": ["Privat/Pressespiegel/"]} -->
 # Bereichsprotokoll: Pressespiegel
 
-**Stand:** 29.10.2026
+**Stand:** 22.12.2026
 
 Eigenständige neue Zeitung: `Privat/Pressespiegel/`. Die vertraute klassische V3-Oberfläche wird bewusst als Grundlage kopiert: Papierfarben, Typografie, die Tabs „Heute wichtig“/„Vertiefungen“, Bewertungen und Schnellgründe, stets offenes Freitextfeedback mit Formulierungsvorschlägen, eigene Präferenzseite.
 
@@ -131,3 +131,8 @@ Eigenständige neue Zeitung: `Privat/Pressespiegel/`. Die vertraute klassische V
 - Vorbereitet: kompakte Sonntagsausgabe vom 13.12. mit vier Meldungen und zwei Vertiefungen; Originalbelege separat privat gesichert. Nur die Tagesdatei und der Index ändern den ausgelieferten Inhalt. Historische Ausgaben, Leserfeedback, Blogs und ETF unverändert.
 - Auswahl, Quellen-/Ereignisabgleich, Python-/JS- und Kontextprüfungen lokal erfolgreich. Pflicht-CI, Merge, Pages und öffentlicher Readback separat abzuwarten. Basis für Rücknahme: der Hauptbranch vor diesem Ausgabe-PR.
 - Der bisherige früh abbrechende Auftrag bleibt pausiert. Der Ersatz startet mit Originalrecherche und speichert einen privaten, wiederaufnehmbaren Stand; der Ausgang des ersten geplanten Morgenlaufs ist separat zu verifizieren.
+
+## 22.12.2026 – Gesamtfeedback ohne Vorschläge
+- Entwurf auf `pressespiegel/gesamtfeedback-20261222`, Basis und Rücknahmestand `8c59ade5bc483b4e4c944eba666c053c850dfbc3`. PR und Commit über die Branch-Historie.
+- In index.html und feedback-suggestions.js entfallen feste und personalisierte Vorlagen nur beim gemeinsamen Gesamtfeedback von „Heute wichtig“ und „Vertiefungen“. Neutraler Platzhalter. Artikelgründe, Präferenzseite und vorhandene Rückmeldungen bleiben erhalten.
+- tests/morgenzeitung-neu-browser.cjs prüft beide Tabs, freie Eingabe und die getrennte Kennzeichnung auf der Präferenzseite. Lokaler Feedbacktest bestanden. Lokales Chromium fehlt. Vorschau, Freigabe, CI, Veröffentlichung und Liveprüfung offen.
