@@ -1,7 +1,7 @@
 const fs=require('fs'),assert=require('node:assert/strict');
 const html=fs.readFileSync('Privat/ETFs/index.html','utf8');
 const source=html.slice(html.indexOf('function fxPoints('),html.indexOf('function renderFx('));
-const {fxPoints,fxQuote}=new Function(source+';return {fxPoints,fxQuote}')();
+const {fxPoints,fxQuote}=new Function('todayISO',source+';return {fxPoints,fxQuote}')(()=>new Date().toISOString().slice(0,10));
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-9, `${a} != ${b}`);
 const fixture=(a,b)=>({code:'USD',status:'ok',quote_units:'foreign_per_eur',series:{'2025':[{date:'2025-11-03',price:1/a},{date:'2025-11-04',price:1/b}]}});
 close(fxPoints(fixture(.80,.88),[2025]).at(-1).change,10);
@@ -19,3 +19,6 @@ assert.deepEqual(fxPoints({...dates,quote_units:'eur_per_foreign'},[2025]),[]);
 assert.deepEqual(fxPoints(dates,[]),[]);
 for(const code of ['KRW','TWD'])assert.ok(fxQuote(code,.0006622516556,9.037).startsWith('1 '+code+' = 0,000662252 EUR (+9,04%)'));
 console.log('PASS FX sanity A/B/C, reciprocal non-linearity, quote formatting, invalid/weekend dates, sorting, deduplication, 2025/single-year/multi-year references');
+
+
+assert.ok(fxQuote('USD',1,-0.00001).endsWith('(+0,00%)'));
