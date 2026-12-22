@@ -141,9 +141,10 @@ function article(a,index,section='Vertiefungen'){
 }
 function addSaveAction(section,statusId){
   const bar=el('div',undefined,'section-save');
-  const button=el('button','Alle Bewertungen speichern');button.type='button';
-  button.onclick=()=>$('feedback-form').requestSubmit();
-  const hint=el('p','Speichert die Bewertungen aus beiden Rubriken gemeinsam.','small');
+  const button=$('feedback-form').querySelector('button[type=submit]').cloneNode(true);
+  button.setAttribute('form','feedback-form');
+  button.disabled=false;
+  const hint=el('p','Speichert alle Bewertungen und Begründungen aus beiden Rubriken zusammen mit deinem Gesamtfeedback.','small');
   const state=el('p','','section-save-status');state.id=statusId;state.setAttribute('role','status');
   bar.append(button,hint,state);section.append(bar);
 }
@@ -332,7 +333,8 @@ $('feedback-form').onsubmit=async e=>{e.preventDefault();
   const submittedText=$('feedback').value;
   const groups=[[readerState.visibleHeadlines.slice(),'Heute wichtig'],
                 [readerState.visibleArticles.slice(),'Vertiefungen']];
-  const b=e.submitter||$('feedback-form').querySelector('button[type=submit]');
+  const saveButtons=document.querySelectorAll('.section-save button, #feedback-form button[type=submit]');
+  for(const button of saveButtons)button.disabled=true;
   try{
     const selected=await collectDraftRatings(submittedEdition.date,groups);
     // Unedited restored feedback is not a new author instruction to replace
@@ -350,7 +352,6 @@ $('feedback-form').onsubmit=async e=>{e.preventDefault();
       $('github-setup').scrollIntoView({behavior:'smooth'});
       throw Error('Bitte zuerst einmalig den GitHub-Zugang oben einrichten.');
     }
-    b.disabled=true;
     feedbackStatus('Wird gemeinsam auf GitHub gespeichert …');
     $('feedback-confirmation').hidden=true;
     const result=await DirectFeedback.submit(submittedEdition.date,selected,comment,token,
@@ -377,7 +378,7 @@ $('feedback-form').onsubmit=async e=>{e.preventDefault();
     if(edition!==submittedEdition)return;
     feedbackStatus(result.existing
       ? 'Beide Rubriken sind bereits auf GitHub gespeichert.'
-      : (result.updated?'Bewertungen beider Rubriken auf GitHub aktualisiert.':'Bewertungen beider Rubriken erfolgreich auf GitHub gespeichert.'));
+      : (result.updated?'Feedback für beide Rubriken auf GitHub aktualisiert.':'Feedback für beide Rubriken erfolgreich auf GitHub gespeichert.'));
     $('feedback-issue-link').href=result.html_url;
     $('feedback-confirmation').hidden=false;
   }catch(err){
@@ -386,12 +387,14 @@ $('feedback-form').onsubmit=async e=>{e.preventDefault();
       $('github-setup').hidden=false;
       $('github-connected').hidden=true;
     }
-  }finally{b.disabled=false;readerState.saving=false;}
+  }finally{
+    for(const button of saveButtons)button.disabled=false;
+    readerState.saving=false;
+  }
 };
 (async()=>{try{config=await(await fetch('./config.json',{cache:'no-store'})).json();if(config.mode!=='github')throw Error('Ungültiger Pressespiegel-Modus');
 $('feedback').maxLength=4000;
-// The existing submit button already has the correct label in HTML.
-refreshGitHubConnection();$('feedback').required=false;
+refreshGitHubConnection();
 const index=await GitHubPaper.json('./data/index.json');latestDate=index.dates[0];$('date').replaceChildren();
 for(const d of index.dates){const o=el('option',d);o.value=d;$('date').append(o);}
 $('operating-state').textContent='Ausgaben aus GitHub · Feedback wird nach einmaliger Verbindung direkt auf GitHub gespeichert.';
