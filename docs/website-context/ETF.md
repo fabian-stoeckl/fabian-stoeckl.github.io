@@ -177,3 +177,8 @@ Quelle: ältere Chats insbesondere 02.–07.10.2026 über Personal Context; tech
 - Euro bleibt Standard. Prozent zeigt die zeitgewichtete Modellrendite ab Jahresbeginn bzw. erster Einzahlung für sechs ETFs, die Summe und den separaten ATX. Die täglichen Anfangswerte enthalten die jeweilige Rate. Die Rendite des Gesamtdepots folgt den modellierten Beständen. Vorschau, fiktive Anfangswerte, Jahresperformance und Langfristprognose bleiben erhalten.
 - Privat/ETFs/index.html, tests/forecast.test.cjs, tests/charts.test.cjs, scripts/monitor-etf.cjs und dieses Protokoll. Branch etf-forecast-return-toggle, Ausgangsstand 75f0f845a00e3cf0fb703fa31ed93c5aa18549bb. Rücknahme über Revert des zugehörigen PR.
 - Lokale Modellprüfung und Chromium-Vorschau aller drei Ansichten bei 390 und 1440 px erfolgreich. CI und Live-Prüfung ausstehend.
+
+## 22.12.2026 – Umschalter veröffentlicht
+
+- [PR #404](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/404), Head 121d6812e89a01a2bb13e120a8a59c90efdadab8, Merge aa8dcf034e45c7caac79b9706d7027b8de36bab0. [Verify site](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51106391944), Pressespiegel gate und [Pages](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51106821608) erfolgreich. Lokale Browserprüfung von 320 bis 1440 px bestanden.
+- Öffentliche Demo im Browser geprüft. Euro voreingestellt, alle acht Karten auf Prozent umgeschaltet. Sparplan am 30.06.2028 bei +3,70 %, Jahresziel +7,59 %. [Automatischer Monitor](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51106826624) bei manueller Kontrolle noch in der Browserinstallation. Echte Anfangswerte ausstehend.
