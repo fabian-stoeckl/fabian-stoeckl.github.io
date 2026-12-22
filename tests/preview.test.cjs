@@ -8,7 +8,7 @@ const pages = [
   { name: 'homepage', path: '/', ready: 'h1' },
   { name: 'dashboard', path: '/Privat/', ready: '.grid' },
   { name: 'etf-dashboard', path: '/Privat/ETFs/', ready: '.year-key' },
-  { name: 'pressespiegel', path: '/Privat/Pressespiegel/', ready: '#tab-blogs' },
+  { name: 'pressespiegel', path: '/Privat/Pressespiegel/', ready: '#tab-articles' },
   { name: 'pressespiegel-prefs', path: '/Privat/Pressespiegel/praeferenzen.html', ready: 'h1' },
 ];
 const viewports = [

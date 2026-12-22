@@ -144,3 +144,5 @@ Eigenständige neue Zeitung: `Privat/Pressespiegel/`. Die vertraute klassische V
 ## 22.12.2026 – Navigation ohne Blogs
 - Entwurf auf `pressespiegel/zwei-reiter-20261222`, Basis `b2f97aca9d9a4586d85e3de77fe19a6bb1f11ae2`. Der Reader zeigt nur „Heute wichtig“ und „Vertiefungen“. Blogliste, Dialog und Feedabruf im Reader entfallen. RSS-Synchronisierung, gespeicherte Daten und Feedback bleiben unverändert.
 - index.html, app.js, style.css, Reader-Tests und DEVELOPMENT.md angepasst. Vorschau, Freigabe, CI und Liveprüfung ausstehend.
+
+- Ergänzung zu PR #411 nach Freigabe der Navigation. Auch Blogliste, RSS-Workflow, Parser und die zugehörigen Tests entfallen. Der allgemeine Vorschautest wartete noch auf den entfernten Tab und prüft jetzt Vertiefungen. Die separate Datenkopie auf blogs-live wird nach Abschaltung der Synchronisierung entfernt. Bestehende Tagesausgaben bleiben unverändert.

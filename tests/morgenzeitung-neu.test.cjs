@@ -23,10 +23,6 @@ for(const removed of ['Morgenzeitung-Neu','Persoenliche-Zeitung','Pressespiegel-
 }
 assert.equal(fs.existsSync(path+'data/historisch'),false,'No unused historical files in active Pressespiegel');
 
-const blogData=JSON.parse(fs.readFileSync(path+'data/blogs.json','utf8'));
-assert.ok(blogData.posts.length>=5,'RSS fallback retains five or more posts');
-assert.equal(blogData.author,'Noah Smith');
-assert.match(fs.readFileSync('scripts/sync_blogs.py','utf8'),/prior_summaries/);
 assert.match(fs.readFileSync(path+'rating-reasons.js','utf8'),/begruendungsvorschlaege.json/);
 assert.match(fs.readFileSync(path+'app.js','utf8'),/details.open=true/);
 assert.match(pref,/id="profile-text"/);
@@ -44,7 +40,6 @@ assert.match(fs.readFileSync(path+'feedback-suggestions.js','utf8'),/Genaueres F
 for(const n of ['app','github','direct-feedback','rating-reasons','editorial-extras','feedback-suggestions','preferences']){
  execFileSync(process.execPath,['--check',path+n+'.js']);
 }
-execFileSync('python3',['-m','unittest','discover','-s','tests','-p','test_noahpinion_feed.py','-v']);
 const dates=JSON.parse(fs.readFileSync(path+'data/index.json','utf8')).dates;
 assert.ok(dates.length);
 assert.ok(!dates.includes('2026-10-28'),'Retired preview no longer published');
