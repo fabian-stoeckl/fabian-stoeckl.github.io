@@ -14,7 +14,7 @@ const FeedbackSuggestions=(()=>{
     'Mehr davon: Diese Analyse hat mir eine neue Sichtweise eröffnet.'
   ];
   let personalized=[],currentRequest=0;
-  const fields=['feedback','preference-comment'].map(id=>document.getElementById(id)).filter(Boolean);
+  const fields=[document.getElementById('preference-comment')].filter(Boolean);
   const containsLine=(value,phrase)=>String(value).split('\n').some(line=>line.trim()===phrase);
   function getSelected(field){
     return (selected.get(field)||[]).filter(s=>containsLine(field.value,s));
@@ -67,7 +67,7 @@ const FeedbackSuggestions=(()=>{
   async function loadPrivateSuggestions(token){
     const request=++currentRequest;
     personalized=[];renderPrivate();
-    if(!token)return;
+    if(!token||!fields.length)return;
     try{
       const url='https://api.github.com/repos/fabian-stoeckl/morgenzeitung-feedback/contents/morgenzeitung-neu/begruendungsvorschlaege.json';
       const response=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',
