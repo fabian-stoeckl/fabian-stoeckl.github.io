@@ -1,7 +1,7 @@
 const fs=require('fs'),assert=require('node:assert/strict');
 const html=fs.readFileSync('Privat/ETFs/index.html','utf8');
 const source=html.slice(html.indexOf('function pct('),html.indexOf('function clearCharts()'));
-const o=new Function(source+';return {initialETFs,savingsWeights,expectedRates,assetConfig,assets,totalAsset,depositDates,yearStart,valueAt,endValue,forecastRows,daysInYear,expectedAnnualReturn,breakdown,modelWeights,modelElapsed,longProjection};')();
+const o=new Function(source+';return {initialETFs,savingsWeights,expectedRates,assetConfig,assets,totalAsset,depositDates,yearStart,valueAt,endValue,forecastRows,daysInYear,expectedAnnualReturn,breakdown,modelWeights,modelElapsed,longProjection,longBreakdown};')();
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,a+' != '+b);
 assert.deepEqual(o.initialETFs,JSON.parse(fs.readFileSync('Privat/ETFs/etfs.json','utf8')));
 assert.equal(o.assets.length,6);
@@ -43,3 +43,9 @@ assert.ok(low.at(-1).value<base.at(-1).value&&base.at(-1).value<high.at(-1).valu
 close(real.at(-1).value,base.at(-1).value/Math.pow(1.02,25));
 close(o.longProjection(0,true,0).at(-1).value,650*Math.pow(1.06,25));
 console.log('PASS cumulative decomposition, model weights, 25-year scenario and inflation math');
+
+const nominalBreakdown=o.longBreakdown(0),realBreakdown=o.longBreakdown(.02);
+close(nominalBreakdown.start,35000);close(nominalBreakdown.paid,300000);close(nominalBreakdown.value,o.longProjection(0,false,0).at(-1).value);close(nominalBreakdown.start+nominalBreakdown.paid+nominalBreakdown.growth,nominalBreakdown.value);
+close(realBreakdown.start,35000);assert.ok(realBreakdown.paid<300000&&realBreakdown.paid>0);close(realBreakdown.value,o.longProjection(0,false,.02).at(-1).value);close(realBreakdown.start+realBreakdown.paid+realBreakdown.growth,realBreakdown.value);
+assert.ok(o.longBreakdown(.015).value>o.longBreakdown(.025).value);
+console.log('PASS nominal and inflation-adjusted breakdown');

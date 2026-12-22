@@ -27,3 +27,10 @@ assert.equal(calendarDay('2026-12-31'),366);
 assert.equal(monthStarts.length,12);assert.equal(new Set(monthStarts.map(monthLabel)).size,12);
 assert.deepEqual(monthStarts,[1,32,61,92,122,153,183,214,245,275,306,336]);
 console.log('PASS annual prior-close returns, 2025 baseline, missing basis, weighted portfolio, month boundaries and leap years');
+
+// Fixed savings weights are reapplied independently to every calendar year.
+const split=Object.keys(savingsWeights).map((ticker,i)=>({ticker,status:'ok',series:{2026:[p('2026-12-30',100)],2027:[p('2027-01-04',100),p('2027-12-30',i===0?200:100)],2028:[p('2028-01-03',i===0?200:100),p('2028-12-29',i===0?400:100)]}}));
+const fixed=savingsPortfolio(split,[2027,2028],[2027,2028]);
+close(seriesFor(fixed,2027).at(-1).performance,100*Object.values(savingsWeights)[0]);
+close(seriesFor(fixed,2028).at(-1).performance,100*Object.values(savingsWeights)[0]);
+console.log('PASS fixed annual savings weights');

@@ -61,6 +61,17 @@ const assert = require('assert');
     assert.equal(await page.locator('#performanceView canvas').count(),9);
     const issues = await page.evaluate(()=>{
       const issues=[];
+      const tickValues=[7.200000000000001,-0.000000000001,-2.6999999999999997,0,9.25];
+      const labels=['7,2 %','0 %','-2,7 %','0 %','9,25 %'];
+      for(const chart of charts){
+        if(tickValues.some((v,i)=>chart.options.scales.y.ticks.callback(v)!==labels[i]))issues.push('unformatted percentage axis');
+        if(chart.scales.y.ticks.some(t=>! /^-?[0-9.]+(?:,[0-9]{1,2})? %$/.test(t.label)))issues.push('invalid percentage tick label');
+        if(new Set(chart.scales.y.ticks.map(t=>t.label)).size!==chart.scales.y.ticks.length)issues.push('duplicate percentage labels');
+        if(chart!==Chart.getChart(document.querySelector('.fx-card canvas'))){
+          const label=chart.options.plugins.tooltip.callbacks.label({dataset:{label:'2027'},parsed:{y:7.200000000000001}});
+          if(label!=='2027: +7,20 %')issues.push('unformatted performance tooltip');
+        }
+      }
       if(document.documentElement.scrollWidth>innerWidth)issues.push('horizontal overflow');
       for(const canvas of document.querySelectorAll('#performanceView canvas')){
         const c=Chart.getChart(canvas);
@@ -119,6 +130,8 @@ const assert = require('assert');
       for(const chart of charts){
         for(const [i,d] of chart.data.datasets.entries()){
           if(d.label==='2028'&&d.data.at(-1)?.date!=='2028-06-30')issues.push('future line');
+          if(chart.options.plugins.tooltip.callbacks.label({dataset:d,parsed:{y:1234.560000000001}})!==d.label+': '+fullEuro(1234.56))issues.push('unformatted forecast tooltip');
+          if(chart.options.scales.y.ticks.callback(1234.560000000001)!==euro(1235))issues.push('unformatted forecast axis');
           if(d.isTarget&&(d.clip!==false||chart.width-chart.getDatasetMeta(i).data[0].x<7))issues.push('clipped target');
         }
       }
@@ -127,19 +140,42 @@ const assert = require('assert');
     await page.locator('#forecastGrid .year-key').first().click();
     assert.equal(await page.locator('#forecastGrid .year-key').first().getAttribute('aria-pressed'),'false');
     if(width===390||width===1440)await page.screenshot({path:'artifacts/screenshots/etf-prognose-'+width+'.png',fullPage:true});
-    assert.equal(await page.locator('#forecastBreakdown .model-metric').count(),2);
+    assert.equal(await page.locator('#forecastBreakdown .model-metric').count(),1);
+    assert.ok(await page.locator('#forecastBreakdown').innerText().then(s=>s.includes('Jahresziel')&&s.includes('Anteil Wertzuwachs')));
+    assert.match(await page.locator('#status').innerText(),/Beispielrechnung mit fiktiven Startwerten/);
+    assert.equal(await page.locator('#forecastStartNote').count(),0);
     assert.equal(await page.locator('#weightRows tr').count(),6);
     await page.locator('#longTab').click();
     assert.equal(await page.locator('#longSummary .model-metric').count(),3);
-    assert.equal(await page.locator('#longAtxSummary .model-metric').count(),3);
+    assert.deepEqual(await page.evaluate(()=>{
+      const c=Chart.getChart(document.querySelector('#longCanvas'));
+      return [c.options.scales.y.ticks.callback(1234.560000000001)===euro(1235),c.options.plugins.tooltip.callbacks.label({dataset:{label:'Basis'},parsed:{y:1234.560000000001}})==='Basis: '+fullEuro(1234.56),c.options.plugins.tooltip.callbacks.title([{parsed:{x:2052}}])==='31.12.2051'];
+    }),[true,true,true]);
+    assert.equal(await page.locator('#longAtxSummary').count(),0);
     assert.equal(await page.locator('#yearControls').isVisible(),false);
     assert.equal(await page.locator('#longInflation').isEnabled(),false);
     const nominal=await page.locator('#longSummary .model-big').nth(1).innerText();
     await page.locator('#longMode').selectOption('real');
     assert.equal(await page.locator('#longInflation').isEnabled(),true);
     assert.notEqual(await page.locator('#longSummary .model-big').nth(1).innerText(),nominal);
-    await page.locator('#longInflation').fill('0');await page.locator('#longInflation').dispatchEvent('change');
+    assert.deepEqual(await page.locator('#longInflation option').evaluateAll(options=>options.map(o=>[o.value,o.textContent])),[['1.5','1,5 %'],['2','2,0 %'],['2.5','2,5 %']]);
+    assert.equal(await page.locator('#longInflation').evaluate(o=>o.value),'2');
+    assert.equal(await page.locator('#longSavingsRows tr').count(),7);
+    assert.equal(await page.locator('#longBreakdown .model-metric').count(),1);
+    const realValues=[];
+    for(const choice of ['1.5','2','2.5']){
+      await page.locator('#longInflation').selectOption(choice);
+      const value=await page.locator('#longSummary .model-big').nth(1).innerText();
+      assert.equal(value,await page.evaluate(()=>euro(longProjection(0,false,Number(document.getElementById('longInflation').value)/100).at(-1).value)));
+      assert.equal(await page.locator('#longBreakdown .model-big').innerText(),value);
+      realValues.push(Number(value.replace(/[^0-9]/g,'')));
+    }
+    assert.ok(realValues[0]>realValues[1]&&realValues[1]>realValues[2]);
+    await page.locator('#longInflation').selectOption('2');
+    await page.locator('#longMode').selectOption('nominal');
     assert.equal(await page.locator('#longSummary .model-big').nth(1).innerText(),nominal);
+    assert.equal(await page.locator('#longBreakdown .model-big').innerText(),nominal);
+    await page.locator('#longMode').selectOption('real');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     if(width===390||width===1440)await page.screenshot({path:'artifacts/screenshots/etf-langfrist-'+width+'.png',fullPage:true});
     await page.locator('#performanceTab').click();
@@ -164,7 +200,7 @@ const assert = require('assert');
   await before.locator('#forecastTab').click();
   assert.equal(await before.locator('#forecastView canvas').count(),8);
   assert.ok(await before.evaluate(()=>charts.every(c=>c.data.datasets[0].data.length===0&&c.data.datasets[1].data.length===1)));
-  assert.match(await before.locator('#status').innerText(),/Fiktive Startwerte/);
+  assert.match(await before.locator('#status').innerText(),/Beispielrechnung mit fiktiven Startwerten/);
   await before.close();
   await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});
