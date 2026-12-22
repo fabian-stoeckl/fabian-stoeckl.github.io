@@ -3,8 +3,12 @@ const fs = require('fs');
 const assert = require('assert');
 (async () => {
   const html = fs.readFileSync('Privat/ETFs/index.html','utf8');
-  const data = JSON.parse(fs.readFileSync('Privat/ETFs/data/etf_data.json','utf8'));
-  if(!data.fx?.some(f=>f.status==='ok'))data.fx=['USD','JPY','GBP'].map((code,i)=>({code,name:code,status:'ok',series:Object.fromEntries(Object.entries(data.etfs[0].series).map(([year,points])=>[year,points.map((p,j)=>({...p,price:(i+1)*(1+j*.001)}))]))}));
+  // Deterministic two-year fixture, independent of today's market data.
+  const config=JSON.parse(fs.readFileSync('Privat/ETFs/etfs.json','utf8'));
+  const series=(i)=>Object.fromEntries([2026,2027,2028].map(y=>[y,
+    (y===2026?['2026-12-30']:y===2027?['2027-01-04','2027-05-04','2027-12-30']:['2028-01-03','2028-06-30'])
+      .map((date,j)=>({date,price:100+i*10+(y-2026)*10+j}))]));
+  const data={years:[2026,2027,2028],generated_at:'2028-06-30T16:00:00Z',etfs:config.map((e,i)=>({...e,status:'ok',series:series(i),lag_sessions:0})),fx:['USD','JPY','GBP'].map((code,i)=>({code,name:code,status:'ok',series:series(i)}))};
   const chart = fs.readFileSync('node_modules/chart.js/dist/chart.umd.js','utf8');
   // Keep the ETF's design tokens synchronized with the actual Pressespiegel.
   const pressCSS=fs.readFileSync('Privat/Pressespiegel/style.css','utf8');
@@ -15,7 +19,7 @@ const assert = require('assert');
   };
   fs.mkdirSync('artifacts/screenshots',{recursive:true});
 
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']}:{});
   for (const width of [320,390,550,768,1024,1440]) {
     const page = await browser.newPage({viewport:{width,height:900}});
     const errors = [];
@@ -26,7 +30,9 @@ const assert = require('assert');
       if(url.includes('etf_data.json'))return route.fulfill({contentType:'application/json',body:JSON.stringify(data)});
       return route.fulfill({contentType:'text/html',body:html});
     });
+    await page.clock.setFixedTime(new Date('2028-06-30T16:00:00Z'));
     await page.goto('https://chart-test.invalid/');
+    await page.waitForFunction(()=>!loading);
     await page.waitForSelector('.year-key');
     await page.waitForTimeout(800);
     const theme=await page.evaluate(()=>{
@@ -52,7 +58,7 @@ const assert = require('assert');
       await page.screenshot({path:'artifacts/screenshots/etf-warm-'+width+'.png',fullPage:true});
     }
     assert.deepEqual(errors,[], 'Chart runtime errors');
-    assert.equal(await page.locator('canvas').count(),10);
+    assert.equal(await page.locator('#performanceView canvas').count(),9);
     const issues = await page.evaluate(()=>{
       const issues=[];
       if(document.documentElement.scrollWidth>innerWidth)issues.push('horizontal overflow');
@@ -101,10 +107,50 @@ const assert = require('assert');
     assert.deepEqual(errors,[]);
     await page.locator('#from').evaluate(e=>{e.value=e.max;e.dispatchEvent(new Event('input'))});
     await page.waitForTimeout(500);
-    assert.equal(await page.locator('.card:not(.fx-card) .year-key').count(),9);
+    assert.equal(await page.locator('.card:not(.fx-card) .year-key').count(),8);
     assert.deepEqual(errors,[]);
-    console.log('PASS '+width+'px: 10 real charts, no overlaps, year toggle and range selection');
+    await page.locator('#from').evaluate(e=>{e.value=0;e.dispatchEvent(new Event('input'))});
+    await page.locator('#forecastTab').click();
+    assert.equal(await page.locator('#forecastView canvas').count(),8);
+    assert.deepEqual(await page.evaluate(()=>{
+      const issues=[];
+      if(document.documentElement.scrollWidth>innerWidth)issues.push('forecast overflow');
+      if(selected().join(',')!=='2027,2028')issues.push('year selection');
+      for(const chart of charts){
+        for(const [i,d] of chart.data.datasets.entries()){
+          if(d.label==='2028'&&d.data.at(-1)?.date!=='2028-06-30')issues.push('future line');
+          if(d.isTarget&&(d.clip!==false||chart.width-chart.getDatasetMeta(i).data[0].x<7))issues.push('clipped target');
+        }
+      }
+      return issues;
+    }),[]);
+    await page.locator('#forecastGrid .year-key').first().click();
+    assert.equal(await page.locator('#forecastGrid .year-key').first().getAttribute('aria-pressed'),'false');
+    if(width===390||width===1440)await page.screenshot({path:'artifacts/screenshots/etf-prognose-'+width+'.png',fullPage:true});
+    await page.locator('#performanceTab').click();
+    assert.equal(await page.locator('#performanceView canvas').count(),9);
+    assert.deepEqual(errors,[]);
+    console.log('PASS '+width+'px: 9 real charts, no overlaps, year toggle and range selection');
     await page.close();
   }
+  // Before the reset: no 2025/2026 or fake course curves, projection still works.
+  const before=await browser.newPage({viewport:{width:390,height:844}});
+  await before.clock.setFixedTime(new Date('2026-12-22T13:00:00Z'));
+  await before.route('**/*',route=>{
+    const url=route.request().url();
+    if(url.includes('chart.umd'))return route.fulfill({contentType:'application/javascript',body:chart});
+    if(url.includes('etf_data.json'))return route.fulfill({status:503,body:'Unavailable'});
+    return route.fulfill({contentType:'text/html',body:html});
+  });
+  await before.goto('https://chart-test.invalid/');
+  await before.waitForFunction(()=>!loading);
+  assert.equal(await before.locator('#fromLabel').innerText(),'2027');
+  assert.equal(await before.locator('#toLabel').innerText(),'2027');
+  await before.locator('#forecastTab').click();
+  assert.equal(await before.locator('#forecastView canvas').count(),8);
+  assert.ok(await before.evaluate(()=>charts.every(c=>c.data.datasets[0].data.length===0&&c.data.datasets[1].data.length===1)));
+  assert.match(await before.locator('#status').innerText(),/Fiktive Startwerte/);
+  await before.close();
   await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});
+

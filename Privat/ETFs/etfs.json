@@ -30,16 +30,10 @@
     "ticker": "SXR1.DE"
   },
   {
-    "name": "iShares Automation & Robotics UCITS ETF USD (Acc)",
-    "short": "Automation & Robotics",
-    "isin": "IE00BYZK4552",
-    "ticker": "2B76.DE"
-  },
-  {
-    "name": "Invesco Global Clean Energy UCITS ETF Acc",
-    "short": "Global Clean Energy",
-    "isin": "IE00BLRB0242",
-    "ticker": "G1CE.DE"
+    "name": "iShares MSCI World Small Cap UCITS ETF USD (Acc)",
+    "short": "MSCI World Small Cap",
+    "isin": "IE00BF4RFH31",
+    "ticker": "IUSN.DE"
   },
   {
     "name": "Xtrackers ATX UCITS ETF 1C",
