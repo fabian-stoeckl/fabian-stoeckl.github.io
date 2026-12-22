@@ -71,6 +71,7 @@ const novelCases=[
        await route.fulfill({response,json:sample});
        return;
      }
+     sample.headlines=[{...fixtureArticle(latestFixtureDay,'headline'),region:'Österreich'}];
      sample.articles=[fixtureArticle(latestFixtureDay,'ordinary'),...novelCases.map(([name,reason])=>({
        ...fixtureArticle(latestFixtureDay,name),new_perspective:reason
      }))];
@@ -172,6 +173,34 @@ const novelCases=[
    assert.ok(revisedRating.ratings.find(r=>r.id===correctedId)?.reason.includes('konkreten rechtlichen Einordnung'));
    assert.ok(!revisedRating.ratings.find(r=>r.id===correctedId)?.suggested_reasons?.includes(quotedReason),
      'Edited article explanation is not saved as an exact clicked template');
+   // Each entry point must persist the hidden tab as well as the visible one.
+   const headline=page.locator('#headlines article').first();
+   const headlineId=await headline.getAttribute('data-article-id');
+   for(const [tab,selector] of [
+     ['headlines','#headlines .section-save button'],
+     ['articles','#articles .section-save button'],
+     ['headlines','#feedback-form button[type=submit]'],
+     ['articles','#feedback-form button[type=submit]']
+   ]){
+     const key=tab+' '+selector;
+     await page.locator('#tab-headlines').click();
+     await headline.locator('input[value="Sehr relevant"]').check();
+     await headline.locator('.rating-reason textarea').fill('Meldung '+key);
+     await page.locator('#tab-articles').click();
+     await reasonField.fill('Analyse '+key);
+     await general.fill(freeComment+' '+key);
+     await page.locator('#tab-'+tab).click();
+     const save=page.locator(selector);
+     assert.equal(await save.innerText(),'Feedback speichern');
+     await save.click();
+     await page.waitForFunction(()=>document.querySelector('#feedback-status').textContent.includes('aktualisiert.'));
+     assert.equal(issues.length,1);
+     const data=JSON.parse(issues[0].body.slice(issues[0].body.indexOf('\n')+1));
+     assert.equal(data.comment,freeComment+' '+key);
+     assert.ok(data.ratings.some(r=>r.id===headlineId&&r.section==='Heute wichtig'&&r.rating==='Sehr relevant'&&r.reason==='Meldung '+key));
+     assert.ok(data.ratings.some(r=>r.id===correctedId&&r.section==='Vertiefungen'&&r.reason==='Analyse '+key));
+     assert.ok(data.ratings.some(r=>r.id===firstNovelId&&r.rating==='Teilweise relevant'));
+   }
    // A short edition with no optional metadata must not render empty sections.
    await page.locator('#date').selectOption(olderFixtureDay);
    await page.waitForFunction(date=>{

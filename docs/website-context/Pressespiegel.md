@@ -150,3 +150,7 @@ Eigenständige neue Zeitung: `Privat/Pressespiegel/`. Die vertraute klassische V
 ### Abschluss der Blog-Entfernung am 22.12.2026
 - [PR #411](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/411), mobile Navigationsvorschau freigegeben. Alle drei Prüfungen für de53af5 bestanden. Merge `5f3775477d488115e252a86a4d537fc2dd175b27`, [Pages erfolgreich](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51180549418).
 - Live geprüft. Nur „Heute wichtig“ und „Vertiefungen“ sichtbar, Wechsel und Gesamtfeedback in beiden Ansichten geprüft. RSS-Workflow entfernt, blogs.json auf main und blogs-live (Stand `b24c22a00a0d7e3f5159a105b41c12adb49c77d0`) nicht mehr vorhanden. Git-Historie unverändert. Keine offenen Schritte für diese Änderung.
+
+## 22.12.2026 – Feedback speichern
+- Entwurf auf `pressespiegel/feedback-speichern-20261222`, Basis `a187a31f88aa2b5e2a138c34d58c71011a138f07`. In app.js und index.html verwenden beide Rubriken und das Gesamtfeedback denselben Formularversand. Alle drei Buttons heißen „Feedback speichern“. Gleichzeitige Doppelübermittlung wird gesperrt. Die getrennte Präferenzseite (praeferenzen.html) nutzt dieselbe Beschriftung und ergänzt weiterhin den Kommentar zur neuesten Ausgabe.
+- tests/morgenzeitung-neu-browser.cjs prüft alle Speicherpositionen mit beiden Rubriken und Gesamtfeedback in einem simulierten Issue. CI, Freigabe und Liveprüfung ausstehend.
