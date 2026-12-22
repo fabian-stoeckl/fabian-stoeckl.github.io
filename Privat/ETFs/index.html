@@ -108,7 +108,6 @@ a:hover{color:var(--accent)}
 </div></main>
 <script>
 let payload,charts=[];
-const previewDate=new URLSearchParams(location.search).get("demo")==="1"?"2028-06-30":null;
 const palette=["#242321","#884b2d","#234f63","#607d44","#8c6130","#715585","#387e79","#a34f65","#66734b","#786f66"];
 function pct(v){return Number.isFinite(v)?(Math.abs(v)<0.005?0:v).toLocaleString("de-AT",{minimumFractionDigits:2,maximumFractionDigits:2,signDisplay:"always"})+" %":"–"}
 function percentTick(v){return Number.isFinite(v)?(Math.abs(v)<0.005?0:v).toLocaleString("de-AT",{maximumFractionDigits:2})+" %":"–"}
@@ -184,7 +183,7 @@ document.getElementById("fromLabel").textContent=ys[a];document.getElementById("
 const max=Math.max(1,ys.length-1),left=(a/max)*100,right=(b/max)*100;const fill=document.getElementById("fill");fill.style.left=left+"%";fill.style.width=(right-left)+"%";renderActive()}
 function fxPoints(fx,chosen){
 if(fx.quote_units&&fx.quote_units!=="foreign_per_eur")return [];
-const today=(typeof previewDate!=="undefined"&&previewDate)||new Date().toISOString().slice(0,10),byDate=new Map();
+const today=new Date().toISOString().slice(0,10),byDate=new Map();
 for(const year of [...chosen].sort((a,b)=>a-b)){
 for(const p of fx.series?.[String(year)]||[]){
 if(!Number.isFinite(p.price)||p.price<=0||!/^\d{4}-\d{2}-\d{2}$/.test(p.date))continue;
@@ -269,7 +268,7 @@ renderFx(chosen);
 }
 const initialETFs=[{"name":"iShares Core S&P 500 UCITS ETF USD (Acc)","short":"Core S&P 500","isin":"IE00B5BMR087","ticker":"SXR8.DE"},{"name":"Vanguard FTSE Developed Europe UCITS ETF EUR (Acc)","short":"FTSE Developed Europe","isin":"IE00BK5BQX27","ticker":"VWCG.DE"},{"name":"Xtrackers MSCI Japan UCITS ETF 1C","short":"MSCI Japan","isin":"LU0274209740","ticker":"DBXJ.DE"},{"name":"iShares Core MSCI EM IMI UCITS ETF USD (Acc)","short":"Core MSCI EM IMI","isin":"IE00BKM4GZ66","ticker":"IS3N.DE"},{"name":"iShares Core MSCI Pacific ex-Japan UCITS ETF USD (Acc)","short":"Core MSCI Pacific ex-Japan","isin":"IE00B52MJY50","ticker":"SXR1.DE"},{"name":"iShares MSCI World Small Cap UCITS ETF USD (Acc)","short":"MSCI World Small Cap","isin":"IE00BF4RFH31","ticker":"IUSN.DE"},{"name":"Xtrackers ATX UCITS ETF 1C","short":"ATX","isin":"LU0659579063","ticker":"XB4A.DE"}];
 const DAY=86400000,asDate=t=>new Date(t).toISOString().slice(0,10),stamp=d=>Date.parse(d+"T00:00:00Z");
-function todayISO(){if(typeof previewDate!=="undefined"&&previewDate)return previewDate;const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Vienna",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());return ["year","month","day"].map(type=>parts.find(p=>p.type===type).value).join("-")}
+function todayISO(){const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Vienna",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());return ["year","month","day"].map(type=>parts.find(p=>p.type===type).value).join("-")}
 const euro=v=>v.toLocaleString("de-AT",{style:"currency",currency:"EUR",minimumFractionDigits:0,maximumFractionDigits:0});
 const fullEuro=v=>v.toLocaleString("de-AT",{style:"currency",currency:"EUR",minimumFractionDigits:2,maximumFractionDigits:2});
 const daysInYear=year=>(Date.UTC(year+1,0,1)-Date.UTC(year,0,1))/DAY;
@@ -531,11 +530,6 @@ let loadError=false,loading=true;
 function updateStatus(){
  const status=document.getElementById("status");
  status.classList.remove("warning");
- if(previewDate){
-  status.classList.add("warning");
-  status.innerHTML='Vorschau · 30.06.2028 · Fiktive Kurse und Depotwerte · <a class="back" style="margin:0" href="./">Vorschau verlassen</a>';
-  return;
- }
  if(currentView==="long"){status.textContent=(startValuesAreDemo?"Beispielrechnung mit fiktiven Startwerten · ":"")+"25-jährige Modellrechnung · Keine Live-Kurse";return;}
  if(currentView==="forecast"){
   status.textContent=(startValuesAreDemo?"Beispielrechnung mit fiktiven Startwerten · ":"")+"Modellrechnung · "+(todayISO()<"2027-01-01"?"Start am 01.01.2027":"Stand "+shortDate(todayISO()))+" · Keine Live-Kurse";
@@ -560,37 +554,8 @@ function switchView(view){
  document.getElementById("pageTitle").textContent=view==="performance"?"ETF Jahresperformance":view==="forecast"?"Depot-Prognose":"Langfristprognose";
  updateStatus();renderActive();
 }
-// Deterministic preview only. Never fetch or persist market data in this mode.
-function previewPayload(){
- let seed=20270630;
- const noise=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2147483648-1};
- const fx=["USD","JPY","GBP","CHF","AUD","CNY","KRW","TWD"].map((code,i)=>({
-  code,name:["US-Dollar","Japanischer Yen","Britisches Pfund","Schweizer Franken","Australischer Dollar","Chinesischer Yuan","Südkoreanischer Won","Taiwan-Dollar"][i],
-  price:[1.1,164,.86,.94,1.65,7.8,1500,35][i]
- }));
- const etfs=initialETFs.map((a,i)=>({...a,price:80+35*i}));
- const all=[...etfs,...fx];
- for(const a of all){
-  a.status="ok";
-  a.series={2026:[{date:"2026-12-30",price:a.price}],2027:[],2028:[]};
- }
- for(let t=stamp("2027-01-01");t<=stamp(previewDate);t+=DAY){
-  const date=asDate(t),year=Number(date.slice(0,4));
-  if(!tradingDay(t,year))continue;
-  const market=noise()*.011+.00028;
-  for(const a of all){
-   a.price*=Math.exp(a.code?noise()*.006:market+noise()*.009);
-   a.series[year].push({date,price:a.price});
-  }
- }
- return {etfs,fx};
-}
 async function init(){
- if(previewDate){
-  document.title="Vorschau · ETF-Dashboard";
-  document.getElementById("quoteSource").textContent="Alle Kurs- und Währungsverläufe sind frei simuliert. Sie zeigen keine tatsächlichen oder vorhergesagten Börsenkurse.";
- }
- payload=normalizePayload(previewDate?previewPayload():{});
+ payload=normalizePayload({});
  const ys=years(),f=document.getElementById("from"),t=document.getElementById("to");
  f.min=t.min=0;f.max=t.max=ys.length-1;f.step=t.step=1;f.value=Math.max(0,ys.length-2);t.value=ys.length-1;f.oninput=t.oninput=updateRangeUI;
  document.getElementById("performanceTab").onclick=()=>switchView("performance");
@@ -612,7 +577,6 @@ async function init(){
  document.getElementById("longMode").onchange=renderLong;
  document.getElementById("longInflation").onchange=renderLong;
  updateStatus();updateRangeUI();
- if(previewDate){loading=false;return;}
  try{const r=await fetch("data/etf_data.json?v="+Date.now());if(!r.ok)throw Error("HTTP "+r.status);payload=normalizePayload(await r.json());}
  catch(e){loadError=true;}
  finally{loading=false;updateStatus();if(currentView==="performance")renderActive();}

@@ -182,3 +182,8 @@ Quelle: ältere Chats insbesondere 02.–07.10.2026 über Personal Context; tech
 
 - [PR #404](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/404), Head 121d6812e89a01a2bb13e120a8a59c90efdadab8, Merge aa8dcf034e45c7caac79b9706d7027b8de36bab0. [Verify site](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51106391944), Pressespiegel gate und [Pages](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51106821608) erfolgreich. Lokale Browserprüfung von 320 bis 1440 px bestanden.
 - Öffentliche Demo im Browser geprüft. Euro voreingestellt, alle acht Karten auf Prozent umgeschaltet. Sparplan am 30.06.2028 bei +3,70 %, Jahresziel +7,59 %. [Automatischer Monitor](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51106826624) bei manueller Kontrolle noch in der Browserinstallation. Echte Anfangswerte ausstehend.
+
+## 22.12.2026 – Zukunftsvorschau entfernen (beauftragter Entwurf)
+
+- Die Vorschau aus PR #402 entfällt vollständig. Auch der alte Link mit ?demo=1 lädt die regulären Daten und verwendet das aktuelle Datum. Die drei Ansichten, Euro und Prozent sowie die gekennzeichneten vorläufigen Startwerte bleiben erhalten. Der Monitor zu PR #404 wurde inzwischen erfolgreich abgeschlossen.
+- Privat/ETFs/index.html, tests/charts.test.cjs und dieses Protokoll. Branch etf-remove-future-demo, Rücknahmebasis 10ff9e82e60965ffd8041a04703330176067f39f. Browserprüfung einschließlich altem Link, CI und Veröffentlichung ausstehend.
