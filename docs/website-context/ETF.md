@@ -1,7 +1,7 @@
 <!-- website-area: {"name": "ETF", "paths": ["Privat/ETFs/", "Privat/etfs/"]} -->
 # Bereichsprotokoll: ETF
 
-**Stand:** 22.12.2026. **Status:** Neustart 2027 und Depot-Prognose veröffentlicht; Live-Kontrolle am 22.12.2026 erfolgreich; tatsächliche Startwerte ausstehend.
+**Stand:** 22.12.2026. **Status:** Neustart 2027 veröffentlicht; weitere Dashboard-Erweiterungen und Monitor im freigegebenen Änderungs-PR; tatsächliche Startwerte ausstehend.
 
 ## Geltungsbereich
 
@@ -99,3 +99,16 @@ Quelle: ältere Chats insbesondere 02.–07.10.2026 über Personal Context; tech
 - Reguläre automatische Kursaktualisierung durch den Merge ausgelöst; [Update ETF data](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51071657822) erfolgreich, einzig geänderte Datei im Kindcommit `0adc70487e98ca068dfeaae8f32bb2f8a16d7fd0`: `Privat/ETFs/data/etf_data.json`. Älterer Pages-Lauf wurde durch neueren Stand abgelöst; [Pages-Deployment](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51071757411) completed/success für diesen Kindcommit.
 - Öffentliche [ETF-Seite](https://www.fabian-stoeckl.com/Privat/ETFs/) am 22.12. tatsächlich im Browser geöffnet und zwischen Jahresperformance und Depot-Prognose umgeschaltet. Sechs Fonds (inkl. IUSN), gewichtetes Gesamt und ATX sichtbar, 2027 als erster Zeitraum; keine erfundenen Ist-Kurse. Modellstatus zeigt Start am 01.01.2027, 35.000 € fiktiver Startwert (ohne ATX), 50.141 € fiktiver Zielwert, ATX separat 650 € Start / 689 € Ziel; Zielkreise im sichtbaren Chart vollständig. Keine Seiten-JavaScript-Fehler festgestellt. Live-Mobilprüfung nicht vorgenommen, responsive Prüfung auf Mock- und Buildstand erfolgreich.
 - Kalendereintrag am 01.01.2027 12:00 Uhr (Wien) zur Zusendung der tatsächlichen Depotwerte bestätigt. Keine tatsächlichen Depotwerte publiziert. Dokumentationsnachpflege erfolgt über eigenen PR.
+
+## 22.12.2026 – Erweiterung der Depot-Prognose (freigegebener Entwurf)
+
+- Autorisiert: Vermögensaufteilung nach Anfangsvermögen, kumulierten Einzahlungen und Wertzuwachs (Modellstand sowie Jahresziel), modellierte Gewichte gegen monatliche Sparplangewichte; keine Ist-Depotlinie, keine Broker-Anbindung und kein Rebalancing. ATX bleibt separat.
+- Dritter Reiter Langfristprognose: exakt 25 volle Kalenderjahre 2027–2051, Basis je ETF wie bisher, pessimistisch/optimistisch als illustrative ±3 Prozentpunkte je Fonds. Inflation standardmäßig 2 %, einstellbar 0–10 %, nominale Sparraten konstant. Inflationsbereinigung in Kaufkraft vom 01.01.2027, keine Steuern oder Änderungen der bestehenden Sparplanannahmen. ATX separat als Modell mit 3/6/9 %.
+- Die bisherige Jahresperformance, Depot-Prognose, sämtliche Kursdateien, Datenprovider und fiktiven Startwerte bleiben bestehen. Die Zusatzwerte werden ausschließlich aus dem vorhandenen Modell abgeleitet; Demohinweis bleibt bis Bestätigung.
+- Technischer Monitor `.github/workflows/monitor-etf.yml` täglich 09:15 UTC sowie initial nach Merge und manuell: lesender Browsercheck der veröffentlichten Seite auf Desktop/Mobil, Verfügbarkeit, Datenfrische (zwei Xetra-Sitzungen bzw. FX-Werktage), Berechnungen und Darstellungsfehler. Wiederholungen bei vorübergehenden Fehlern; bei bleibendem Problem fehlgeschlagener Actions-Lauf und ein zugewiesenes GitHub-Issue (offene gleichnamige Issues verhindern Duplikate). Benachrichtigung über GitHub gemäß persönlichen Einstellungen; keine Erfolgs-Issues und kein verändernder Updater-Aufruf.
+- Änderung: `Privat/ETFs/index.html`, `tests/forecast.test.cjs`, `tests/charts.test.cjs`, `scripts/monitor-etf.cjs`, `tests/monitor-etf.test.cjs`, `.github/workflows/monitor-etf.yml`, `package.json`, dieses Protokoll. Rücknahmebasis: `20befec29ffcc032a8f5790c3591de7eeba55b9d`. Nutzer hat Veröffentlichung nach Tests ausdrücklich freigegeben, ohne weitere Freigaberunde. GitHub-Checks, Deployment und Live-Kontrolle werden nach Durchführung dokumentiert.
+
+## Offen – Erweiterung
+
+- Tatsächliche Depotwerte weiterhin ab 01.01.2027 nach Screenshot einpflegen.
+- Live-Monitor-Erstlauf und GitHub-Benachrichtigungszustellung überprüfen; kein absichtlich erzeugtes Problem oder Test-Issue im öffentlichen Repository.

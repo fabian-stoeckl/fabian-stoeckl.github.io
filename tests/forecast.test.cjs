@@ -1,7 +1,7 @@
 const fs=require('fs'),assert=require('node:assert/strict');
 const html=fs.readFileSync('Privat/ETFs/index.html','utf8');
 const source=html.slice(html.indexOf('function pct('),html.indexOf('function clearCharts()'));
-const o=new Function(source+';return {initialETFs,savingsWeights,expectedRates,assetConfig,assets,totalAsset,depositDates,yearStart,valueAt,endValue,forecastRows,daysInYear,expectedAnnualReturn};')();
+const o=new Function(source+';return {initialETFs,savingsWeights,expectedRates,assetConfig,assets,totalAsset,depositDates,yearStart,valueAt,endValue,forecastRows,daysInYear,expectedAnnualReturn,breakdown,modelWeights,modelElapsed,longProjection};')();
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,a+' != '+b);
 assert.deepEqual(o.initialETFs,JSON.parse(fs.readFileSync('Privat/ETFs/etfs.json','utf8')));
 assert.equal(o.assets.length,6);
@@ -23,3 +23,23 @@ const atx=o.assetConfig.at(-1);
 assert.equal(atx.monthly,0);
 close(o.endValue(atx,2027),650*1.06);
 console.log('PASS forecast allocation, compounding, annual continuity, trading-day dates, independent ATX');
+
+
+const b=o.breakdown(o.totalAsset,2027,365);
+close(b.start,35000);close(b.paid,12000);close(b.start+b.paid+b.growth,b.value);close(b.value,o.endValue(o.totalAsset,2027));
+close(o.breakdown(o.totalAsset,2027,0).paid,0);
+close(o.breakdown(o.totalAsset,2028,0).paid,12000);
+close(o.breakdown(o.totalAsset,2027,3).paid,0);
+close(o.breakdown(o.totalAsset,2027,4).paid,1000);
+close(o.modelWeights(2027,0).reduce((n,x)=>n+x.weight,0),100);
+close(o.modelWeights(2027,365).reduce((n,x)=>n+x.weight,0),100);
+close(o.modelWeights(2027,365).reduce((n,x)=>n+x.savings,0),100);
+assert.equal(o.modelElapsed(2027,'2026-12-22'),0);
+assert.equal(o.modelElapsed(2027,'2028-01-01'),365);
+const base=o.longProjection(0,false,0),low=o.longProjection(-.03,false,0),high=o.longProjection(.03,false,0),real=o.longProjection(0,false,.02);
+assert.equal(base.length,26);assert.equal(base.at(-1).year,2052);close(base[0].value,35000);
+close(base[1].value,b.value);close(base.at(-1).paid,300000);
+assert.ok(low.at(-1).value<base.at(-1).value&&base.at(-1).value<high.at(-1).value);
+close(real.at(-1).value,base.at(-1).value/Math.pow(1.02,25));
+close(o.longProjection(0,true,0).at(-1).value,650*Math.pow(1.06,25));
+console.log('PASS cumulative decomposition, model weights, 25-year scenario and inflation math');

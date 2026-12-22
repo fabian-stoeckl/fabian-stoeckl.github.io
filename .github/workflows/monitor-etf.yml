@@ -1,0 +1,58 @@
+name: Monitor ETF dashboard
+on:
+  schedule:
+    - cron: "15 9 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/monitor-etf.yml
+permissions:
+  contents: read
+  issues: write
+  actions: read
+concurrency:
+  group: monitor-etf
+  cancel-in-progress: false
+jobs:
+  verify-live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run check:etf
+      - run: npx playwright install --with-deps chromium
+      - name: Check published dashboard, freshness and model
+        run: |
+          # Retry twice for transient outages or a Pages deployment in progress.
+          for attempt in 1 2 3; do
+            if node scripts/monitor-etf.cjs; then exit 0; fi
+            if [ "$attempt" -lt 3 ]; then sleep 60; fi
+          done
+          exit 1
+      - name: Check last completed ETF updater workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          conclusion=$(gh run list --workflow update-etf-data.yml --status completed --limit 1 --json conclusion --jq '.[0].conclusion')
+          if [ "$conclusion" = "failure" ] || [ "$conclusion" = "timed_out" ]; then
+            echo "Latest completed ETF updater run failed: $conclusion"
+            exit 1
+          fi
+      - name: Notify on failure only (assigned GitHub issue)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_TITLE: "ETF-Dashboard: technische Prüfung fehlgeschlagen"
+        run: |
+          existing=$(gh issue list --state open --limit 100 --json number,title --jq '.[] | select(.title == "ETF-Dashboard: technische Prüfung fehlgeschlagen") | .number' | head -n 1)
+          if [ -z "$existing" ]; then
+            gh issue create --title "$ISSUE_TITLE" --assignee "$GITHUB_REPOSITORY_OWNER" --body "Die automatische, ausschließlich lesende ETF-Prüfung ist fehlgeschlagen. Details: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Bitte den Fehler prüfen und das Issue nach Behebung schließen. Keine Kursdaten wurden durch diesen Monitor verändert."
+          else
+            echo "Problem bereits in Issue #$existing erfasst; keine zusätzliche Issue-Benachrichtigung."
+          fi

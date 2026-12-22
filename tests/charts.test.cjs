@@ -62,13 +62,13 @@ const assert = require('assert');
     const issues = await page.evaluate(()=>{
       const issues=[];
       if(document.documentElement.scrollWidth>innerWidth)issues.push('horizontal overflow');
-      for(const canvas of document.querySelectorAll('canvas')){
+      for(const canvas of document.querySelectorAll('#performanceView canvas')){
         const c=Chart.getChart(canvas);
         if(!c||!Number.isFinite(c.scales.y.min)||!Number.isFinite(c.scales.y.max))issues.push('broken chart');
         const expected=c.data.datasets.find(d=>d.isExpected);
         if(expected&&!Number.isFinite(c.scales.y.getPixelForValue(expected.data[0].y)))issues.push('invalid forecast');
       }
-      for(const card of document.querySelectorAll('.card')){
+      for(const card of document.querySelectorAll('#performanceView .card')){
         const rect=e=>e.getBoundingClientRect();
         const h=rect(card.querySelector('.head')),l=rect(card.querySelector('.year-legend')),c=rect(card.querySelector('.chart'));
         if(h.bottom>l.top||l.bottom>c.top)issues.push('overlapping sections');
@@ -127,6 +127,21 @@ const assert = require('assert');
     await page.locator('#forecastGrid .year-key').first().click();
     assert.equal(await page.locator('#forecastGrid .year-key').first().getAttribute('aria-pressed'),'false');
     if(width===390||width===1440)await page.screenshot({path:'artifacts/screenshots/etf-prognose-'+width+'.png',fullPage:true});
+    assert.equal(await page.locator('#forecastBreakdown .model-metric').count(),2);
+    assert.equal(await page.locator('#weightRows tr').count(),6);
+    await page.locator('#longTab').click();
+    assert.equal(await page.locator('#longSummary .model-metric').count(),3);
+    assert.equal(await page.locator('#longAtxSummary .model-metric').count(),3);
+    assert.equal(await page.locator('#yearControls').isVisible(),false);
+    assert.equal(await page.locator('#longInflation').isEnabled(),false);
+    const nominal=await page.locator('#longSummary .model-big').nth(1).innerText();
+    await page.locator('#longMode').selectOption('real');
+    assert.equal(await page.locator('#longInflation').isEnabled(),true);
+    assert.notEqual(await page.locator('#longSummary .model-big').nth(1).innerText(),nominal);
+    await page.locator('#longInflation').fill('0');await page.locator('#longInflation').dispatchEvent('change');
+    assert.equal(await page.locator('#longSummary .model-big').nth(1).innerText(),nominal);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    if(width===390||width===1440)await page.screenshot({path:'artifacts/screenshots/etf-langfrist-'+width+'.png',fullPage:true});
     await page.locator('#performanceTab').click();
     assert.equal(await page.locator('#performanceView canvas').count(),9);
     assert.deepEqual(errors,[]);
@@ -153,4 +168,5 @@ const assert = require('assert');
   await before.close();
   await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});
+
 
