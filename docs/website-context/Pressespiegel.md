@@ -154,3 +154,7 @@ Eigenständige neue Zeitung: `Privat/Pressespiegel/`. Die vertraute klassische V
 ## 22.12.2026 – Feedback speichern
 - Entwurf auf `pressespiegel/feedback-speichern-20261222`, Basis `a187a31f88aa2b5e2a138c34d58c71011a138f07`. In app.js und index.html verwenden beide Rubriken und das Gesamtfeedback denselben Formularversand. Alle drei Buttons heißen „Feedback speichern“. Gleichzeitige Doppelübermittlung wird gesperrt. Die getrennte Präferenzseite (praeferenzen.html) nutzt dieselbe Beschriftung und ergänzt weiterhin den Kommentar zur neuesten Ausgabe.
 - tests/morgenzeitung-neu-browser.cjs prüft alle Speicherpositionen mit beiden Rubriken und Gesamtfeedback in einem simulierten Issue. CI, Freigabe und Liveprüfung ausstehend.
+
+### Abschluss der Speicherbuttons am 22.12.2026
+- [PR #413](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/413) mit freigegebener Mobilvorschau und drei erfolgreichen Prüfungen für 2c847af zusammengeführt. Commit `647c225c4d6f3fe4a7cb7edb65a097f1925139a1`, [Pages erfolgreich](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51186716926).
+- Live geprüft. In beiden Reitern senden der Abschnittsbutton und der Button beim Gesamtfeedback dasselbe Formular feedback-form ab. Die Beschriftung „Feedback speichern“ stimmt auch auf der separaten Präferenzseite. Der gemeinsame Speichervorgang wurde mit simuliertem GitHub-Ziel bei 390 und 1440 Pixeln getestet. Keine echten Rückmeldungen übermittelt. Keine offenen Schritte für diese Änderung.
