@@ -146,3 +146,7 @@ Eigenständige neue Zeitung: `Privat/Pressespiegel/`. Die vertraute klassische V
 - index.html, app.js, style.css, Reader-Tests und DEVELOPMENT.md angepasst. Vorschau, Freigabe, CI und Liveprüfung ausstehend.
 
 - Ergänzung zu PR #411 nach Freigabe der Navigation. Auch Blogliste, RSS-Workflow, Parser und die zugehörigen Tests entfallen. Der allgemeine Vorschautest wartete noch auf den entfernten Tab und prüft jetzt Vertiefungen. Die separate Datenkopie auf blogs-live wird nach Abschaltung der Synchronisierung entfernt. Bestehende Tagesausgaben bleiben unverändert.
+
+### Abschluss der Blog-Entfernung am 22.12.2026
+- [PR #411](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/411), mobile Navigationsvorschau freigegeben. Alle drei Prüfungen für de53af5 bestanden. Merge `5f3775477d488115e252a86a4d537fc2dd175b27`, [Pages erfolgreich](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51180549418).
+- Live geprüft. Nur „Heute wichtig“ und „Vertiefungen“ sichtbar, Wechsel und Gesamtfeedback in beiden Ansichten geprüft. RSS-Workflow entfernt, blogs.json auf main und blogs-live (Stand `b24c22a00a0d7e3f5159a105b41c12adb49c77d0`) nicht mehr vorhanden. Git-Historie unverändert. Keine offenen Schritte für diese Änderung.
