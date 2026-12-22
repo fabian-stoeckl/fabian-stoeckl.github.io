@@ -46,8 +46,8 @@ async function run(){
    assert.ok(await page.locator('#performanceView canvas').count()>0);
    await page.locator('#forecastTab').click();
    assert.equal(await page.locator('#forecastView canvas').count(),8);
-   assert.equal(await page.locator('#weightRows tr').count(),6);
-   assert.equal(await page.locator('#forecastBreakdown .model-metric').count(),1);
+   assert.equal(await page.locator('#weightRows').count(),0);
+   assert.equal(await page.locator('#forecastBreakdown').count(),0);
    await page.locator('#longTab').click();
    const checkStack=async()=>assert.ok(await page.evaluate(()=>{
 const c=Chart.getChart(document.querySelector('#longBreakdownCanvas'));
@@ -56,6 +56,10 @@ const c=Chart.getChart(document.querySelector('#longBreakdownCanvas'));
  const keys=['start','paid','growth'],mode=document.querySelector('#longMode').value,inflation=mode==='real'?Number(document.querySelector('#longInflation').value)/100:0;
  const parts=longBreakdownSeries(inflation);
  const near=(a,b)=>Math.abs(a-b)<1e-6;
+ const [portfolio,plan]=Chart.getChart(document.querySelector('#returnCanvas')).data.datasets;
+ const rates=returnSeries();
+ if(portfolio.data.length!==25||plan.data.length!==25||!rates.every((p,i)=>portfolio.data[i].x===p.x&&near(portfolio.data[i].y,p.y)&&near(plan.data[i].y,totalAsset.rate*100)))return false;
+ if(!document.querySelector('#moneyRate').innerText.includes('p.a.'))return false;
  return c.options.scales.y.stacked==='single'&&ds.length===3&&
   ds.every((d,i)=>d.data.length===26&&d.data.every((p,j)=>p.x===j&&near(p.y,parts[j][keys[i]])))&&
   parts.every((p,j)=>near(ds.reduce((n,d)=>n+d.data[j].y,0),base[j].y))&&
@@ -67,7 +71,8 @@ const c=Chart.getChart(document.querySelector('#longBreakdownCanvas'));
   document.documentElement.scrollWidth<=innerWidth;
    }),'Gestapelte Vermögensgrafik stimmt nicht mit Modell überein');
    await checkStack();
-   await page.locator('#longInflation').selectOption('2');
+   assert.ok(await page.locator('#longInflation').isDisabled());
+    await page.locator('#longMode').selectOption('real');
    assert.equal(await page.locator('#longMode').inputValue(),'real');
    await checkStack();
    assert.equal(await page.locator('#longSummary .model-metric').count(),3);

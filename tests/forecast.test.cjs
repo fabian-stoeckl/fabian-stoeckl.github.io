@@ -1,7 +1,7 @@
 const fs=require('fs'),assert=require('node:assert/strict');
 const html=fs.readFileSync('Privat/ETFs/index.html','utf8');
 const source=html.slice(html.indexOf('function pct('),html.indexOf('function clearCharts()'));
-const o=new Function(source+';return {initialETFs,savingsWeights,expectedRates,assetConfig,assets,totalAsset,depositDates,yearStart,valueAt,endValue,forecastRows,daysInYear,expectedAnnualReturn,breakdown,modelWeights,modelElapsed,longProjection,longBreakdown,longBreakdownSeries};')();
+const o=new Function(source+';return {initialETFs,savingsWeights,expectedRates,assetConfig,assets,totalAsset,depositDates,yearStart,valueAt,endValue,forecastRows,daysInYear,expectedAnnualReturn,breakdown,modelWeights,modelElapsed,longProjection,longBreakdown,longBreakdownSeries,returnSeries,moneyRate};')();
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,a+' != '+b);
 assert.deepEqual(o.initialETFs,JSON.parse(fs.readFileSync('Privat/ETFs/etfs.json','utf8')));
 assert.equal(o.assets.length,6);
@@ -68,3 +68,14 @@ for(const inflation of [0,.015,.02,.025]){
  assert.deepEqual(last,o.longBreakdown(inflation));
 }
 console.log('PASS annual stacked breakdown: 26 points, all inflation selections, matching model and end card');
+
+const rates=o.returnSeries();
+assert.equal(rates.length,25);
+rates.forEach(({x,y},i)=>{
+ assert.equal(x,2027+i);
+ const holdings=o.assets.map(a=>i?o.endValue(a,x-1):a.start);
+ close(y,100*holdings.reduce((n,v,j)=>n+v*o.assets[j].rate,0)/holdings.reduce((n,v)=>n+v,0));
+});
+const irr=o.moneyRate()/100;
+close(o.endValue({start:35000,monthly:1000,rate:irr},2051),base.at(-1).nominal);
+console.log('PASS returns',rates[0],rates.at(-1),irr);
