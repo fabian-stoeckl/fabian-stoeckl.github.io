@@ -7,7 +7,6 @@ const pref=fs.readFileSync(path+'praeferenzen.html','utf8');
 const feedback=fs.readFileSync(path+'direct-feedback.js','utf8');
 assert.match(home,/href="\.\/Pressespiegel\/"/);
 assert.match(home,/href="\.\/ETFs\/"/);
-assert.match(home,/Website ändern/);
 assert.doesNotMatch(page,/value-proposition|WENIGER SUCHEN/,'No introductory promotional section on the classic reader');
 assert.match(page,/id="profile-toggle" href="\.\/praeferenzen.html"/);
 assert.match(page,/id="feedback-section"/);

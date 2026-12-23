@@ -41,8 +41,9 @@ const viewports = [
         if (await page.getByRole('link', { name: 'Pressespiegel öffnen' }).count() !== 1) {
           throw new Error('Pressespiegel tile missing in private dashboard');
         }
-        if (await page.getByRole('link', { name: 'Website ändern – ChatGPT-Skill öffnen' }).count() !== 1) {
-          throw new Error('Existing Website ändern skill link missing');
+        if (await page.getByRole('link', { name: 'ETF-Übersicht öffnen' }).count() !== 1 ||
+            await page.locator('.grid a').count() !== 2) {
+          throw new Error('Expected only ETF and Pressespiegel in the private dashboard');
         }
         if ((await page.locator('body').innerText()).includes('Weitere Themen finden hier später ihren Platz.')) {
           throw new Error('Removed private footer notice is visible again');
