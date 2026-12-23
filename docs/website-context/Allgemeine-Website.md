@@ -1,7 +1,7 @@
 <!-- website-area: {"name": "Allgemeine Website", "paths": ["index.md", "Privat/index.html"]} -->
 # Bereichsprotokoll: Allgemeine Website
 
-**Stand:** 23.12.2026. **Status:** Entwurf für zwei Privat-Kacheln.
+**Stand:** 23.12.2026. **Status:** Privatbereich mit zwei Kacheln veröffentlicht.
 **Quellen:** tatsächlicher Stand auf `main`, offene PRs, CI-Läufe sowie dokumentierte Nutzerfreigaben.
 
 ## Geltungsbereich und Dateien
@@ -28,7 +28,7 @@
 
 ## Offenes / künftig zu prüfen
 
-- Vorschau, Freigabe, Abschluss der Tests, Veröffentlichung und Liveprüfung stehen aus.
+- Keine offenen Schritte zur Entfernung der dritten Kachel.
 - Der Skill selbst liegt nicht im Website-Repository; die Repository-Protokolle ersetzen keine Prüfung der separat installierten Skill-Anweisungen.
 
 
@@ -98,3 +98,7 @@ Auf ausdrücklichen Auftrag zum vollständigen Neubau führt die mittlere Privat
 ## 23.12.2026 – Zwei Kacheln im Privatbereich
 - Entwurf auf `privat/zwei-kacheln-20261223`, Basis und Rücknahmestand `89a6870bdc729f6649824b659b33051d6fcefc4c`. Der neue Auftrag ersetzt die frühere Entscheidung zur dritten Kachel.
 - Privat/index.html zeigt ETF und Pressespiegel zentriert mit ihren bisherigen Links. Nur der Einstieg zur Website-Bearbeitung entfällt. Tests in tests/preview.test.cjs und tests/morgenzeitung-neu.test.cjs angepasst. Keine Änderungen an den Zielseiten.
+
+### Abschluss am 23.12.2026
+- [PR #416](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/416) nach Freigabe der mobilen und Desktop-Vorschau und drei erfolgreichen PR-Prüfungen für e33b697 zusammengeführt. Commit `f6dbeed5b167e9a4a3027c0ea55b45ac54bcf7ee`, [Pages erfolgreich](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51370617587).
+- Live per HTTPS geprüft. Auf /Privat/ stehen nur die Kacheln ETF und Pressespiegel. Die Startseite und beide verlinkten HTML-Seiten stimmen bytegenau mit dem veröffentlichten Commit überein. Visuelle Prüfung der Vorschau, kein zusätzlicher Live-Browsertest.
