@@ -1,13 +1,13 @@
 <!-- website-area: {"name": "Allgemeine Website", "paths": ["index.md", "Privat/index.html"]} -->
 # Bereichsprotokoll: Allgemeine Website
 
-**Stand:** 07.11.2026. **Status:** bestehende Website; letzte freigegebene Privat-Änderung PR #20 gemergt.  
+**Stand:** 23.12.2026. **Status:** Entwurf für zwei Privat-Kacheln.
 **Quellen:** tatsächlicher Stand auf `main`, offene PRs, CI-Läufe sowie dokumentierte Nutzerfreigaben.
 
 ## Geltungsbereich und Dateien
 
 - Öffentliche Forschungswebsite (`/`): `index.md`, `_layouts/default.html`, `assets/css/style.scss`, `_config.yml`; Publikationen, Referenzen, Profil, Links und visuelles Design.
-- Privat-Einstieg (`/Privat/`): `Privat/index.html`. Links zu ETF, **Persönliche Zeitung** und „Website ändern“.
+- Privat-Einstieg (`/Privat/`): `Privat/index.html`. Links zu ETF und Pressespiegel.
 - Arbeits- und Testanweisungen: `AGENTS.md`, `DEVELOPMENT.md` und `.github/workflows/verify-etf-charts.yml`.
 - ETF-Funktionalität und Persönliche Zeitung haben **eigene** Bereichsprotokolle.
 
@@ -16,7 +16,7 @@
 - Akademische Hauptseite und Publikationsinformationen erhalten; Änderungen gezielt und nicht durch pauschale Neugestaltung.
 - Hoverzustände dezent (dunkleres Blau/Hintergrundfläche statt erzwungener Fettschrift); Linktexte nicht unnötig umbrechen.
 - Auf `/Privat/`: ruhiger, heller Hintergrund und Kacheln im bestehenden Stil; **keine** saisonale Animation.
-- „Website ändern“-Kachel führt auf den bestehenden ChatGPT-Skill-Link; nicht ohne ausdrücklichen Auftrag ersetzen.
+- Ab 23.12.2026 entfällt die Kachel „Website ändern“ auf Wunsch. Der Bearbeitungsweg im Chat bleibt verfügbar.
 
 ## Dokumentierte jüngste Änderungen
 
@@ -28,7 +28,7 @@
 
 ## Offenes / künftig zu prüfen
 
-- Inhaltliche neue Änderungen liegen für diesen Bereich derzeit **nicht als konkreter Auftrag** vor.
+- Vorschau, Freigabe, Abschluss der Tests, Veröffentlichung und Liveprüfung stehen aus.
 - Der Skill selbst liegt nicht im Website-Repository; die Repository-Protokolle ersetzen keine Prüfung der separat installierten Skill-Anweisungen.
 
 
@@ -94,3 +94,7 @@ Auf ausdrücklichen Auftrag zum vollständigen Neubau führt die mittlere Privat
 - Endgültige Nutzerentscheidung: Siegel detailreicher und nochmals kleiner (Desktop 68 px, mobil bis 480 px 48 px). Der bestehende blaue Link „JAERE Best Paper Award“ steht nun unmittelbar unter dem Publikationstitel auf einer **eigenen Zeile**. Sowohl Link als auch Siegel führen auf die bisherige offizielle AERE-Preisträgerseite.
 - HTML in `index.md`, detailreiches Siegel als SVG-Bild unter `assets/jaere-best-paper-seal.svg` sowie responsives CSS in `assets/css/style.scss`; keine Änderungen an Publikationsmetadaten, PDF-/DOI-Link, anderen Seiten, ETF oder Pressespiegel. Die SVG-Auslagerung verhindert einen beim Hover-Test beobachteten Subpixel-Versatz im Browser.
 - Ausdrückliche Veröffentlichungsfreigabe nach mehreren visuellen Vorschau-Runden am 07.11.2026; Umsetzung über PR #349 mit verpflichtenden CI-Prüfungen und nachfolgender Pages-Bereitstellung.
+
+## 23.12.2026 – Zwei Kacheln im Privatbereich
+- Entwurf auf `privat/zwei-kacheln-20261223`, Basis und Rücknahmestand `89a6870bdc729f6649824b659b33051d6fcefc4c`. Der neue Auftrag ersetzt die frühere Entscheidung zur dritten Kachel.
+- Privat/index.html zeigt ETF und Pressespiegel zentriert mit ihren bisherigen Links. Nur der Einstieg zur Website-Bearbeitung entfällt. Tests in tests/preview.test.cjs und tests/morgenzeitung-neu.test.cjs angepasst. Keine Änderungen an den Zielseiten.
