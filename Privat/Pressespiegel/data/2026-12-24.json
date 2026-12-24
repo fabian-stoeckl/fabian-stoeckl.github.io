@@ -1,0 +1,420 @@
+{
+  "date": "2026-12-24",
+  "researched_at": "2026-12-24T08:00:19Z",
+  "preview": false,
+  "editorial_note": "Nachrichtenstand: Donnerstagmorgen, 24. Dezember. Vertiefungen mit Originalbelegen und klarer Trennung von Modellresultaten und Tatsachen.",
+  "headlines": [
+    {
+      "event_key": "at-foerderbericht-bund-2025",
+      "source": "Der Standard",
+      "url": "https://www.derstandard.at/story/3000000355806/foerderungsbericht-direkte-bundesfoerderungen-sanken-indirekte-stiegen-2025-leicht?rank=11",
+      "title": "Direkte Bundesförderungen sinken auf 10,5 Milliarden Euro",
+      "summary": "Österreich zahlte 2025 direkt 16,5 % weniger Fördermittel aus als 2024. Auslaufende Krisenhilfen und Änderungen bei Erneuerbaren-Zahlungen erklären einen großen Teil des Rückgangs. Indirekte Förderungen stiegen laut Finanzministerium auf 27,7 Mrd. Euro.",
+      "published_at": "2026-12-23",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "Österreich",
+      "id": "4fb2ba5227a058d6"
+    },
+    {
+      "event_key": "at-ministerrat-dienstrecht-verwaltungsgerichte",
+      "source": "ORF",
+      "url": "https://orf.at/stories/3451859/",
+      "title": "Ministerrat einigt sich auf Dienstrecht und Verwaltungsgerichtsreform",
+      "summary": "Die Koalition will Einkommensverluste von rund 700 Diplomrechtspflegern ausgleichen; die Novelle soll rückwirkend ab Jänner gelten. Ein eigener Entwurf vereinheitlicht elektronische Übermittlung und Aktenstandards bei Verwaltungsgerichten. Beide Vorlagen müssen noch durch das Parlament.",
+      "published_at": "2026-12-23",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "Österreich",
+      "id": "626554924c967f96"
+    },
+    {
+      "event_key": "at-minderjaehrige-freiheitsschutz-entwurf",
+      "source": "Der Standard",
+      "url": "https://www.derstandard.at/story/3000000355584/einsperrplaene-fuer-kriminelle-kinder-gesetzesentwurf-offenbar-entschaerft",
+      "title": "Entwurf für Freiheitsentzug bei Minderjährigen offenbar eingeschränkt",
+      "summary": "Laut dem Standard soll die neue Rechtsgrundlage nur Kinder unter Aufsicht der Kinder- und Jugendhilfe erfassen. Der noch nicht veröffentlichte Entwurf sieht schriftliche Zustimmung von Eltern und gerichtliche Prüfungsmöglichkeiten vor; Kinderschutzorganisationen kritisieren weiterhin die Eingriffsbreite.",
+      "published_at": "2026-12-23",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "Österreich",
+      "id": "3eb38cae8dc8c6d2"
+    },
+    {
+      "event_key": "at-kelag-datenvorfall",
+      "source": "ORF Kärnten",
+      "url": "https://kaernten.orf.at/stories/3384955/",
+      "title": "Kelag meldet möglichen Abfluss von bis zu 240.000 Datensätzen",
+      "summary": "Nach Angaben des Energieversorgers können bis zu 240.000 Kundendatensätze betroffen sein; bei 121 Kunden auch Bankdaten. Behörden und betroffene Kunden wurden informiert, die Energieversorgung blieb laut Kelag in Betrieb.",
+      "published_at": "2026-12-23",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "Österreich",
+      "id": "bf1ea53294a0798e"
+    },
+    {
+      "event_key": "at-tourismus-november-2026",
+      "source": "Kronen Zeitung",
+      "url": "https://www.krone.at/4424717",
+      "title": "Wintersaison startet mit mehr Übernachtungen",
+      "summary": "Im November gab es laut vorläufigen Daten 5,88 Mio. Nächtigungen, 2 % mehr als im Vorjahr. Ausländische Übernachtungen legten um 4,1 % zu, österreichische gingen um 1,3 % zurück. Wien und Tirol vereinten gut die Hälfte aller Nächte.",
+      "published_at": "2026-12-23",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "Österreich",
+      "id": "61101c986b69d07b"
+    },
+    {
+      "event_key": "at-meinl-bank-wksta-aussage",
+      "source": "Der Standard",
+      "url": "https://www.derstandard.at/story/3000000355678/ich-war-der-idiot-ex-meinl-bankchef-weinzierl-belastet-julius-lindbergh-meinl-v?rank=8",
+      "title": "Neue Details aus Aussagen in der Meinl-Bank-Causa",
+      "summary": "Der Standard berichtet aus Einvernahmeprotokollen, wonach Ex-Bankchef Peter Weinzierl den früheren Aufsichtsratschef belastet. Die WKStA untersucht Vorgänge im Umfang von rund 150 Mio. Euro rund um die Bankinsolvenz. Es gilt die Unschuldsvermutung.",
+      "published_at": "2026-12-23",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "Österreich",
+      "id": "5eaca29b73e7dfdc"
+    },
+    {
+      "event_key": "de-agnes-netzentgelte-beschluss",
+      "source": "Handelsblatt",
+      "url": "https://www.handelsblatt.com/politik/deutschland/energie-bundesnetzagentur-beteiligt-stromerzeuger-ab-2029-an-netzkosten/100279970.html",
+      "title": "Deutschland ändert die Finanzierung der Stromnetze",
+      "summary": "Die Bundesnetzagentur hat ihre Netzentgeltreform festgelegt. Sie will ab 2029 auch neue Stromerzeuger an Netzkosten beteiligen. Die Behörde beziffert die anfängliche Spanne auf voraussichtlich 4 bis 7 Euro je kW und Jahr und sieht Bestandsschutz vor.",
+      "published_at": "2026-12-23",
+      "article_type": "news",
+      "evidence_level": "teaser",
+      "region": "International",
+      "related_article": {
+        "title": "Festlegung der Allgemeinen Netzentgeltsystematik Strom",
+        "source": "Bundesnetzagentur",
+        "url": "https://bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20261223_Agnes.html"
+      },
+      "id": "d61fbfedeac8f9a5"
+    },
+    {
+      "event_key": "de-fdp-mitglieder-votum-sachmehrheiten",
+      "source": "Süddeutsche Zeitung",
+      "url": "https://www.sueddeutsche.de/politik/fdp-wolfgang-kubicki-marie-agnes-strack-zimmermann-afd-mitgliederbefragung-li.3600200?reduced=true",
+      "title": "FDP-Mitglieder stimmen für sachbezogene Mehrheiten auch mit AfD-Stimmen",
+      "summary": "Rund drei Viertel der Teilnehmenden an einer Mitgliederbefragung befürworteten, dass die FDP eigene Vorhaben nicht wegen Zustimmung von Randparteien zurückzieht. Das ist keine pauschale Zustimmung zu einer Koalition mit der AfD.",
+      "published_at": "2026-12-23",
+      "article_type": "news",
+      "evidence_level": "teaser",
+      "region": "International",
+      "id": "402cc63fd8a0ec3a"
+    },
+    {
+      "event_key": "de-wohnimmobilien-q3-2026",
+      "source": "Handelsblatt",
+      "url": "https://www.handelsblatt.com/finanzen/immobilien/wohnimmobilien-immobilienpreise-in-deutschland-fallen-erstmals-seit-zwei-jahren/100279919.html",
+      "title": "Deutsche Wohnimmobilienpreise sinken erstmals seit zwei Jahren",
+      "summary": "Die amtliche Statistik meldet für das dritte Quartal ein Minus von 0,3 % gegenüber dem Vorjahr und 0,1 % gegenüber dem Vorquartal. In großen Metropolen entwickelten sich Häuser und Eigentumswohnungen unterschiedlich.",
+      "published_at": "2026-12-23",
+      "article_type": "news",
+      "evidence_level": "teaser",
+      "region": "International",
+      "related_article": {
+        "title": "Wohnimmobilienpreise im dritten Quartal 2026",
+        "source": "Destatis",
+        "url": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_457_61262.html"
+      },
+      "id": "1c9de6cf0d98c04b"
+    },
+    {
+      "event_key": "de-grenzkontrollen-polen-reaktion",
+      "source": "Tagesschau",
+      "url": "https://www.tagesschau.de/inland/aenderungen-grenzkontrollen-100.html",
+      "title": "Polen begrüßt flexiblere deutsche Grenzkontrollen",
+      "summary": "Deutschland plant ab Jänner weniger feste Kontrollen und mehr mobile Überprüfungen. Polen und die EU-Kommission begrüßen die Änderung. Die Kontrollen werden jedoch nicht aufgehoben; auch Zurückweisungen sollen weiterhin stattfinden.",
+      "published_at": "2026-12-23",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "id": "91495bc04aa6aea1"
+    },
+    {
+      "event_key": "de-tesla-emag-kartellamt",
+      "source": "SWR",
+      "url": "https://www.swr.de/swraktuell/baden-wuerttemberg/stuttgart/salach-tesla-darf-maschinenbauer-emag-kaufen-robotik-100.html",
+      "title": "Kartellamt gibt Tesla den Erwerb von EMAG-Teilen frei",
+      "summary": "Tesla darf ausgewählte Vermögenswerte des schwäbischen Maschinenbauers einschließlich Fertigungstechnik, geistigem Eigentum und zugehörigem Personal übernehmen. Das Unternehmen nutzt die Technik bereits für die Herstellung von Roboterkomponenten. Die Freigabe ist noch kein Nachweis des Vollzugs.",
+      "published_at": "2026-12-23",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "id": "649776d282d7de3c"
+    },
+    {
+      "event_key": "us-cn-handelspause-juli-2027",
+      "source": "Tagesschau",
+      "url": "https://www.tagesschau.de/ausland/amerika/usa-china-handelsstreit-122.html",
+      "title": "USA und China verlängern Handelspause bis Juli 2027",
+      "summary": "Washington und Peking halten die bestehende Zollvereinbarung bis 10. Juli 2027 aufrecht. Damit gewinnen beide Seiten Zeit, doch der Konflikt um Exportbeschränkungen für fortgeschrittene Halbleiter bleibt ungelöst.",
+      "published_at": "2026-12-24",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "id": "aff5e9563fbdbe5f"
+    },
+    {
+      "event_key": "ua-ru-weihnachten-feuerpause",
+      "source": "Tagesschau",
+      "url": "https://www.tagesschau.de/ausland/europa/russland-ukraine-waffenruhe-114.html",
+      "title": "Befristete Weihnachtswaffenruhe in der Ukraine beginnt",
+      "summary": "Die erste der vereinbarten Feiertags-Feuerpausen ist in Kraft. Beide Regierungen warnen vor Verstößen. Selenskyj schlägt eine Verlängerung über den 8. Jänner vor; ein dauerhafter Waffenstillstand ist noch nicht vereinbart.",
+      "published_at": "2026-12-23",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "id": "ea6e1f8077fd1680"
+    },
+    {
+      "event_key": "un-pollard-interimsleitung",
+      "source": "United Nations",
+      "url": "https://www.un.org/en/desa-en/un-general-assembly-appoints-catherine-pollard-caretaker-secretary-general",
+      "title": "Catherine Pollard appointed interim UN secretary-general",
+      "summary": "The General Assembly appointed Pollard for 1 January through 28 February 2027 after the Security Council failed to agree on a permanent successor. She will become the first woman to lead the organisation; the interim appointment excludes her from consideration for the permanent role.",
+      "published_at": "2026-12-23",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "id": "9d607525e7ea1068"
+    },
+    {
+      "event_key": "hu-rrf-auszahlung-2026",
+      "source": "Der Standard",
+      "url": "https://www.derstandard.at/story/3000000355788/nach-regierungswechsel-eu-ueberweist-milliarden-nach-ungarn",
+      "title": "EU zahlt Ungarn rund 9,08 Milliarden Euro aus dem Wiederaufbaufonds",
+      "summary": "Der Standard meldet die Auszahlung von 9,08 Mrd. Euro. Die Kommissionsentscheidung präzisiert: 6,37 Mrd. Zuschüsse plus 2,71 Mrd. Darlehen; die Differenz zur beantragten Summe von 10 Mrd. ergibt sich fast vollständig aus früheren Vorauszahlungen, lediglich rund 203.000 Euro sind ausgesetzt.",
+      "published_at": "2026-12-23",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "related_article": {
+        "title": "Kommissionsentscheidung C(2026) 9412 vom 21.12.2026",
+        "source": "Europäische Kommission",
+        "url": "https://reforms-investments.ec.europa.eu/document/download/dcde3acd-7135-4581-b5ab-bc063c372a91_en?filename=C_2026_9412_1_EN_ACT_part1_v3.pdf"
+      },
+      "id": "8582515aedcbe3ad"
+    },
+    {
+      "event_key": "rs-soskic-regierungsmandat",
+      "source": "ORF",
+      "url": "https://orf.at/stories/3451847/",
+      "title": "Serbiens Studentenbewegung nominiert ehemaligen Notenbankchef",
+      "summary": "Dejan Šoškić erhielt das Mandat, eine Regierung zu bilden. Die aus Protesten hervorgegangene Liste verfügt seit der Oktoberwahl über 140 der 250 Parlamentssitze. Die Wahl zum Ministerpräsidenten steht noch aus.",
+      "published_at": "2026-12-23",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "id": "2ee1f7fa0fffd97a"
+    },
+    {
+      "event_key": "eu-il-fahrplan-beziehungen",
+      "source": "Der Standard",
+      "url": "https://www.derstandard.at/story/3000000355807/eu-und-israel-vereinbaren-fahrplan-f252r-verbesserte-beziehungen",
+      "title": "EU und Israel vereinbaren Fahrplan zur Verbesserung ihrer Beziehungen",
+      "summary": "Brüssel und die neue israelische Regierung wollen ihre Beziehungen schrittweise verbessern. Die EU knüpft Fortschritte an Verpflichtungen unter anderem zum Zugang humanitärer Hilfe in Gaza. Deren tatsächliche Umsetzung bleibt offen.",
+      "published_at": "2026-12-23",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "id": "fa8ebc467d2866a5"
+    },
+    {
+      "event_key": "us-pce-inflation-november-2026",
+      "source": "Handelsblatt",
+      "url": "https://www.handelsblatt.com/finanzen/geldpolitik/pce-index-wichtigstes-inflationsmass-der-fed-sinkt-nicht/100279996.html",
+      "title": "US-Inflation nach PCE-Maß bleibt bei 3,8 Prozent",
+      "summary": "Die für die Fed zentrale Konsumpreiskennzahl zeigt im November keine weitere Entspannung. Das Bureau of Economic Analysis meldet 3,8 % Teuerung gegenüber dem Vorjahr, ohne Lebensmittel und Energie 3,4 %.",
+      "published_at": "2026-12-23",
+      "article_type": "news",
+      "evidence_level": "teaser",
+      "region": "International",
+      "related_article": {
+        "title": "Personal Income and Outlays, November 2026",
+        "source": "BEA",
+        "url": "https://bea.gov/news/2026/personal-income-and-outlays-november-2026"
+      },
+      "id": "9f013befef3f9124"
+    },
+    {
+      "event_key": "ke-ebola-ausbruch-ende",
+      "source": "WHO",
+      "url": "https://www.afro.who.int/countries/kenya/news/kenya-completes-42-days-no-new-ebola-cases",
+      "title": "Kenya completes 42 days without new Ebola cases",
+      "summary": "WHO confirms the country has completed its observation period without new infections. Kenya's outbreak followed an imported case in October; the wider outbreak in the Democratic Republic of the Congo remains active, so regional surveillance continues.",
+      "published_at": "2026-12-23",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "id": "2b80074b49051080"
+    },
+    {
+      "event_key": "south-america-el-nino-fluten",
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/2026/dec/23/bolivia-reports-35-miners-trapped-after-deadly-floods",
+      "title": "Floods across South America prompt emergency response",
+      "summary": "Intense El Niño-related rainfall has flooded parts of Bolivia, Paraguay and neighbouring countries. Paraguay declared a climate disaster; rescue efforts continue in Bolivia after a mine was inundated. Tens of thousands of Paraguayan families have been displaced.",
+      "published_at": "2026-12-23",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "id": "510de7b768af0280"
+    }
+  ],
+  "articles": [
+    {
+      "event_key": "dk-climate-tax-growth-aagaard",
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/world/2026/dec/24/denmark-aggressive-green-targets-economy-minister-lars-aagaard",
+      "title": "Denmark's climate ambition and industrial costs: a minister's assessment",
+      "summary": "Lars Aagaard argues that Denmark has maintained strong economic performance alongside ambitious climate policy. New government projections put 2030 emissions from the most heavily taxed industrial sectors at 4.3 Mt instead of an earlier 6.1 Mt forecast. He acknowledges transition costs; the observed economic strength does not establish a causal counterfactual.",
+      "published_at": "2026-12-24",
+      "article_type": "interview",
+      "evidence_level": "read",
+      "topic": "Klimapolitik / Wirtschaft",
+      "related_article": {
+        "title": "Revised Danish national accounts, Q3 2026",
+        "source": "Statistics Denmark",
+        "url": "https://www.dst.dk/da/Statistik/udgivelser/NytHtml?cid=53770"
+      },
+      "id": "fac5817ae40335ae"
+    },
+    {
+      "event_key": "gr-tax-administration-vat-gap",
+      "source": "Handelsblatt",
+      "url": "https://www.handelsblatt.com/politik/international/steuern-griechenlands-steuerwunder-und-was-deutschland-davon-lernen-kann/100273683.html",
+      "title": "Was Deutschland von Griechenlands digitaler Steuerverwaltung lernen kann",
+      "summary": "Das Handelsblatt nimmt Griechenlands Umbau der Steuerverwaltung in den Blick. Der ergänzende Kommissionsbericht beziffert die Mehrwertsteuerlücke 2023 auf 11 % (2019: 24 %) und nennt digitale Rechnungen, verknüpfte Systeme sowie organisatorische Reformen als mögliche Treiber. Ein isolierter Effekt einzelner Maßnahmen ist nicht belegt.",
+      "published_at": "2026-12-24",
+      "article_type": "analysis",
+      "evidence_level": "teaser",
+      "topic": "Steuern / Verwaltungsreform",
+      "related_article": {
+        "title": "EU-Länderanalyse Griechenland: Steuerverwaltung und Compliance",
+        "source": "Europäische Kommission",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=SWD:2026:1212:FIN"
+      },
+      "id": "093fd04e8fecbb4b"
+    },
+    {
+      "event_key": "de-tv-invest-tarifmodell",
+      "source": "Handelsblatt",
+      "url": "https://www.handelsblatt.com/politik/deutschland/tarifpolitik-traegt-der-neue-metalltarifvertrag-zur-standortsicherung-bei/100276360.html",
+      "title": "Investieren statt abbauen: Was der Metalltarifvertrag ermöglicht",
+      "summary": "Der neue TV Invest soll Beschäftigung sichern und Zukunftsinvestitionen erleichtern. Laut ergänzendem Tarifmaterial können Beschäftigte befristet bis zu 8 % des tariflichen Volumens beitragen, wenn eine verbindliche Perspektivvereinbarung zustande kommt. Bei ausbleibender Investition ist eine Rückerstattung vorgesehen. Ob das strukturelle Standortprobleme löst, bleibt offen.",
+      "published_at": "2026-12-23",
+      "article_type": "analysis",
+      "evidence_level": "teaser",
+      "topic": "Industrie / Standortpolitik",
+      "related_article": {
+        "title": "Tarifvertrag Investition & Beschäftigung",
+        "source": "IG Metall",
+        "url": "https://www.igmetall.de/tarif/tarifrunden/metall-und-elektro/tarifrunde-metall-und-elektro-2026?pv=app"
+      },
+      "id": "b18be0900457e7fb"
+    },
+    {
+      "event_key": "eu-technological-dependence-trade",
+      "source": "VoxEU",
+      "url": "https://cepr.org/voxeu/columns/europes-other-dependence-technology-behind-its-imports",
+      "title": "Europe's import dependence is not the same as technology dependence",
+      "summary": "Egger, Santoni and Toubal link trade flows to patent-citation measures across technologies. Among the products where Europe is most technologically vulnerable, China supplies 30% of imports but accounts for only 3% of the measured control of underlying technology; the US accounts for 46%. Patent citations proxy technological influence rather than legal ownership. Diversifying suppliers need not diversify know-how.",
+      "published_at": "2026-12-14",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "topic": "Geoökonomie / Technologie",
+      "id": "6f79f262ec5173fc"
+    },
+    {
+      "event_key": "us-tariffs-investment-imports-2025",
+      "source": "VoxEU",
+      "url": "https://cepr.org/voxeu/columns/tariffs-investment-and-missing-trade-collapse",
+      "title": "Why the 2025 US tariff shock did not collapse imports",
+      "summary": "Ferrante and co-authors find that tariffs rose unevenly and largely spared AI-related capital goods, while data-centre investment supported imports. Their quantitative model suggests that without the investment surge, imports would have fallen around 10%. This is a model-based interpretation, not proof that tariffs are costless.",
+      "published_at": "2026-12-19",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "topic": "Handel / Makroökonomie",
+      "counterposition": {
+        "title": "When a tariff is not a tariff: How refund expectations muted the 2025 US tariff shock",
+        "summary": "A separate study focuses on legal uncertainty: when firms anticipated refunds of tariffs imposed under IEEPA, the estimated trade elasticity fell in magnitude from about −3.5 to −1.75. This suggests another mechanism for the subdued import response; it does not exclude the investment effect.",
+        "source": "VoxEU",
+        "url": "https://cepr.org/voxeu/columns/when-tariff-not-tariff-how-refund-expectations-muted-2025-us-tariff-shock",
+        "published_at": "2026-12-21",
+        "evidence_level": "read",
+        "kind": "Alternative Erklärung"
+      },
+      "id": "96cca72ce0b44ad0"
+    },
+    {
+      "event_key": "world-global-imbalances-niip",
+      "source": "VoxEU",
+      "url": "https://cepr.org/voxeu/columns/unravelling-cobweb-global-imbalances-drivers-and-vulnerabilities",
+      "title": "Global imbalances are increasingly financial rather than just trade-related",
+      "summary": "Across 28 economies, the sum of absolute net international investment positions rose from 11% of world GDP in 1980 to 41% in 2025. Capital gains and asset-price changes explain much of the recent widening. A mechanical scenario with unchanged flows and valuations reaches 46% by 2030; it is not a forecast.",
+      "published_at": "2026-12-23",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "topic": "Internationale Makroökonomie",
+      "id": "b3898d1dad16002b"
+    },
+    {
+      "event_key": "eu-fiscal-rules-debt-path-larch",
+      "source": "VoxEU",
+      "url": "https://cepr.org/voxeu/columns/course-target-updated-experience-reformed-eu-fiscal-framework",
+      "title": "Meeting expenditure rules does not guarantee debt sustainability",
+      "summary": "Martin Larch compares fiscal plans with outcomes: France and Belgium have exceeded their planned debt paths despite broadly compliant net expenditure assessments. Spain and the Netherlands illustrate the reverse. Growth and interest-rate assumptions matter; the author argues that surveillance should respond to deviations from the ultimate debt objective.",
+      "published_at": "2026-12-16",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "topic": "EU / Fiskalpolitik",
+      "id": "0a212bb6a18022cc"
+    },
+    {
+      "event_key": "eu-ets-air-quality-kasparetz",
+      "source": "CRC TR 224",
+      "url": "https://www.crctr224.de/research/discussion-papers/archive/dp806",
+      "title": "Carbon pricing's local health benefits in European electricity generation",
+      "summary": "A working paper using hourly data from 732 fossil units in 13 countries estimates that the ETS reduced CO₂ emissions by 5.7% in 2016–21 relative to zero carbon pricing. Modelled health co-benefits exceed additional generation costs by more than €5bn. This is a short-run dispatch counterfactual with fixed fleet and demand, not an estimate of all long-term impacts.",
+      "published_at": "2026-11-17",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "topic": "ETS / Luftqualität",
+      "id": "3cb03ab2ba04de3d"
+    },
+    {
+      "event_key": "ccs-us-financial-assurance-ieefa",
+      "source": "IEEFA",
+      "url": "https://ieefa.org/resources/self-financing-long-term-co2-monitoring-and-closure-could-cost-taxpayers-billions",
+      "title": "Who bears long-term CO₂ storage liability if operators fail?",
+      "summary": "In a public comment, IEEFA argues that internal self-insurance can leave taxpayers exposed to monitoring and remediation costs; it draws analogies with oil and gas clean-up rather than documenting realised CCS losses. US Class VI rules allow self-insurance subject to financial tests. The EU CCS Directive separately requires adequate financial security under Article 19 and financial contributions under Article 20.",
+      "published_at": "2026-12-15",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "topic": "CCS / Finanzielle Sicherheiten",
+      "related_article": {
+        "title": "Directive 2009/31/EC on geological storage of carbon dioxide",
+        "source": "EUR-Lex",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32009L0031"
+      },
+      "id": "4b07ebfa99011c5e"
+    },
+    {
+      "event_key": "at-single-haushalte-gesellschaft",
+      "source": "Der Standard",
+      "url": "https://www.derstandard.at/story/3000000350940/immer-mehr-menschen-leben-allein-was-macht-das-mit-unserer-gesellschaft",
+      "title": "Mehr Einpersonenhaushalte: eine Herausforderung für Wohnen und soziale Netze",
+      "summary": "Alleinleben ermöglicht Selbstbestimmung, erhöht aber häufig Pro-Kopf-Wohnkosten und kann Unterstützung im Krankheitsfall erschweren. Eine Befragung des Sozialministeriums zeigt häufige Einsamkeit bei 18 % der Alleinlebenden gegenüber 9 % der übrigen Befragten. Haushaltsform ist nicht mit Einsamkeit gleichzusetzen.",
+      "published_at": "2026-12-24",
+      "article_type": "report",
+      "evidence_level": "read",
+      "topic": "Gesellschaft / Wohnen",
+      "new_perspective": "Die Reportage verbindet den freiwilligen Wunsch nach Selbstständigkeit mit Wohnkosten, Sorgearbeit und sozialer Infrastruktur, ohne Haushaltsform und Einsamkeit gleichzusetzen.",
+      "id": "fab78fa492a80364"
+    }
+  ]
+}
