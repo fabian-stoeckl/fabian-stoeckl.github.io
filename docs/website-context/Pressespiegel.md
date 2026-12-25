@@ -1,7 +1,7 @@
 <!-- website-area: {"name": "Pressespiegel", "paths": ["Privat/Pressespiegel/"]} -->
 # Bereichsprotokoll: Pressespiegel
 
-**Stand:** 22.12.2026
+**Stand:** 25.12.2026
 
 Eigenständige neue Zeitung: `Privat/Pressespiegel/`. Die vertraute klassische V3-Oberfläche wird bewusst als Grundlage kopiert: Papierfarben, Typografie, die Tabs „Heute wichtig“/„Vertiefungen“, Bewertungen und Schnellgründe, stets offenes Freitextfeedback mit Formulierungsvorschlägen, eigene Präferenzseite.
 
@@ -158,3 +158,8 @@ Eigenständige neue Zeitung: `Privat/Pressespiegel/`. Die vertraute klassische V
 ### Abschluss der Speicherbuttons am 22.12.2026
 - [PR #413](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/413) mit freigegebener Mobilvorschau und drei erfolgreichen Prüfungen für 2c847af zusammengeführt. Commit `647c225c4d6f3fe4a7cb7edb65a097f1925139a1`, [Pages erfolgreich](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51186716926).
 - Live geprüft. In beiden Reitern senden der Abschnittsbutton und der Button beim Gesamtfeedback dasselbe Formular feedback-form ab. Die Beschriftung „Feedback speichern“ stimmt auch auf der separaten Präferenzseite. Der gemeinsame Speichervorgang wurde mit simuliertem GitHub-Ziel bei 390 und 1440 Pixeln getestet. Keine echten Rückmeldungen übermittelt. Keine offenen Schritte für diese Änderung.
+
+## 25.12.2026 – Handelsblatt-Kolumnen in den Vertiefungen
+
+- Entwurf auf `pressespiegel/handelsblatt-kolumnen-20261225`, Basis für Rücknahme `e7d86d67e44e6dec236c3dbaddeec3e53884756c`. Beauftragt ist die feste Prüfung von Lars Felds „Ordnungsruf“ und Bert Rürups „Der Chefökonom“ bei jeder Recherche. Neue Folgen grundsätzlich einmal in die nächste Ausgabe aufnehmen und die Prüfung privat festhalten.
+- Nur `services/morgenzeitung-neu/RECHERCHE.md` und dieses Protokoll ändern sich. Keine Änderung an Leseransicht, Feedback, Ausgaben oder Zeitplan. Interne Regel direkt beauftragt, keine sichtbare Vorschau erforderlich. PR-Prüfungen und Merge stehen aus. Erste redaktionelle Anwendung ab dem nächsten Lauf nach Merge.
