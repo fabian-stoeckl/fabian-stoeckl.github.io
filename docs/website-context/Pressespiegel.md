@@ -163,3 +163,8 @@ Eigenständige neue Zeitung: `Privat/Pressespiegel/`. Die vertraute klassische V
 
 - Entwurf auf `pressespiegel/handelsblatt-kolumnen-20261225`, Basis für Rücknahme `e7d86d67e44e6dec236c3dbaddeec3e53884756c`. Beauftragt ist die feste Prüfung von Lars Felds „Ordnungsruf“ und Bert Rürups „Der Chefökonom“ bei jeder Recherche. Neue Folgen grundsätzlich einmal in die nächste Ausgabe aufnehmen und die Prüfung privat festhalten.
 - Nur `services/morgenzeitung-neu/RECHERCHE.md` und dieses Protokoll ändern sich. Keine Änderung an Leseransicht, Feedback, Ausgaben oder Zeitplan. Interne Regel direkt beauftragt, keine sichtbare Vorschau erforderlich. PR-Prüfungen und Merge stehen aus. Erste redaktionelle Anwendung ab dem nächsten Lauf nach Merge.
+
+### Abschluss der Recherchevorgabe am 25.12.2026
+
+- [PR #420](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/420) nach erfolgreichen Prüfungen des Commits `ecea58b8b2e0b7705ae05216dfdc68f31ffde823` zusammengeführt. Website-Build, Kontextprüfung, redaktionelle Tests, Feedback- und Browsertests sowie Publikationsprüfung erfolgreich.
+- Prompt und Protokoll auf `main` bei `7264120723c425b2da859b1b477260de8ecbf963` vollständig mit dem geprüften Stand verglichen. Damit ist die Regel für die nächste Recherche verfügbar. Beide Dateien sind vom Pages-Build ausgeschlossen. Keine Änderung der Live-Ansicht und keine separate Freigabe nötig. Die tatsächliche Auswahl lässt sich erst nach der nächsten Recherche im privaten Dossier beurteilen. Abschluss-PR und Prüfungen dieser Nachpflege siehe GitHub-PR-Metadaten.
