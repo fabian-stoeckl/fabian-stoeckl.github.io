@@ -1,0 +1,460 @@
+{
+  "date": "2026-12-25",
+  "researched_at": "2026-12-25T07:56:04Z",
+  "preview": false,
+  "editorial_note": "Nachrichtenstand: Freitagmorgen, 25. Dezember. Die Vertiefungen unterscheiden beobachtete Daten, Modellrechnungen, Prognosen und Meinungsbeiträge.",
+  "headlines": [
+    {
+      "event_key": "at-kindergarten-bqge-begutachtung",
+      "source": "ORF",
+      "url": "https://orf.at/stories/3451936/",
+      "title": "Bundesweite Qualitätsstandards für Kindergärten gehen in Begutachtung",
+      "summary": "Der Entwurf sieht für Drei- bis Sechsjährige spätestens 2036/37 maximal 22 Kinder pro Gruppe und einen Betreuungsschlüssel von 1:11 vor. Für Unter-Dreijährige ist bis 2032/33 eine Betreuungsquote von 40 % vorgesehen. Die Begutachtung läuft bis 3. Februar.",
+      "published_at": "2026-12-24",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "Österreich",
+      "related_article": {
+        "source": "Österreichisches Parlament",
+        "title": "Ministerialentwurf 184/ME: Bundesqualitätsrahmengesetz",
+        "url": "https://www.parlament.gv.at/gegenstand/XXVIII/ME/184"
+      },
+      "id": "10ab7da5b0165b07"
+    },
+    {
+      "event_key": "at-steiermark-budget-strukturreformen",
+      "source": "Salzburger Nachrichten",
+      "url": "https://www.sn.at/politik/innenpolitik/finanzlandesrat-ehrenhoefer-warnt-noch-halbes-jahr-zeit-art-691093",
+      "title": "Steirischer Finanzlandesrat drängt auf strukturelle Budgetreformen",
+      "summary": "Laut Willibald Ehrenhöfer fehlen im Finanzierungssaldo für 2027 noch 79 Mio. Euro zur Einhaltung des Stabilitätspakts. Einmalmaßnahmen reichten nicht; er will insbesondere Gesundheits-, Sozial-, Bildungs- und Verwaltungsausgaben systematisch prüfen und innerhalb eines halben Jahres Reformen auf den Weg bringen.",
+      "published_at": "2026-12-25",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "Österreich",
+      "id": "a48ff3c08c3f4b96"
+    },
+    {
+      "event_key": "at-energie-kompetenz-begutachtung",
+      "source": "VOL.at",
+      "url": "https://www.vol.at/energie-kompetenzbereinigung-in-begutachtung/11697806",
+      "title": "Energiekompetenzen von Bund und Ländern sollen neu geordnet werden",
+      "summary": "Zwei Gesetzesentwürfe gehen für acht Wochen in Begutachtung. Einheitliche Energieregeln soll der Bund grundsätzlich mit einfacher Mehrheit beschließen können; regionale Genehmigungen und Fernwärme bleiben Ländersache. Netzkosten sollen durch Planung, Digitalisierung und freiwillige Netzzusammenschlüsse gedämpft werden.",
+      "published_at": "2026-12-23",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "Österreich",
+      "related_article": {
+        "source": "BMWET",
+        "title": "Reformpartnerschaft Energie: gesetzliche Umsetzung",
+        "url": "https://www.bmwet.gv.at/Presse/AktuellePressemeldungen/reformpartnerschaft-energie-umsetzung.html"
+      },
+      "id": "a367fd4ced26fe7c"
+    },
+    {
+      "event_key": "at-medizinstudium-oeffentlicher-dienst-gutachten",
+      "source": "Der Standard",
+      "url": "https://www.derstandard.at/story/3000000355849/reformpartnerschaft-pr252fung-von-solidarbeitrag-nach-medizinstudium?rank=3",
+      "title": "Medizinstudium: Vorrang für Dienst im öffentlichen Gesundheitssystem wird geprüft",
+      "summary": "Ein externes Gutachten soll klären, ob Bewerber mit einer befristeten Verpflichtung zur späteren öffentlichen Gesundheitsversorgung im Aufnahmeverfahren bevorzugt werden dürfen. Die bestehende Quote von 75 % für Personen mit österreichischem Maturazeugnis soll bleiben. Es liegt noch kein neuer Beschluss vor.",
+      "published_at": "2026-12-24",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "Österreich",
+      "id": "ded39caf134133b6"
+    },
+    {
+      "event_key": "at-messenger-vfgh-richtervereinigung-reaktion",
+      "source": "ORF",
+      "url": "https://orf.at/stories/3451932/",
+      "title": "Richtervereinigung verteidigt VfGH nach Kritik des Innenministers",
+      "summary": "Die Richtervereinigung weist Karners Vorwurf zurück, der VfGH habe bei der Messengerüberwachung zu wenig Mut gezeigt. Das Gericht hatte die Überwachung nicht grundsätzlich ausgeschlossen, aber Teile der Regelung beanstandet. Auch Verteidigungsministerin Tanner fordert nun Verhandlungen mit den NEOS über eine Neufassung.",
+      "published_at": "2026-12-24",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "Österreich",
+      "related_article": {
+        "source": "Salzburger Nachrichten",
+        "title": "Tanner kritisiert NEOS-Nein bei Messengerüberwachung",
+        "url": "https://www.sn.at/politik/innenpolitik/tanner-kritisiert-neos-nein-bei-messenger-ueberwachung-art-691094"
+      },
+      "distinct_contribution": "Neue Reaktionen aus Richterschaft und Koalition auf das Urteil, nicht die bereits berichtete Ankündigung eines Entwurfs.",
+      "id": "b52ceaaf63d23c84"
+    },
+    {
+      "event_key": "at-jugendschutz-wetten-kompetenzentwurf",
+      "source": "Salzburger Nachrichten",
+      "url": "https://www.sn.at/politik/innenpolitik/einheitlicher-jugendschutz-kommt-art-691053",
+      "title": "Jugendschutz und Glücksspiel sollen stärker bundesweit geregelt werden",
+      "summary": "Der Entwurf verlagert die Gesetzgebung für Jugendschutz einschließlich Alkohol-, Tabak- und Altersregeln zum Bund, die Vollziehung verbleibt bei den Ländern. Auch Wettwesen und Glücksspiel sollen weitgehend Bundeskompetenz werden. Die Länder könnten weiterhin entscheiden, ob bestimmte Glücksspielautomaten zugelassen werden.",
+      "published_at": "2026-12-24",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "Österreich",
+      "id": "d7c6714eda5d858b"
+    },
+    {
+      "event_key": "de-einkommen-netto-2027-abgaben",
+      "source": "Handelsblatt",
+      "url": "https://www.handelsblatt.com/politik/deutschland/steuern-so-viel-geld-haben-steuerzahler-2027-weniger-in-der-tasche/100279003.html",
+      "title": "Höhere Beitragsgrenzen belasten 2027 Teile der deutschen Beschäftigten",
+      "summary": "Berechnungen des Finanzwissenschaftlers Frank Hechtner zeigen: Bei 6.500 Euro Monatsbrutto bleiben zunächst rund 82 Euro netto weniger pro Monat. Ursache sind unter anderem höhere Beitragsbemessungsgrenzen und die noch ausstehende Anpassung der Einkommensteuer. Die Wirkung variiert nach Einkommen und Haushalt.",
+      "published_at": "2026-12-25",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "id": "f7b2ed36f19b9f88"
+    },
+    {
+      "event_key": "de-spritpreise-schnitzer-januar",
+      "source": "Tagesschau",
+      "url": "https://www.tagesschau.de/wirtschaft/wirtschaftsweise-schnitzer-spritpreise-100.html",
+      "title": "Wirtschaftsweise erwartet höhere Spritpreise trotz Preisdeckel",
+      "summary": "Monika Schnitzer rechnet wegen des auslaufenden Tankrabatts und schärferer Klimaschutzvorgaben für Kraftstoffe mit steigenden Preisen. Der ab 6. Januar greifende Höchstpreis kann nach ihrer Einschätzung eine Anhebung günstiger Preise oder bei zu niedriger Festsetzung Engpässe begünstigen. Wie stark der Marktpreis tatsächlich steigt, bleibt offen.",
+      "published_at": "2026-12-24",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "related_article": {
+        "source": "Bundesregierung",
+        "title": "Spritpreisdeckel: Beginn und Berechnung",
+        "url": "https://www.bundesregierung.de/breg-de/aktuelles/spritpreisdeckel-beschlossen-2463468"
+      },
+      "id": "4179c8d17eac32b3"
+    },
+    {
+      "event_key": "de-ey-top100-unternehmen-q3-2026",
+      "source": "Handelsblatt",
+      "url": "https://www.handelsblatt.com/politik/deutschland/ey-analyse-deutsche-top-konzerne-wachsen-besonders-eine-branche-hemmt/100280179.html",
+      "title": "Deutsche Top-Konzerne wachsen, Autogewinne brechen ein",
+      "summary": "Nach einer EY-Analyse stiegen die Umsätze der 100 umsatzstärksten börsennotierten deutschen Unternehmen in den ersten neun Monaten um 3 % auf 1,57 Billionen Euro. Der operative Gewinn sank um 0,4 %; in der Autoindustrie fiel er um rund ein Drittel. Die Stichprobe bildet nicht die gesamte Volkswirtschaft ab.",
+      "published_at": "2026-12-25",
+      "article_type": "news",
+      "evidence_level": "teaser",
+      "region": "International",
+      "id": "12b84042d562dc2a"
+    },
+    {
+      "event_key": "de-richterbund-sachsen-anhalt-bueroleitung",
+      "source": "Tagesschau",
+      "url": "https://www.tagesschau.de/inland/innenpolitik/richterbund-kritik-personalie-cassel-100.html",
+      "title": "Richterbund kritisiert Personalentscheidung in Sachsen-Anhalt",
+      "summary": "Der Richterbund äußert Sorge über die Besetzung der Büroleitung des AfD-geführten Justizministeriums mit einem laut MDR bereits verurteilten Mitarbeiter. Er verlangt nachvollziehbare Maßstäbe und den Schutz rechtsstaatlicher Institutionen. Die Personalentscheidung hat eine Debatte über unabhängige Justiz ausgelöst.",
+      "published_at": "2026-12-24",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "id": "c90924f069ec2248"
+    },
+    {
+      "event_key": "de-muenchen-asylgrenzverfahren-un-kinderrechte",
+      "source": "Deutschlandfunk",
+      "url": "https://www.deutschlandfunk.de/seit-wochen-am-flughafen-muenchen-gestrandet-uno-fordert-einreise-fuer-mutter-und-kind-nach-deutschl-102.html",
+      "title": "UN-Ausschuss fordert Einreise für Mutter und Kind am Münchner Flughafen",
+      "summary": "Der Kinderrechtsausschuss fordert Deutschland auf, einer seit Wochen am Flughafen festsitzenden syrisch-kurdischen Mutter und ihrem Kind die Einreise und die Familienzusammenführung zu ermöglichen. Eine Reaktion von Bundespolizei und Innenministerium lag zunächst nicht vor.",
+      "published_at": "2026-12-25",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "distinct_contribution": "Neue Intervention des UN-Kinderrechtsausschusses in dem zuvor berichteten Grenzverfahren.",
+      "id": "f505193e8af08f83"
+    },
+    {
+      "event_key": "eu-mfr-weber-kuerzungen-dez2026",
+      "source": "Swissinfo",
+      "url": "https://www.swissinfo.ch/ger/eu-haushalt%3A-evp-chef-weber-warnt-vor-weiteren-k%C3%BCrzungen/92591515",
+      "title": "Weber warnt vor weiteren Kürzungen des EU-Mehrjahreshaushalts",
+      "summary": "EVP-Chef Manfred Weber sieht die Zustimmung des Europaparlaments gefährdet, sollte der Kompromissvorschlag weiter verkleinert werden. Der Entwurf für 2028–34 liegt bei 1.781 Mrd. Euro zu laufenden Preisen, etwa 204 Mrd. unter dem Kommissionsvorschlag. Neue Verhandlungen sind für die zweite Jännerhälfte geplant.",
+      "published_at": "2026-12-24",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "related_article": {
+        "source": "Europäischer Rat",
+        "title": "Costa's MFF proposal and negotiation timeline",
+        "url": "https://www.consilium.europa.eu/en/european-council/president/a-realistic-proposal-for-the-next-eu-long-term-budget/"
+      },
+      "id": "396a814a33c37838"
+    },
+    {
+      "event_key": "us-chip-export-unterschriftsabsicht",
+      "source": "ORF",
+      "url": "https://orf.at/stories/3451969/",
+      "title": "Trump kündigt Unterschrift unter strengere US-Chipkontrollen an",
+      "summary": "US-Präsident Trump erklärt nun, das vom Kongress verabschiedete Exportkontrollgesetz unterzeichnen zu wollen. Die jüngste Verlängerung der Handelspause mit China umfasst die Exportkontrollen nicht. Peking warnt vor Konsequenzen, die EU hatte das Gesetz ebenfalls kritisiert.",
+      "published_at": "2026-12-24",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "distinct_contribution": "Neue Entscheidung des Präsidenten nach der früheren Kongressabstimmung; die Unterschrift selbst steht noch aus.",
+      "id": "2327d81dab54982d"
+    },
+    {
+      "event_key": "ua-ru-weihnachten-feuerpause-verlaengerung",
+      "source": "Tagesschau",
+      "url": "https://www.tagesschau.de/ausland/russland-ukraine-waffenruhe-116.html",
+      "title": "Europa fordert Verlängerung der Weihnachtswaffenruhe in der Ukraine",
+      "summary": "Die Feuerpause hält am Weihnachtsmorgen Berichten zufolge größtenteils, während beide Seiten Verstöße melden. Europäische Spitzenvertreter fordern eine durchgehende Waffenruhe bis 8. Jänner sowie eine unabhängige Überprüfung möglicher Verstöße. Eine Einigung über die Verlängerung steht aus.",
+      "published_at": "2026-12-25",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "related_article": {
+        "source": "Europäischer Rat",
+        "title": "Joint statement on Ukraine ceasefire",
+        "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/24/statement-by-the-leaders-of-the-european-council-the-european-commission-france-germany-italy-poland-and-the-united-kingdom/"
+      },
+      "distinct_contribution": "Neuer Stand der Einhaltung und gemeinsamer europäischer Verlängerungsvorschlag nach dem Beginn der Feuerpause.",
+      "id": "e6bc3380fbae6fe3"
+    },
+    {
+      "event_key": "eu-us-lng-lieferziel-45mrd",
+      "source": "ORF",
+      "url": "https://orf.at/stories/3451956/",
+      "title": "USA wollen russische LNG-Lieferungen nach Europa ersetzen",
+      "summary": "Ein US-Diplomat nennt gegenüber der Financial Times ein Ziel von 45 Mrd. Dollar an LNG-Lieferungen über 13 Jahre. Das ist keine bestätigte Bestellung. Der EU-Importstopp für russisches Flüssiggas aus Langfristverträgen greift am 1. Jänner 2027; Pipelinegas folgt nach gesondertem Zeitplan.",
+      "published_at": "2026-12-24",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "related_article": {
+        "source": "Rat der EU",
+        "title": "Ending Russian energy imports",
+        "url": "https://www.consilium.europa.eu/en/policies/ending-russian-energy-imports/"
+      },
+      "id": "ac4f9e4090ae8892"
+    },
+    {
+      "event_key": "eu-us-farm-bill-geographical-indications",
+      "source": "Deutschlandfunk",
+      "url": "https://www.deutschlandfunk.de/kritik-aus-der-eu-an-neuem-us-agrargesetz-100.html",
+      "title": "EU-Agrarvertreter kritisieren US-Regeln zu Herkunftsbezeichnungen",
+      "summary": "Das neue amerikanische Agrargesetz verpflichtet die US-Regierung, Exporthindernisse für Lebensmittel mit bestimmten Produktbezeichnungen anzugehen. Europäische Erzeuger fürchten, dass ihre geografisch geschützten Namen in Drittstaaten unter Druck geraten. Die Kommission prüft die Auswirkungen auf Handelspartner und geltende Abkommen.",
+      "published_at": "2026-12-25",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "related_article": {
+        "source": "Europäische Kommission",
+        "title": "Midday briefing: US Farm Bill and geographical indications",
+        "url": "https://audiovisual.ec.europa.eu/de/media/video/I-299840"
+      },
+      "id": "5cc06e699988d751"
+    },
+    {
+      "event_key": "nl-meta-smartglasses-interim-injunction",
+      "source": "Handelsblatt",
+      "url": "https://www.handelsblatt.com/technik/ki/datenschutz-gericht-verbietet-meta-verkauf-von-ki-brillen-in-niederlanden/100280140.html",
+      "title": "Niederländisches Gericht untersagt Verkauf von Meta-Datenbrillen",
+      "summary": "Ein Amsterdamer Gericht hat im Eilverfahren den Verkauf der Geräte in den Niederlanden und die Verarbeitung entsprechender Aufnahmen von dort ansässigen Menschen untersagt. Begründung ist das Risiko heimlicher Aufnahmen. Meta kündigt Rechtsmittel an; das Verbot ist nicht EU-weit.",
+      "published_at": "2026-12-24",
+      "article_type": "news",
+      "evidence_level": "teaser",
+      "region": "International",
+      "related_article": {
+        "source": "Rechtspraak",
+        "title": "Verkoop Meta-bril in Nederland verboden",
+        "url": "https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2026/12/verkoop-meta-bril-in-nederland-verboden"
+      },
+      "id": "0a07981467aeec54"
+    },
+    {
+      "event_key": "cn-fiscal-work-conference-2027",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/markets/asia/china-plans-boost-spending-next-year-prop-up-economy-2026-12-25/",
+      "title": "China plans greater fiscal support for domestic demand in 2027",
+      "summary": "China's finance ministry plans to expand spending, encourage household demand and private investment, and increase transfers to local governments. Pensions, childcare and employment are among the priorities; authorities also aim to contain hidden local debt. No total spending figure was announced.",
+      "published_at": "2026-12-25",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "related_article": {
+        "source": "Ministry of Finance, China",
+        "title": "National fiscal work conference",
+        "url": "https://www.mof.gov.cn/zhengwuxinxi/caizhengxinwen/202612/t20261225_4007323.htm"
+      },
+      "id": "ac74fd89812288f6"
+    },
+    {
+      "event_key": "jp-fy2027-budget-cabinet-approval",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/japans-cabinet-approves-record-budget-raising-sustainability-questions-2026-12-25/",
+      "title": "Japan's cabinet approves record budget for fiscal 2027",
+      "summary": "The cabinet approved a 151.7 trillion yen draft budget. Tax revenues are projected to reach 99.8 trillion yen, above the 94.1 trillion estimate for the current year, while new bond issuance is planned at 39.5 trillion yen. Higher refinancing costs may offset part of the revenue gains over time.",
+      "published_at": "2026-12-25",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "distinct_contribution": "Formal cabinet approval and detailed tax and borrowing estimates, following the earlier draft reported on 23 December.",
+      "id": "bd38cf94e8140d73"
+    },
+    {
+      "event_key": "cd-kinshasa-flut-dezember",
+      "source": "ORF",
+      "url": "https://orf.at/stories/3451967/",
+      "title": "Schwere Überschwemmungen treffen Kinshasa",
+      "summary": "Nach tagelangen Regenfällen meldet der Provinzgouverneur der kongolesischen Hauptstadt mindestens 115 Tote. Mehr als 5.600 Haushalte sind betroffen; Gesundheitseinrichtungen und Trinkwasserinfrastruktur wurden beschädigt. Besonders verletzlich sind Wohngebiete ohne ausreichende Kanalisation.",
+      "published_at": "2026-12-24",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "related_article": {
+        "source": "Actualite.cd",
+        "title": "Kinshasa: bilan des pluies diluviennes",
+        "url": "https://actualite.cd/index.php/2026/12/24/kinshasa-115-morts-et-12-disparus-apres-quatre-jours-de-pluies-diluviennes"
+      },
+      "id": "1ec6022c58808524"
+    }
+  ],
+  "articles": [
+    {
+      "event_key": "at-netzkosten-reform-modell-2040",
+      "source": "BMWET",
+      "url": "https://www.bmwet.gv.at/dam/jcr%3A937a0eff-3906-4456-8a1d-4add5e27047a/Netzkostendaempfung_Aaenderungen_10122026_Fin.pdf",
+      "title": "Was die österreichische Netzkostendämpfung von 4,1 Mrd. Euro bedeutet",
+      "summary": "Das Modell schätzt bis 2040 rund 4,1 Mrd. Euro kumulierte nominale Einsparungen gegenüber einem steigenden Referenzpfad: 0,95 Mrd. durch Transparenz, 1,25 Mrd. durch bessere Planung und 1,9 Mrd. durch Digitalisierung. Es handelt sich nicht um eine jährliche Ersparnis oder sinkende Tarife. Die Realisierung hängt von den angenommenen Maßnahmen ab.",
+      "published_at": "2026-12-08",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "topic": "Energie / Regulierung",
+      "distinct_contribution": "Quantifiziert die Annahmen des Netzkostenmodells, während die Meldung den rechtlichen Kompetenzentwurf beschreibt.",
+      "related_article": {
+        "source": "IG Windkraft",
+        "title": "Windkraftverband warnt vor Investitionsrisiken der ElWG-Novelle",
+        "url": "https://www.ots.at/presseaussendung/OTS_20261223_OTS0058/still-nachgereichte-elwg-novelle-vor-feiertagsruhe-einseitige-regelungen-gefaehrden-planbarkeit-und-finanzierung-von-heimischer-energie"
+      },
+      "id": "ccd114ea41b7bb6e"
+    },
+    {
+      "event_key": "global-energy-import-cost-shock-2026",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/b86bd5f9-5c82-4830-8ddb-cb3d2fc12723",
+      "title": "How the 2026 energy shock redistributed import costs",
+      "summary": "The FT reports a CREA estimate of $680bn in additional fuel import costs for importing countries in 2026, relative to expected expenditure. The EU, China and India faced the largest extra bills, while the US gained an estimated $72bn from higher prices. This measures trade expenditure and income shifts, not the net loss of world GDP.",
+      "published_at": "2026-12-25",
+      "article_type": "analysis",
+      "evidence_level": "teaser",
+      "topic": "Energie / Geökonomie",
+      "id": "08c8dc76fc1bdb21"
+    },
+    {
+      "event_key": "oecd-doctors-foreign-training-2026",
+      "source": "OECD / European Commission",
+      "url": "https://www.oecd.org/en/publications/health-at-a-glance-europe-2026_64707ff8-en/full-report/age-profile-and-training-origin-of-doctors_ec98c1bd.html",
+      "title": "The role of international recruitment in Europe's medical workforce",
+      "summary": "Across 19 comparable EU countries, the foreign-trained share of doctors increased from 9% in 2014 to 11% in 2024. Ireland reached 41%, Germany 16%. Training abroad does not necessarily mean foreign nationality. Retention and postgraduate training matter alongside admissions; recruitment partnerships can also support source countries.",
+      "published_at": "2026-11-25",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "topic": "Gesundheit / Arbeitsmarkt",
+      "related_article": {
+        "source": "WHO",
+        "title": "Updated international health worker recruitment code",
+        "url": "https://www.who.int/naoero/news/detail-global/18-11-2026-who-publishes-second-edition-of-the-global-code-of-practice-on-the-international-recruitment-of-health-personnel"
+      },
+      "distinct_contribution": "EU comparison of training and retention patterns rather than the Austrian proposal on medical university admissions.",
+      "id": "b95051845d634987"
+    },
+    {
+      "event_key": "oecd-entry-capital-requirement-business",
+      "source": "VoxEU / CEPR",
+      "url": "https://cepr.org/voxeu/columns/lower-minimum-capital-requirements-can-encourage-business-creation",
+      "title": "Lower minimum capital requirements can encourage business creation",
+      "summary": "Using data on 43 OECD and EU countries, the authors estimate that new company registrations were about 18% higher four years after minimum capital was removed or lowered to a token amount, relative to an estimated no-reform scenario. They find no significant aggregate rise in firm closures; creditor losses and firm quality remain separate questions.",
+      "published_at": "2026-12-24",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "topic": "Wettbewerbsfähigkeit / Unternehmensgründungen",
+      "related_article": {
+        "source": "OECD",
+        "title": "Minimum capital requirements and business dynamism",
+        "url": "https://www.oecd.org/en/publications/minimum-capital-requirements-and-business-dynamism_865c0780-en.html"
+      },
+      "id": "ceebc60ba1b109ac"
+    },
+    {
+      "event_key": "cn-local-industrial-policy-price-war",
+      "source": "Handelsblatt",
+      "url": "https://www.handelsblatt.com/meinung/kommentare/kommentar-chinas-unternehmer-nennen-ihre-maerkte-ziemlich-kaputt-01/100279139.html",
+      "title": "Warum Pekings Kampf gegen ruinösen Preiswettbewerb schwierig ist",
+      "summary": "Martin Benninghoff beschreibt ein politökonomisches Problem: Provinzen und Kommunen stützen Hersteller trotz Überkapazitäten, weil lokale Arbeitsplätze und Steuereinnahmen auf dem Spiel stehen. Zentralstaatliche Appelle gegen den Preiswettbewerb greifen deshalb aus seiner Sicht zu kurz. Firmen suchen margenstärkere Auslandsmärkte. Es ist eine Deutung, keine kausale Studie.",
+      "published_at": "2026-12-23",
+      "article_type": "opinion",
+      "evidence_level": "teaser",
+      "topic": "China / Industriepolitik",
+      "id": "0a3bb4b08c0b41dd"
+    },
+    {
+      "event_key": "dual-use-controls-trade-italian-firms",
+      "source": "VoxEU / CEPR",
+      "url": "https://cepr.org/voxeu/columns/cost-security-trade-effects-dual-use-export-controls",
+      "title": "What export controls do to trade: evidence from Italy",
+      "summary": "The authors study EU controls on dual-use goods using Italian customs data. Exports of newly controlled products initially fell by around 10–20%, then recovered as firms redirected sales towards other destinations. This illustrates compliance costs and market substitution; it does not establish whether the controls achieved their security objectives or predict the current US chip law's impact.",
+      "published_at": "2026-12-14",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "topic": "Handel / Wirtschaftssicherheit",
+      "distinct_contribution": "Empirical evidence from a different historical export-control regime, not repetition of the current US chip legislation.",
+      "id": "be8818167b8a719b"
+    },
+    {
+      "event_key": "id-nickel-coal-processing-iea-2026",
+      "source": "IEA",
+      "url": "https://www.iea.org/reports/coal-2026/nickel-linked-coal-consumption-in-indonesia",
+      "title": "Indonesia's nickel boom is a growing source of coal demand",
+      "summary": "The IEA estimates coal used in Indonesia's primary nickel sector rose from 12 Mt in 2019 to 71 Mt in 2025, with captive coal-fired capacity exceeding 16 GW in 2026. Nickel serves the steel industry as well as batteries. The report projects further coal demand growth, highlighting how mineral processing choices matter for supply-chain emissions.",
+      "published_at": "2026-12-17",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "topic": "Klimapolitik / Rohstoffe",
+      "new_perspective": "Rohstoffverarbeitung verbindet Energiewende und Stahlindustrie mit einem eigenständigen, wachsenden Kohleverbrauch; Produktionsland und Verarbeitungsverfahren beeinflussen den CO₂-Fußabdruck.",
+      "id": "eb1589ca872dd356"
+    },
+    {
+      "event_key": "de-waermepumpen-effizienz-netzausbau",
+      "source": "Fraunhofer ISE",
+      "url": "https://www.ise.fraunhofer.de/de/presse-und-medien/news/2026/effizientere-waermepumpen-reduzieren-den-stromnetzausbau.html",
+      "title": "Effizientere Wärmepumpen können Netzkosten senken – wenn Geräte bezahlbar sind",
+      "summary": "Die REMod-Szenarien für Deutschland ergeben 2045 bis zu 30 TWh weniger Heizstrom und 19 GW geringere Lastspitzen als bei durchschnittlichen Geräten. Das Institut schätzt 30–60 Mrd. Euro potenziell vermiedenen Netzausbau. Hohe Mehrkosten der Geräte können den Vorteil allerdings aufzehren; entscheidend sind modellierte Systemgesamtkosten.",
+      "published_at": "2026-12-10",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "topic": "Wärme / Energiesystemkosten",
+      "related_article": {
+        "source": "Bundesverband Wärmepumpe",
+        "title": "Absatz 2026 übertrifft schon im Oktober das Vorjahr",
+        "url": "https://www.waermepumpe.de/presse/pressemitteilungen/details/waermepumpenabsatz-2026-uebertrifft-bereits-im-oktober-das-gesamte-vorjahr/"
+      },
+      "id": "f36540b9d727a7ce"
+    },
+    {
+      "event_key": "skilled-migration-redistribution-services-italian",
+      "source": "VoxEU / CEPR",
+      "url": "https://cepr.org/voxeu/columns/attracting-skilled-migrants-roles-income-redistribution-quality-institutions-and",
+      "title": "Why good public services can help attract skilled migrants",
+      "summary": "A study of roughly 250,000 Italian emigrants across 45 countries finds that stronger income redistribution is associated with a less highly skilled migrant composition, holding other factors constant. Better institutions and access to public services are associated with attracting higher-earning potential migrants. The results are correlational and based on one country of origin.",
+      "published_at": "2026-12-08",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "topic": "Migration / Institutionen",
+      "id": "4577bd5da427d967"
+    },
+    {
+      "event_key": "research-prizes-economics-concentration",
+      "source": "VoxEU / CEPR",
+      "url": "https://cepr.org/voxeu/columns/rising-concentration-award-winning-economists",
+      "title": "Major economics prizes have become more concentrated across institutions",
+      "summary": "A dataset of 5,859 recipients of 171 major prizes across 18 disciplines finds economics alone became more institutionally concentrated since 1960. US academics received 77% of economics Nobels, compared with 48% in physics. Institutional networks and evaluation practices are possible explanations; the study does not demonstrate that concentration harms research quality.",
+      "published_at": "2026-12-22",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "topic": "Wissenschaft / Institutionen",
+      "related_article": {
+        "source": "NBER",
+        "title": "Research paper on the concentration of award-winning economists",
+        "url": "https://www.nber.org/papers/w35875"
+      },
+      "new_perspective": "Während wissenschaftliche Forschung globaler geworden ist, konzentrieren sich ausgezeichnete Ökonomen zunehmend auf wenige US-Institutionen. Ob das neue Ideen hemmt, bleibt offen.",
+      "id": "ba3388c574d5d859"
+    }
+  ]
+}
