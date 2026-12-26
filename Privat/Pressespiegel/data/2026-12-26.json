@@ -1,0 +1,429 @@
+{
+  "date": "2026-12-26",
+  "researched_at": "2026-12-26T08:00:15Z",
+  "preview": false,
+  "editorial_note": "Nachrichtenstand: Samstagmorgen, 26. Dezember. Vertiefungen umfassen neue Originalberichte, ökonomische Studien, Kolumnen und eine ausgewiesene Gegenposition.",
+  "headlines": [
+    {
+      "event_key": "at-ganztagsschule-ferienbetreuung",
+      "source": "ORF",
+      "url": "https://orf.at/stories/3451995/",
+      "title": "Ganztagsschulen: Bund plant mehr Betreuung in den Ferien",
+      "summary": "Bund, Länder und Gemeinden wollen ganztägige Schulen ausbauen und ab 2031 kostenfrei anbieten. Bildungsminister Wiederkehr will außerdem die Ferienbetreuung erweitern. Ein einheitliches Dienstrecht für insgesamt rund 40.000 Beschäftigte im schulischen Unterstützungsbereich soll verhandelt werden; die Umsetzung ist noch offen.",
+      "published_at": "2026-12-25",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "Österreich",
+      "id": "00bb7b95e317bb90"
+    },
+    {
+      "event_key": "at-stocker-koalition-justiz-reform-26dec",
+      "source": "ORF",
+      "url": "https://orf.at/stories/3452035/",
+      "title": "Stocker setzt auf Reformen statt Systemwechsel",
+      "summary": "Der Kanzler will der in Umfragen führenden FPÖ eine Alternative entgegensetzen. Er kündigt einen neuen verfassungskonformen Vorschlag zur Messengerkontrolle an; eine Einigung liegt nicht vor. Bei der Bundesstaatsanwaltschaft lehnt er die weitergehenden Vorschläge der Grünen ab.",
+      "published_at": "2026-12-26",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "Österreich",
+      "distinct_contribution": "Kanzlerinterview mit angekündigter neuer Vorlage und Position zur Bundesstaatsanwaltschaft; nicht die zuvor berichtete Kritik am VfGH.",
+      "id": "901080f42caa2f5d"
+    },
+    {
+      "event_key": "at-orf-stiftungsrat-totzauer",
+      "source": "Der Standard",
+      "url": "https://www.derstandard.at/story/3000000355857/irritation-im-orf-stiftungsrat-ueber-freistellung-der-magazinchefin-vor-weihnachten",
+      "title": "ORF-Stiftungsrat kritisiert fehlende Information über mutmaßliche Freistellung",
+      "summary": "Mehrere Mitglieder des Aufsichtsgremiums erklären, über die berichtete Freistellung der Magazinchefin Lisa Totzauer nicht informiert worden zu sein. Der ORF hat die Maßnahme und ihre Hintergründe nicht bestätigt. Clemens Pig übernimmt die Generaldirektion mit Jahresbeginn.",
+      "published_at": "2026-12-24",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "Österreich",
+      "related_article": {
+        "title": "Weiterer Bericht zur mutmaßlichen Freistellung",
+        "source": "Salzburger Nachrichten",
+        "url": "https://www.sn.at/panorama/medien/paukenschlag-im-orf-thurnher-soll-magazin-chefin-totzauer-freigestellt-haben-art-691135"
+      },
+      "id": "38591fe0831b5799"
+    },
+    {
+      "event_key": "at-alpine-lawinengefahr-weihnachten",
+      "source": "ORF",
+      "url": "https://orf.at/stories/3452018/",
+      "title": "Hohe Lawinengefahr und Straßensperren in den Alpen",
+      "summary": "Nach starken Schneefällen galt in weiten Teilen Tirols und Salzburgs sowie in weiteren Gebirgsregionen Warnstufe 4 von 5. Prägraten blieb nach dem aktuellen Regionalbericht von der Straße abgeschnitten; die Versorgung ist laut Land gesichert. Der Lawinenwarndienst warnt auch für Samstag vor erheblichen Gefahren im freien Gelände.",
+      "published_at": "2026-12-25",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "Österreich",
+      "related_article": {
+        "title": "Prägraten in Osttirol: Lage vom Samstagmorgen",
+        "source": "ORF Tirol",
+        "url": "https://tirol.orf.at/stories/3385070/"
+      },
+      "id": "64b09cab1473647b"
+    },
+    {
+      "event_key": "at-pfand-mikrospenden-2026",
+      "source": "ORF Wien",
+      "url": "https://wien.orf.at/stories/3385047/",
+      "title": "Einwegpfand entwickelt sich zu zusätzlicher Spendenquelle",
+      "summary": "Bei Spar kamen 2025 durch Pfandspenden rund 673.000 Euro zusammen, bis Ende Juli 2026 bereits etwa 700.000 Euro. Auch Billa erreichte seinen Vorjahreswert von 320.000 Euro schon im August. Der Fundraising-Verband schätzt die gesamten Pfandspenden 2025 auf mindestens eine Million Euro.",
+      "published_at": "2026-12-26",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "Österreich",
+      "id": "0f7e7ceeb42191a2"
+    },
+    {
+      "event_key": "de-bdi-industrieproduktion-2026",
+      "source": "Deutschlandfunk",
+      "url": "https://www.deutschlandfunk.de/bdi-sieht-industrie-weiterhin-in-schwieriger-lage-102.html",
+      "title": "BDI erwartet fünften Rückgang der Industrieproduktion in Folge",
+      "summary": "Der Industrieverband rechnet für 2026 mit einem Produktionsminus von 1,5 %. Hauptgeschäftsführerin Tanja Gönner warnt, dass Auslandsinvestitionen und Schließungen industrieller Betriebe Wertschöpfungsketten schwächen könnten, und verlangt bessere Standortbedingungen. Die Zahl ist eine Verbandsschätzung.",
+      "published_at": "2026-12-26",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "id": "104413515ca6c487"
+    },
+    {
+      "event_key": "de-berlin-koalition-haushalt-verhandlungen",
+      "source": "Süddeutsche Zeitung",
+      "url": "https://www.sueddeutsche.de/politik/elif-eralp-die-linke-berlin-spd-gruene-koalition-steuer-haushalt-li.3601151",
+      "title": "Berliner Koalitionsverhandlungen: Haushaltsfrage bleibt offen",
+      "summary": "Linke, Grüne und SPD haben noch keine Einigung zum Milliardendefizit erzielt. Die mögliche Regierungschefin Elif Eralp hält sowohl höhere Steuern oder Gebühren als auch Ausgabenkürzungen für möglich. Der Koalitionsvertrag soll am 4. Januar vorgestellt werden; die Mitgliederabstimmungen stehen danach an.",
+      "published_at": "2026-12-25",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "id": "13a78ab3895088ec"
+    },
+    {
+      "event_key": "de-thueringen-sachsen-anhalt-beschaeftigung",
+      "source": "Deutschlandfunk",
+      "url": "https://www.deutschlandfunk.de/arbeitsagentur-haelt-zuwanderung-in-sachsen-anhalt-und-thueringen-fuer-unverzichtbar-100.html",
+      "title": "Arbeitsagentur verweist auf Bedeutung ausländischer Beschäftigter",
+      "summary": "Der Regionaldirektor der Bundesagentur für Arbeit berichtet, der Rückgang sozialversicherungspflichtig beschäftigter Deutscher im vergangenen Jahrzehnt sei durch rund 80.000 ausländische Beschäftigte in Thüringen und 70.000 in Sachsen-Anhalt ausgeglichen worden. Pflege und Logistik seien wichtige Einsatzbereiche; die Bevölkerung altert weiter.",
+      "published_at": "2026-12-25",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "id": "cfda7e1d30898b8e"
+    },
+    {
+      "event_key": "de-reiche-reformdruck-2027",
+      "source": "Handelsblatt",
+      "url": "https://www.handelsblatt.com/politik/deutschland/schwarz-rote-koalition-reiche-zu-reformen-erwartung-noch-einmal-gestiegen/100280207.html",
+      "title": "Wirtschaftsministerin Reiche drängt auf Reformen im neuen Jahr",
+      "summary": "Reiche begründet das für 2026 erwartete BIP-Wachstum von 1,3 % auch mit Exporten in neue Absatzmärkte trotz schwächerer China-Geschäfte. Sie sieht die Bundesregierung bei Renten- und weiteren Wirtschaftsreformen unter Druck. Eine neue Einigung in der Rentenfrage kündigt sie nicht an.",
+      "published_at": "2026-12-25",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "id": "29dab73f33778eb2"
+    },
+    {
+      "event_key": "de-forschungssicherheit-china-parlamentsantwort",
+      "source": "Handelsblatt",
+      "url": "https://www.handelsblatt.com/politik/deutschland/wissenschaftsspionage-bund-sieht-sicherheitsrisiko-bei-chinesischen-gastforschern/100280252.html",
+      "title": "Bund prüft Schutz sicherheitsrelevanter Forschung bei China-Kooperationen",
+      "summary": "Die Bundesregierung sieht ein Risiko gezielter chinesischer staatlicher Einflussnahme auf Gastforscher. Laut Bundestagsantwort kann der Bund Sicherheitsanforderungen in Förderbedingungen festlegen; zugleich betont er die Bedeutung internationaler Forschermobilität. Eine pauschale Beschränkung chinesischer Wissenschaftler ist damit nicht beschlossen.",
+      "published_at": "2026-12-26",
+      "article_type": "news",
+      "evidence_level": "teaser",
+      "region": "International",
+      "related_article": {
+        "title": "Bundestagsdrucksache 21/10020 – Antwort der Bundesregierung",
+        "source": "Deutscher Bundestag",
+        "url": "https://dserver.bundestag.de/btd/21/100/2110020.pdf"
+      },
+      "id": "9e0e3c9d79f19ea8"
+    },
+    {
+      "event_key": "de-kfw-china-handelspolitik",
+      "source": "Deutschlandfunk",
+      "url": "https://www.deutschlandfunk.de/kfw-chefvolkswirt-schumacher-fordert-mehr-haerte-gegenueber-china-100.html",
+      "title": "KfW-Chefökonom befürwortet stärkere Handelsmaßnahmen gegenüber China",
+      "summary": "Dirk Schumacher hält wegen staatlich begünstigter Überkapazitäten Zölle und gegebenenfalls Einfuhrquoten für gerechtfertigt. Er räumt ein, dass China darauf mit weniger Rohstofflieferungen reagieren könnte. Es handelt sich um eine wirtschaftspolitische Empfehlung, nicht um einen EU-Beschluss.",
+      "published_at": "2026-12-25",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "related_article": {
+        "title": "Das Interview mit Dirk Schumacher",
+        "source": "RND",
+        "url": "https://www.rnd.de/wirtschaft/kfw-chefvolkswirt-im-interview-europa-muss-china-auf-abstand-halten-RP5GW2QKQRALNIJ5HDHGBDENMA.html"
+      },
+      "id": "54cdc68945ff0cd4"
+    },
+    {
+      "event_key": "ua-weihnachtswaffenruhe-ende-26dec",
+      "source": "ORF",
+      "url": "https://orf.at/stories/3452034/",
+      "title": "Ukraine meldet nach Ende der Weihnachtswaffenruhe neue Angriffe",
+      "summary": "Nach Ablauf der befristeten Feuerpause meldeten die Behörden erneut russische Angriffe auf Kiew und Schäden an Infrastruktur. Beide Seiten hatten einander Verstöße während der Pause vorgeworfen; laut US-Militär gingen großräumige Angriffe in dieser Zeit deutlich zurück. Weitere Feiertagspausen sind angekündigt.",
+      "published_at": "2026-12-26",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "distinct_contribution": "Neuer bestätigter Ereignisschritt nach Auslaufen der zuvor behandelten Feuerpause.",
+      "id": "72c38e4b2211dfdd"
+    },
+    {
+      "event_key": "fi-russland-luftraumverletzung-neuer-vorfall",
+      "source": "Tagesschau",
+      "url": "https://www.tagesschau.de/ausland/europa/finnland-russland-luftraum-marschflugkoerper-100.html",
+      "title": "Finnland untersucht weitere mutmaßliche russische Luftraumverletzung",
+      "summary": "Die finnische Regierung meldet einen neuen mutmaßlichen Vorfall und hat eine Untersuchung eingeleitet. Präsident Stubb sieht bislang keinen Beleg dafür, dass der frühere Zwischenfall gezielt gegen Finnland gerichtet war. Die NATO und die EU haben Finnland ihre Unterstützung zugesichert.",
+      "published_at": "2026-12-26",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "id": "46c50fccae79b8ae"
+    },
+    {
+      "event_key": "rs-praesidentschaftswahl-saicic-aussenpolitik",
+      "source": "ORF",
+      "url": "https://orf.at/stories/3452030/",
+      "title": "Serbischer Wahlfavorit warnt vor voreiligen Vorwürfen gegen Russland",
+      "summary": "Radomir Saicic, Kandidat der Studentenliste für die Präsidentschaftswahl am Sonntag, erwartet Fortschritte bei der EU-Annäherung. Über die Ursache der Explosion in einer Fabrik will er erst nach Abschluss der Ermittlungen urteilen. Die Liste hat zugleich angekündigt, keine Russland-Sanktionen einzuführen.",
+      "published_at": "2026-12-25",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "id": "024e8fdc2669e38e"
+    },
+    {
+      "event_key": "fr-bhv-prior-closure-insolvency",
+      "source": "Der Standard",
+      "url": "https://www.derstandard.at/story/3000000355881/pariser-traditionskaufhaus-bhv-schlie223t-am-sonntag-endg252ltig",
+      "title": "Pariser Kaufhaus BHV schließt nach gescheiterter Käufersuche",
+      "summary": "Das 170 Jahre alte Kaufhaus soll am Sonntag statt wie geplant im Jänner schließen. Im Insolvenzverfahren fand sich kein qualifiziertes Kaufangebot. Das Unternehmen war zuvor durch Lieferantenkonflikte und die umstrittene Kooperation mit dem Onlinehändler Shein unter Druck geraten.",
+      "published_at": "2026-12-25",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "id": "45207e83b66f00b8"
+    },
+    {
+      "event_key": "it-nexi-payment-data-breach-disclosure",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/legal/government/hackers-stole-payment-data-cyber-incident-italys-nexi-company-blog-says-2026-12-25/",
+      "title": "Italian payment provider Nexi discloses data theft",
+      "summary": "Nexi says a cyber incident discovered on 10 December compromised some payment transaction data. Its disclosure, dated 21 December and reported by Reuters on 25 December, says the incident was contained. The company advised customers to check suspicious payments with their banks; the number affected was not stated in the report.",
+      "published_at": "2026-12-25",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "id": "efea2c857beacf13"
+    },
+    {
+      "event_key": "us-ny-datacenter-moratorium-law",
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/us-news/2026/dec/25/new-york-kathy-hochul-datacenters",
+      "title": "New York extends restrictions on large new data centres",
+      "summary": "Governor Kathy Hochul signed a law extending the pause on new large data centre development through 2027, lowering its threshold to 36 MW. It adds renewable power requirements, restrictions on tax support and benefits for local communities. Environmental groups argue the compromise is insufficient.",
+      "published_at": "2026-12-25",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "related_article": {
+        "title": "Statement der Gesetzesinitiative zum unterzeichneten Gesetz",
+        "source": "New York State Senate",
+        "url": "https://www.nysenate.gov/newsroom/press-releases/2026/kristen-gonzalez/statement-senator-kristen-gonzalez-signing"
+      },
+      "id": "3518549ecd76129f"
+    },
+    {
+      "event_key": "cl-los-bronces-closure-investigation",
+      "source": "Tagesschau",
+      "url": "https://www.tagesschau.de/ausland/amerika/chile-umweltverschmutzung-kupfermine-100.html",
+      "title": "Chile verlängert Schließung von Kupfermine und ermittelt gegen Betreiber",
+      "summary": "Die Behörden lassen die Mine Los Bronces nach wiederholten Gewässerverunreinigungen vorerst geschlossen; eine Wiedereröffnung ist an Sicherheits- und Umweltauflagen geknüpft. Die Staatsanwaltschaft untersucht auch die Verantwortung von Führungskräften bei Anglo American. Das Unternehmen nennt außergewöhnliche Schneemengen und rasche Schneeschmelze als Ursache.",
+      "published_at": "2026-12-26",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "distinct_contribution": "Verlängerung der Unterbrechung und strafrechtliche Ermittlungen nach der ersten Meldung vom 21.12.",
+      "id": "71ea9bf9a8b94621"
+    },
+    {
+      "event_key": "cu-us-trinidad-diplomatic-withdrawal",
+      "source": "Associated Press",
+      "url": "https://apnews.com/article/eb5683c09e9a1ed46214485b076d087e",
+      "title": "Trinidad and Tobago plans to withdraw diplomats from Cuba",
+      "summary": "The Caribbean government announced it would pull diplomatic staff from Havana, citing growing tensions over possible US intervention. Washington welcomed the decision, while Cuba condemned it. President Trump has not confirmed a military decision; he says his administration is in contact with Havana.",
+      "published_at": "2026-12-25",
+      "article_type": "news",
+      "evidence_level": "teaser",
+      "region": "International",
+      "related_article": {
+        "title": "Democrats signal opposition to US military intervention in Cuba",
+        "source": "Financial Times",
+        "url": "https://www.ft.com/content/dac1d333-9042-486a-9dfe-6a31e3aacdf1"
+      },
+      "id": "8411a2ec68f812e5"
+    },
+    {
+      "event_key": "ly-tripoli-airport-reopening",
+      "source": "Deutschlandfunk",
+      "url": "https://www.deutschlandfunk.de/libyens-hauptstadt-flughafen-nach-ueber-einem-jahrzehnt-wiedereroeffnet-106.html",
+      "title": "Libyens Hauptstadtflughafen nimmt wieder den Betrieb auf",
+      "summary": "Der internationale Flughafen von Tripolis ist nach seiner Zerstörung 2014 wieder für kommerzielle Flüge geöffnet. Ein zweites Terminal soll die Kapazität langfristig auf 20 Millionen Passagiere jährlich steigern. Die politische Spaltung und Sicherheitsbedenken bestehen jedoch fort; libysche Fluglinien sind weiterhin nicht im EU-Luftraum zugelassen.",
+      "published_at": "2026-12-25",
+      "article_type": "news",
+      "evidence_level": "read",
+      "region": "International",
+      "id": "6681fba5e2ccb5e0"
+    }
+  ],
+  "articles": [
+    {
+      "event_key": "de-feld-ordnungsruf-narrativ",
+      "source": "Handelsblatt",
+      "url": "https://www.handelsblatt.com/meinung/wirtschaftsforum/lars-feld-der-kanzler-liefert-nur-das-wichtigste-fehlt-noch/100279359.html",
+      "title": "Lars Feld: Eine Wirtschaftsaufbruchserzählung braucht Substanz",
+      "summary": "In seinem Ordnungsruf würdigt Feld Merz’ außen- und europapolitische Leistungen und die bislang wenig sichtbaren Regierungsergebnisse. Er setzt sich mit der Behauptung auseinander, es fehle vor allem eine überzeugende Erzählung, und erinnert an Erhards umstrittene Preisfreigabe als Beispiel eines substanziellen wirtschaftspolitischen Wendepunkts. Der zugängliche Einstieg zeigt den Gedankengang, nicht den gesamten Beitrag.",
+      "published_at": "2026-12-22",
+      "article_type": "opinion",
+      "evidence_level": "teaser",
+      "topic": "Wirtschaftspolitik / Reformen",
+      "id": "0d0e52a015630ebe"
+    },
+    {
+      "event_key": "de-ruerup-tarifautonomie-strukturkrise",
+      "source": "Handelsblatt",
+      "url": "https://www.handelsblatt.com/meinung/kolumnen/der-chefoekonom-zeitenwende-in-der-tarifpolitik/100277919.html",
+      "title": "Bert Rürup: Tarifautonomie in der industriellen Strukturkrise",
+      "summary": "Rürup argumentiert, flexible Tarifvereinbarungen könnten zum Erhalt industrieller Kapazität beitragen. Kreditfinanzierte Nachfrageimpulse lösten die Wettbewerbsprobleme von Auto-, Chemie- und Maschinenbauindustrie seiner Ansicht nach nicht. Das IWH meldet für November 75 % mehr Insolvenzen von Personen- und Kapitalgesellschaften als im vergleichbaren Vor-Corona-Monat.",
+      "published_at": "2026-12-18",
+      "article_type": "opinion",
+      "evidence_level": "teaser",
+      "topic": "Arbeitsmarkt / Industriepolitik",
+      "related_article": {
+        "title": "IWH-Insolvenztrend November 2026",
+        "source": "IWH",
+        "url": "https://www.iwh-halle.de/presse/pressemitteilungen/detail/iwh-insolvenztrend-firmenpleiten-gehen-im-november-zurueck-bleiben-aber-auf-hohem-niveau"
+      },
+      "distinct_contribution": "Ökonomische Position zur Tarifautonomie, nicht die zuvor erläuterte konkrete tarifliche Investitionsvereinbarung.",
+      "id": "160c8dbfd92091e2"
+    },
+    {
+      "event_key": "de-huether-klimaneutralitaet-investitionsbedingungen",
+      "source": "Handelsblatt",
+      "url": "https://www.handelsblatt.com/meinung/wirtschaftsforum/wirtschaftsforum-das-klimaziel-2045-ist-nicht-zu-halten/100279459.html",
+      "title": "Michael Hüther bezweifelt die Umsetzbarkeit des deutschen Klimaziels 2045",
+      "summary": "Der IW-Direktor hält ein wirtschaftliches Selbstfinanzieren der Transformation für nicht belegt. Hohe Energie-, Arbeits- und Steuerkosten sowie unzureichende Infrastruktur erschwerten Investitionen trotz Exporterfolgen bei grünen Technologien. Seine These zur Erreichbarkeit von 2045 ist eine wirtschaftspolitische Einschätzung; sie hängt von der Umsetzung der Rahmenbedingungen ab.",
+      "published_at": "2026-12-23",
+      "article_type": "opinion",
+      "evidence_level": "teaser",
+      "topic": "Klima / Standortpolitik",
+      "counterposition": {
+        "title": "Klimaneutralität 2045 bleibt in Modellrechnung möglich",
+        "source": "Klimareporter°",
+        "url": "https://klimareporter.de/strom/klimaneutralitaet-aber-billiger",
+        "published_at": "2026-12-04",
+        "summary": "Joachim Wille berichtet über Ariadne-Szenarien, nach denen zusätzliche Netto-Systemkosten bei erweiterten Optionen rund 5 Mrd. Euro jährlich statt 13 Mrd. betragen könnten. Das setzt beschleunigte Elektrifizierung und erneuerbare Energien voraus; zusätzliche CO₂-Entnahmen und Importe können Zielkonflikte und geringere heimische Wertschöpfung verursachen.",
+        "evidence_level": "read",
+        "kind": "Analyse / Modellrechnung"
+      },
+      "id": "45c14af440edab38"
+    },
+    {
+      "event_key": "uk-eu-ets-cbam-industry-divergence",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/a3404d6e-10f3-4eac-8058-de79986a183e",
+      "title": "Where UK and EU carbon border measures diverge",
+      "summary": "The FT examines how linking emissions markets could affect UK steel and other industrial producers. UK border carbon charges initially use sector averages, unlike the EU’s more differentiated approach; this may create uneven costs and trade incentives. The UK government targets a linked carbon market from January 2028, with mutual border-tax exemptions subject to respective legislation.",
+      "published_at": "2026-12-24",
+      "article_type": "analysis",
+      "evidence_level": "teaser",
+      "topic": "CO₂-Preis / Handel",
+      "related_article": {
+        "title": "UK-EU ETS linking agreement: explainer",
+        "source": "GOV.UK",
+        "url": "https://www.gov.uk/government/publications/uk-eu-linking-agreement-explainer/uk-eu-linking-agreement-explainer"
+      },
+      "id": "aa83b79ceb2f45be"
+    },
+    {
+      "event_key": "global-oecd-fdi-jobs-productivity",
+      "source": "OECD",
+      "url": "https://www.oecd.org/en/publications/global-investment-outlook_77e85b04-en/full-report/the-changing-contribution-of-fdi-to-prosperity_9f88eab5.html",
+      "title": "Foreign investment is becoming less labour-intensive",
+      "summary": "OECD comparisons show foreign-owned firms had 92% higher labour productivity and 31% higher wages than domestic firms on average in 2024–26, partly reflecting sector and firm-size differences. Announced new projects were estimated to support 25% fewer jobs per dollar in 2021–25 than in 2016–19. Strategic sectors promise only about one fifth as many direct jobs per dollar as other sectors. These are descriptive estimates, not causal effects.",
+      "published_at": "2026-12-08",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "topic": "Wachstum / Direktinvestitionen",
+      "id": "b6a96a0a90dc363c"
+    },
+    {
+      "event_key": "global-findata-financial-development-convergence",
+      "source": "VoxEU / CEPR",
+      "url": "https://cepr.org/voxeu/columns/persistent-financial-development-bridge-between-advanced-and-developing-economies",
+      "title": "Financial development: progress without substantial convergence",
+      "summary": "Using the World Bank FinData database (147 economies, 2000–24), the authors compare the depth, access and efficiency of financial systems. Median index values rose across advanced and developing economies between 2010–14 and 2020–24, but the gap scarcely narrowed. Capital markets lag bank development particularly in poorer economies; these descriptive composite indices do not establish causal effects on GDP.",
+      "published_at": "2026-12-01",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "topic": "Konvergenz / Finanzmärkte",
+      "id": "fd26d4791319de48"
+    },
+    {
+      "event_key": "cd-critical-minerals-china-us-deal",
+      "source": "Financial Times",
+      "url": "https://www.ft.com/content/394c81c5-5f26-4f86-a682-5a9c3c519cee",
+      "title": "China's mining position in Congo remains formidable despite the US deal",
+      "summary": "Data supplied to the FT show Chinese firms had stakes in 49 formal Congolese mining projects by August 2026, versus 22 three years earlier. The US secured two concessions during 2026 and some supply contracts, including for copper produced by Chinese firms. The report explains why developing mines and infrastructure takes time, and why government agreements do not immediately translate into private investment.",
+      "published_at": "2026-12-26",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "topic": "Geökonomie / Rohstoffe",
+      "id": "a9342866871136c9"
+    },
+    {
+      "event_key": "se-malmo-ccs-hub-nzia-strategic-status",
+      "source": "Carbon Herald",
+      "url": "https://carbonherald.com/sweden-gives-malmo-co2-hub-strategic-status-in-major-carbon-capture-infrastructure-milestone/",
+      "title": "Sweden designates the Malmö carbon transport hub as a strategic project",
+      "summary": "The Geological Survey of Sweden granted the planned CO₂ hub strategic status under the Net-Zero Industry Act on 17 December, its first such project linked to storage. Its developer envisages collecting and shipping 1–2 million tonnes annually to storage sites abroad. The final investment decision is targeted for late 2027 and opening for 2030; designation eases the process but is not an operating permit.",
+      "published_at": "2026-12-23",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "topic": "CCS / Infrastruktur",
+      "related_article": {
+        "title": "Anerkennung des strategischen Projekts am 17.12.",
+        "source": "Geological Survey of Sweden",
+        "url": "https://www.sgu.se/om-sgu/nyheter/2026/december/infrastrukturprojekt-ska-mojliggora-transport-avskild-koldioxid-fran-sverige/"
+      },
+      "id": "efa0b57fe62520df"
+    },
+    {
+      "event_key": "at-integration-qualifikationen-arbeitsmarkt-mahmoud",
+      "source": "Der Standard",
+      "url": "https://www.derstandard.at/story/3000000355402/ueber-diesen-fluechtling-spricht-kaum-wer-weil-er-viel-zu-integriert-ist",
+      "title": "Ein syrischer Buchhalter zeigt Hürden beim Einstieg in qualifizierte Arbeit",
+      "summary": "Die Reportage schildert, wie Mahmoud Deutsch bis B2 lernte und nach eigenen Angaben 403 Bewerbungen schrieb, bevor ihm eine Waff-Ausbildung den Weg in eine Steuerberatungskanzlei öffnete. Das AMS verweist auf alternative Angebote und rund 8.300 Euro Lebensunterhaltshilfe während seiner gewählten Ausbildung. Der Einzelfall zeigt mögliche Hürden, ist aber keine repräsentative Integrationsstatistik.",
+      "published_at": "2026-12-26",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "topic": "Migration / Arbeitsmarkt",
+      "id": "82d02927c0274803"
+    },
+    {
+      "event_key": "cn-diamonds-lab-grown-market",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/retail-consumer/chinas-lab-grown-diamond-boom-fading-demand-squeeze-global-industry-2026-12-26/",
+      "title": "How manufactured diamonds are eroding a luxury scarcity premium",
+      "summary": "An industry research institute estimates China accounts for 63% of global capacity to produce rough lab-grown diamonds. An analyst puts their price discount to natural stones at 90–95%, compared with about 10% a decade ago. At the same time Chinese demand for diamonds is about half below its 2021 level, according to a trade association. Supply expansion and changing preferences are both squeezing producers.",
+      "published_at": "2026-12-26",
+      "article_type": "analysis",
+      "evidence_level": "read",
+      "topic": "Innovation / Marktstruktur",
+      "new_perspective": "A striking example of technological progress changing a market built on scarcity: falling production costs and shifting preferences alter the price of an otherwise comparable luxury good.",
+      "id": "f2daaeea5963762d"
+    }
+  ]
+}
