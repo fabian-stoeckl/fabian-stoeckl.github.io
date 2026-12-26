@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T14:14:18.159214+00:00",
+  "generated_at": "2026-12-26T01:42:32.058692+00:00",
   "last_successful_update_at": "2026-12-25T14:14:18.159214+00:00",
   "first_year": 2025,
   "years": [
@@ -14008,8 +14008,9 @@
         ]
       },
       "status": "ok",
+      "update_error": "Quelle liefert ältere Daten als der gespeicherte Stand",
       "last_price_date": "2026-12-25",
-      "expected_price_date": "2026-12-24",
+      "expected_price_date": "2026-12-25",
       "lag_sessions": 0,
       "stale": false
     },
@@ -15814,8 +15815,9 @@
         ]
       },
       "status": "ok",
+      "update_error": "Quelle liefert ältere Daten als der gespeicherte Stand",
       "last_price_date": "2026-12-25",
-      "expected_price_date": "2026-12-24",
+      "expected_price_date": "2026-12-25",
       "lag_sessions": 0,
       "stale": false
     },
@@ -17620,8 +17622,9 @@
         ]
       },
       "status": "ok",
+      "update_error": "Quelle liefert ältere Daten als der gespeicherte Stand",
       "last_price_date": "2026-12-25",
-      "expected_price_date": "2026-12-24",
+      "expected_price_date": "2026-12-25",
       "lag_sessions": 0,
       "stale": false
     },
@@ -19426,8 +19429,9 @@
         ]
       },
       "status": "ok",
+      "update_error": "Quelle liefert ältere Daten als der gespeicherte Stand",
       "last_price_date": "2026-12-25",
-      "expected_price_date": "2026-12-24",
+      "expected_price_date": "2026-12-25",
       "lag_sessions": 0,
       "stale": false
     },
@@ -21232,8 +21236,9 @@
         ]
       },
       "status": "ok",
+      "update_error": "Quelle liefert ältere Daten als der gespeicherte Stand",
       "last_price_date": "2026-12-25",
-      "expected_price_date": "2026-12-24",
+      "expected_price_date": "2026-12-25",
       "lag_sessions": 0,
       "stale": false
     },
@@ -23038,8 +23043,9 @@
         ]
       },
       "status": "ok",
+      "update_error": "Quelle liefert ältere Daten als der gespeicherte Stand",
       "last_price_date": "2026-12-25",
-      "expected_price_date": "2026-12-24",
+      "expected_price_date": "2026-12-25",
       "lag_sessions": 0,
       "stale": false
     },
@@ -24844,8 +24850,9 @@
         ]
       },
       "status": "ok",
+      "update_error": "Quelle liefert ältere Daten als der gespeicherte Stand",
       "last_price_date": "2026-12-25",
-      "expected_price_date": "2026-12-24",
+      "expected_price_date": "2026-12-25",
       "lag_sessions": 0,
       "stale": false
     },
@@ -26650,8 +26657,9 @@
         ]
       },
       "status": "ok",
+      "update_error": "Quelle liefert ältere Daten als der gespeicherte Stand",
       "last_price_date": "2026-12-25",
-      "expected_price_date": "2026-12-24",
+      "expected_price_date": "2026-12-25",
       "lag_sessions": 0,
       "stale": false
     }
