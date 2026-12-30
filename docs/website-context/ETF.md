@@ -1,7 +1,7 @@
 <!-- website-area: {"name": "ETF", "paths": ["Privat/ETFs/", "Privat/etfs/"]} -->
 # Bereichsprotokoll: ETF
 
-**Stand:** 30.12.2026. **Status:** Jahresprognose veröffentlicht, Ist-Schätzung in der Depot-Prognose veröffentlicht.
+**Stand:** 30.12.2026. **Status:** Jahresprognose veröffentlicht, ein laufender Depotwert je Karte veröffentlicht.
 
 ## Geltungsbereich
 
@@ -229,3 +229,8 @@ Quelle: ältere Chats insbesondere 02.–07.10.2026 über Personal Context; tech
 - Branch etf-ein-startwert, Basis aa981ab5898813047916d51165fb08b0da834d88. Privat/ETFs/index.html, tests/charts.test.cjs und tests/forecast.test.cjs. Ein Startwert je Karte bis zum ersten neuen Kurs, danach ein Depotwert zum Kursdatum. Keine Stückzahl- und Kursdetails, kein paralleler Sollbetrag. Prognoselinie und Jahresziel bleiben im Entwurf sichtbar.
 - Quartalsweise bestätigte Ausführungen in confirmedMonths ersetzen Modellkäufe rückwirkend ab dem jeweiligen Ausführungstag. Dafür sind Ausführungsdatum und Anteile nötig oder Kaufbetrag und Ausführungskurs je Kauf. Keine Änderung an Kursdaten oder tatsächlichen Buchungen.
 - Vorschau zum Jahreswechsel, vollständige Tests, Freigabe, Veröffentlichung und Live-Prüfung noch offen.
+
+## 30.12.2026 – Ein laufender Depotwert veröffentlicht
+
+- [PR #431](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/431), nach Freigabe und erfolgreichen Tests (Verify site 52843803877, Pressespiegel gate 52843803913) zusammengeführt. Head 935e634d468228ae48dd5bc29741f1686c69aeff, Merge 1797056084a2bafb3666d81db8c8d607fee035f6. Rücknahme über Revert von #431.
+- Startwert zum 01.01.2027 in der Vorschau bei 390 und 1440 px geprüft. [Pages](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52846765561) und [Live-Monitor](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52846767303) erfolgreich. Öffentliche HTML-Datei per HTTPS bytegleich mit dem geprüften Stand. Automatische Browserprüfung auf 390 und 1440 px, kein physisches Gerät. Quartalskorrektur mit Testdaten geprüft. Die tatsächlichen Ausführungen sind nach Erhalt abzugleichen. Nachpflege auf docs-etf-live-431.
