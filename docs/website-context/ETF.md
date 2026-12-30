@@ -1,7 +1,7 @@
 <!-- website-area: {"name": "ETF", "paths": ["Privat/ETFs/", "Privat/etfs/"]} -->
 # Bereichsprotokoll: ETF
 
-**Stand:** 30.12.2026. **Status:** Jahresprognose veröffentlicht, ein laufender Depotwert je Karte veröffentlicht.
+**Stand:** 30.12.2026. **Status:** Jahresprognose veröffentlicht, ein laufender Depotwert je Karte und stabiles Menü veröffentlicht.
 
 ## Geltungsbereich
 
@@ -260,3 +260,9 @@ Quelle: ältere Chats insbesondere 02.–07.10.2026 über Personal Context; tech
 
 - Branch etf-ruhiges-menue auf Basis der veröffentlichten Centbeträge mit Dokumentationsnachtrag #436. Privat/ETFs/index.html und tests/charts.test.cjs. Gemeinsame Überschrift und Kursangaben, feste Positionen für Einheiten, Kaufkraft und Inflation. Nicht verfügbare Optionen sind deaktiviert. Bei mehreren Jahren bleibt die Jahresauswahl in der Langfristansicht sichtbar und gesperrt. Erläuterungen sind unter „Zur Berechnung“ erreichbar.
 - Modell-, Kontext- und Routentests bestanden. In Chromium bei 320, 390 und 1440 px identische Menühöhe beim Wechsel der drei Ansichten je Breite. Separate interaktive Menüvorschau ohne Depotinhalte. Keine Änderungen an Kursdaten oder Berechnungen. Vollständige CI, Freigabe, Veröffentlichung und Live-Prüfung offen.
+
+## 30.12.2026 – Stabiles Menü veröffentlicht
+
+- [PR #437](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/437) nach Freigabe und erfolgreichen Tests zusammengeführt, Head 0dc1c76e61880b5646f30f97e7c72a8d4a95e9d5, Merge d84dd30c8108ad7b3fb7019df753819efb54d835. Verify site 52850629709 und 52850481459 sowie Pressespiegel gate 52850629733 erfolgreich. Rücknahme über Revert von #437.
+- [Pages](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52850925458) und [Live-Monitor](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52850927114) erfolgreich. Öffentliche HTML-Datei per HTTPS bytegleich mit der freigegebenen Version. Öffentliche HTML- und Kursdateien in Chromium mit lokalem Chart.js geprüft. Bei 320, 390 und 1440 px pro Breite identische Menühöhe in allen drei Ansichten, kein horizontaler Überlauf. Euro, Prozent, nominale und reale Darstellung sowie deaktivierte Optionen geprüft. Kein physisches Gerät. Nachpflege auf docs-etf-live-437.
+- Keine Änderung an Kursen, Sparraten oder Modellrechnung. Quartalsabgleich nach Erhalt der Ausführungen bleibt offen.
