@@ -239,3 +239,9 @@ Quelle: ältere Chats insbesondere 02.–07.10.2026 über Personal Context; tech
 
 - Branch etf-start-in-jahresbox, Basis 02a7312d24b43e90e7c2aae501b5b6c111862939. Privat/ETFs/index.html und tests/charts.test.cjs. Großer geschätzter Ist-Wert mit Datum, fester Modellstart je Jahr in der Euro-Jahresbox neben dem Jahresziel. Gleiche Centwerte zum Start 2027. Keine Änderung der Berechnungen, Kursdaten oder Ausführungstermine.
 - Vorschau, Freigabe, vollständige Tests und Veröffentlichung ausstehend.
+
+## 30.12.2026 – Startwert in der Jahresbox veröffentlicht
+
+- [PR #433](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/433), Head 7b59ba98866a08085e1ffcc59aeba2cf53a2b871, nach Freigabe und erfolgreichen Tests (Verify site 52848111085 und 52848107030, Pressespiegel gate 52848111255) zusammengeführt als 376e2412210c0ad23900f43a689c4b44e176e23b. Rücknahme über Revert von #433.
+- Vorschau für 390 und 1440 px zum 01.01. geprüft. [Pages](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52848413017) erfolgreich, öffentliche HTML-Datei per HTTPS bytegleich mit der geprüften Version. [Browser-Monitor](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52848414809) während der Bereitstellung erfolgreich. Keine Prüfung auf physischem Gerät.
+- Weiterhin kalendertägliche Modellrendite, kein Wechsel auf Handelstage. Quartalsabgleich nach Erhalt der Ausführungen. Dokumentationsnachpflege auf docs-etf-live-433.
