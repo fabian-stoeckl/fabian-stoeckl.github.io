@@ -250,3 +250,8 @@ Quelle: ältere Chats insbesondere 02.–07.10.2026 über Personal Context; tech
 
 - Branch etf-einheitliche-cent, Basis 2bcc38494623b709209c9ef01461b306e67df9ba. Privat/ETFs/index.html und tests/charts.test.cjs. Ist-Wert, Sparrate, Startwert und Jahresziel in der Depot-Prognose mit zwei Nachkommastellen. Achsen weiterhin in ganzen Euro. Keine Änderung der Berechnungen oder Kursdaten.
 - Vorschau, Freigabe, vollständige Tests und Veröffentlichung offen.
+
+## 30.12.2026 – Centbeträge veröffentlicht
+
+- [PR #435](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/435) nach Freigabe und erfolgreichen Tests zusammengeführt, Head fb3329922e90535e10e605aea6c2b3971c243597, Merge 1c3488d2fc5bb48dcf46b414b14c2cb51216b4cc. Die Browserprüfung trennt das folgende Datum vom Betrag. Freigegebene Vorschau bei 390 und 1440 px unverändert, Verify site 52849504946 und 52849499247 erfolgreich. Rücknahme über Revert von #435.
+- [Pages](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52849827420) und [Live-Monitor](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52849828969) erfolgreich. Öffentliche HTML-Datei per HTTPS bytegleich mit der geprüften Version. Kein Test auf physischem Gerät. Nachpflege auf docs-etf-live-435.
