@@ -1,7 +1,7 @@
 <!-- website-area: {"name": "ETF", "paths": ["Privat/ETFs/", "Privat/etfs/"]} -->
 # Bereichsprotokoll: ETF
 
-**Stand:** 22.12.2026. **Status:** Neustart 2027 veröffentlicht; weitere Dashboard-Erweiterungen und Monitor im freigegebenen Änderungs-PR; tatsächliche Startwerte ausstehend.
+**Stand:** 30.12.2026. **Status:** Startwerte und künftiger Jahresverlauf im Entwurf.
 
 ## Geltungsbereich
 
@@ -197,3 +197,9 @@ Quelle: ältere Chats insbesondere 02.–07.10.2026 über Personal Context; tech
 
 - [PR #407](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/407), Head bd0c1c734a4acb21e56757763d990384ae35d59c, Merge 49b0a72c2eb46383a1a9abc5c97e449525a4c4a9. Beauftragte Nacharbeit nach lokalen Tests und [CI](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51110378222) veröffentlicht. Jahresregler erst bei mehreren Jahren sichtbar. [Pages](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51110768980) und [Live-Monitor](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/51110774737) erfolgreich. Alte Vorschau-URL im öffentlichen Browser mit allen drei regulären Ansichten geprüft.
 - Browserprüfungen von 320 bis 1440 px, Test mit deaktiviertem Beispielhinweis und Testbeträgen. Tägliche Kontrollrechnung mit identischen Einzahlungstagen stimmt für alle 25 Jahresenden in drei Szenarien auf Centebene überein. Kein Abgleich mit einem echten Depot oder tatsächlichen Ausführungstagen. Echte Anfangswerte und Abschalten des Beispielhinweises weiterhin ausstehend.
+
+## 30.12.2026 – Startwerte und künftiger Jahresverlauf (Entwurf)
+
+- Lokaler Branch etf-start-2027-values auf Basis von a2e21ec06584ea39575f8fff2a9691bb85f9190a. Depotstand nach Handelsschluss am 30.12. als Ausgangswerte für 2027, IUSN ohne Anfangsbestand, ATX separat. Altpositionen bleiben außerhalb des Modells. Kein Screenshot im Repository.
+- Privat/ETFs/index.html, tests/forecast.test.cjs und tests/charts.test.cjs. Vollständige Jahreskurve in Euro und Prozent, zukünftige Segmente ab dem Wiener Stichtag gestrichelt. Die Standanzeige bleibt auf den Stichtag begrenzt. Jahresperformance, Sparraten und Kursdaten unverändert.
+- Lokale Prognosevorschau auf 390 und 1440 px, Modelltests und Kontextprüfung erfolgreich. Browserprüfung 320–1440 px und Wechsel am Stichtag bestanden. Vorschau mit Jahresmitte und Langfristansicht als PDF vorgelegt. Veröffentlichung am 30.12.2026 freigegeben. GitHub-Build, Deployment und Live-Kontrolle ausstehend.

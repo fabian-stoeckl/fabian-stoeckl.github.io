@@ -7,7 +7,8 @@ assert.deepEqual(o.initialETFs,JSON.parse(fs.readFileSync('Privat/ETFs/etfs.json
 assert.equal(o.assets.length,6);
 assert.equal(o.assets.reduce((n,a)=>n+a.monthly,0),1000);
 close(o.expectedAnnualReturn({isPortfolio:true}),7.52325);
-close(o.yearStart(o.totalAsset,2027),35000);
+assert.deepEqual(Object.fromEntries(o.assetConfig.map(a=>[a.ticker,a.start])),{"SXR8.DE":12998.12,"VWCG.DE":7241.75,"DBXJ.DE":3686.57,"IS3N.DE":3316.99,"SXR1.DE":3575.13,"IUSN.DE":0,"XB4A.DE":656.35});
+close(o.yearStart(o.totalAsset,2027),30818.56);
 close(o.yearStart(o.totalAsset,2028),o.endValue(o.totalAsset,2027));
 close(o.valueAt(o.totalAsset,2027,3),o.assets.reduce((v,a)=>v+o.valueAt(a,2027,3),0));
 assert.equal(o.depositDates(2027)[0],3); // Jan 4, Monday
@@ -21,12 +22,12 @@ assert.equal(o.endValue(zero,2028),2500);
 assert.equal(o.daysInYear(2028),366);
 const atx=o.assetConfig.at(-1);
 assert.equal(atx.monthly,0);
-close(o.endValue(atx,2027),650*1.06);
+close(o.endValue(atx,2027),656.35*1.06);
 console.log('PASS forecast allocation, compounding, annual continuity, trading-day dates, independent ATX');
 
 
 const b=o.breakdown(o.totalAsset,2027,365);
-close(b.start,35000);close(b.paid,12000);close(b.start+b.paid+b.growth,b.value);close(b.value,o.endValue(o.totalAsset,2027));
+close(b.start,30818.56);close(b.paid,12000);close(b.start+b.paid+b.growth,b.value);close(b.value,o.endValue(o.totalAsset,2027));
 close(o.breakdown(o.totalAsset,2027,0).paid,0);
 close(o.breakdown(o.totalAsset,2028,0).paid,12000);
 close(o.breakdown(o.totalAsset,2027,3).paid,0);
@@ -37,16 +38,16 @@ close(o.modelWeights(2027,365).reduce((n,x)=>n+x.savings,0),100);
 assert.equal(o.modelElapsed(2027,'2026-12-22'),0);
 assert.equal(o.modelElapsed(2027,'2028-01-01'),365);
 const base=o.longProjection(0,false,0),low=o.longProjection(-.03,false,0),high=o.longProjection(.03,false,0),real=o.longProjection(0,false,.02);
-assert.equal(base.length,26);assert.equal(base.at(-1).year,2052);close(base[0].value,35000);
+assert.equal(base.length,26);assert.equal(base.at(-1).year,2052);close(base[0].value,30818.56);
 close(base[1].value,b.value);close(base.at(-1).paid,300000);
 assert.ok(low.at(-1).value<base.at(-1).value&&base.at(-1).value<high.at(-1).value);
 close(real.at(-1).value,base.at(-1).value/Math.pow(1.02,25));
-close(o.longProjection(0,true,0).at(-1).value,650*Math.pow(1.06,25));
+close(o.longProjection(0,true,0).at(-1).value,656.35*Math.pow(1.06,25));
 console.log('PASS cumulative decomposition, model weights, 25-year scenario and inflation math');
 
 const nominalBreakdown=o.longBreakdown(0),realBreakdown=o.longBreakdown(.02);
-close(nominalBreakdown.start,35000);close(nominalBreakdown.paid,300000);close(nominalBreakdown.value,o.longProjection(0,false,0).at(-1).value);close(nominalBreakdown.start+nominalBreakdown.paid+nominalBreakdown.growth,nominalBreakdown.value);
-close(realBreakdown.start,35000);assert.ok(realBreakdown.paid<300000&&realBreakdown.paid>0);close(realBreakdown.value,o.longProjection(0,false,.02).at(-1).value);close(realBreakdown.start+realBreakdown.paid+realBreakdown.growth,realBreakdown.value);
+close(nominalBreakdown.start,30818.56);close(nominalBreakdown.paid,300000);close(nominalBreakdown.value,o.longProjection(0,false,0).at(-1).value);close(nominalBreakdown.start+nominalBreakdown.paid+nominalBreakdown.growth,nominalBreakdown.value);
+close(realBreakdown.start,30818.56);assert.ok(realBreakdown.paid<300000&&realBreakdown.paid>0);close(realBreakdown.value,o.longProjection(0,false,.02).at(-1).value);close(realBreakdown.start+realBreakdown.paid+realBreakdown.growth,realBreakdown.value);
 assert.ok(o.longBreakdown(.015).value>o.longBreakdown(.025).value);
 console.log('PASS nominal and inflation-adjusted breakdown');
 
@@ -54,13 +55,13 @@ console.log('PASS nominal and inflation-adjusted breakdown');
 for(const inflation of [0,.015,.02,.025]){
  const parts=o.longBreakdownSeries(inflation),projection=o.longProjection(0,false,inflation);
  assert.equal(parts.length,26);
- close(parts[0].start,35000);close(parts[0].paid,0);close(parts[0].growth,0);
+ close(parts[0].start,30818.56);close(parts[0].paid,0);close(parts[0].growth,0);
  let cumulative=0;
  for(let i=0;i<parts.length;i++){
   const p=parts[i];
   assert.equal(p.elapsed,i);
   if(i)for(const d of o.depositDates(2026+i))cumulative+=1000/Math.pow(1+inflation,i-1+d/o.daysInYear(2026+i));
-  close(p.paid,cumulative);close(p.start,35000);
+  close(p.paid,cumulative);close(p.start,30818.56);
   close(p.start+p.paid+p.growth,p.value);close(p.value,projection[i].value);
   assert.ok(p.growth>=0);
  }
@@ -77,7 +78,7 @@ rates.forEach(({x,y},i)=>{
  close(y,100*holdings.reduce((n,v,j)=>n+v*o.assets[j].rate,0)/holdings.reduce((n,v)=>n+v,0));
 });
 const irr=o.moneyRate()/100;
-close(o.endValue({start:35000,monthly:1000,rate:irr},2051),base.at(-1).nominal);
+close(o.endValue({start:30818.56,monthly:1000,rate:irr},2051),base.at(-1).nominal);
 console.log('PASS returns',rates[0],rates.at(-1),irr);
 
 for(const year of [2027,2028]){
