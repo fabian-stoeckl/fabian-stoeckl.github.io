@@ -261,7 +261,10 @@ const c=Chart.getChart(document.querySelector('#longBreakdownCanvas'));
   assert.doesNotMatch(await before.locator('#forecastView').innerText(),/Noch nicht begonnen/);
   await before.clock.setFixedTime(new Date('2027-01-01T12:00:00Z'));
   await before.evaluate(()=>renderForecast());
-  assert.equal(await before.locator('#forecastGrid .year-range').count(),6);
+  assert.equal(await before.locator('#forecastGrid .year-range').count(),12);
+  assert.ok(await before.evaluate(()=>[...document.querySelectorAll('#forecastView article')].every(card=>
+    card.querySelector('.total-label').textContent==='Geschätzter Ist-Wert' &&
+    card.querySelector('.total-value').textContent===card.querySelector('.year-range strong').textContent)));
   assert.match(await before.locator('#forecastGrid .total-value').first().innerText(),/12.998,12/);
   assert.equal(await before.locator('.estimate').count(),0);
   let requests=0;
