@@ -255,3 +255,8 @@ Quelle: ältere Chats insbesondere 02.–07.10.2026 über Personal Context; tech
 
 - [PR #435](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/435) nach Freigabe und erfolgreichen Tests zusammengeführt, Head fb3329922e90535e10e605aea6c2b3971c243597, Merge 1c3488d2fc5bb48dcf46b414b14c2cb51216b4cc. Die Browserprüfung trennt das folgende Datum vom Betrag. Freigegebene Vorschau bei 390 und 1440 px unverändert, Verify site 52849504946 und 52849499247 erfolgreich. Rücknahme über Revert von #435.
 - [Pages](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52849827420) und [Live-Monitor](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52849828969) erfolgreich. Öffentliche HTML-Datei per HTTPS bytegleich mit der geprüften Version. Kein Test auf physischem Gerät. Nachpflege auf docs-etf-live-435.
+
+## 30.12.2026 – Stabiles Menü (Entwurf)
+
+- Branch etf-ruhiges-menue auf Basis der veröffentlichten Centbeträge mit Dokumentationsnachtrag #436. Privat/ETFs/index.html und tests/charts.test.cjs. Gemeinsame Überschrift und Kursangaben, feste Positionen für Einheiten, Kaufkraft und Inflation. Nicht verfügbare Optionen sind deaktiviert. Bei mehreren Jahren bleibt die Jahresauswahl in der Langfristansicht sichtbar und gesperrt. Erläuterungen sind unter „Zur Berechnung“ erreichbar.
+- Modell-, Kontext- und Routentests bestanden. In Chromium bei 320, 390 und 1440 px identische Menühöhe beim Wechsel der drei Ansichten je Breite. Separate interaktive Menüvorschau ohne Depotinhalte. Keine Änderungen an Kursdaten oder Berechnungen. Vollständige CI, Freigabe, Veröffentlichung und Live-Prüfung offen.
