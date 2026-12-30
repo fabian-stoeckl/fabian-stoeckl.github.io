@@ -277,3 +277,8 @@ Quelle: ältere Chats insbesondere 02.–07.10.2026 über Personal Context; tech
 - [PR #439](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/439) nach Freigabe und erfolgreichen Tests zusammengeführt, Head 6861c619c1b2f606b0c169a0d3fca96ff3b553d7, Merge ae7862640406f34cc0bd3669751ec3111f7c1faf. Verify site 52852834387 und 52852828737 sowie Pressespiegel gate 52852834389 erfolgreich. Rücknahme über Revert von #439.
 - [Pages](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52853192168), [Live-Monitor](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52853193743) und Verify site 52853193701 erfolgreich. Öffentlich abgerufenes HTML bytegleich mit der geprüften Version. In Chromium mit öffentlichen HTML- und Kursdateien und lokalem Chart.js bei 320, 390 und 1440 px geprüft. Menühöhe beim Wechsel konstant, keine horizontalen Überläufe. Zweite Zeile bei Performance leer, bei Prognose Euro und Prozent, bei 25 Jahren Kaufkraft sowie bei realer Darstellung Inflation. Kein physisches Gerät. Nachpflege auf docs-etf-live-439.
 - Berechnungen und Kursdaten unverändert. Quartalsabgleich nach Erhalt der Ausführungen weiterhin offen.
+
+## 30.12.2026 – Hinweis unter Performance (Entwurf)
+
+- Branch etf-performance-optionen, Basis 332a7be20b387b2ec1db79b286d8c170edd0ace2. Privat/ETFs/index.html und tests/charts.test.cjs. Unter Performance füllt „Optionen“ mit „Keine Option vorhanden“ die bisher freie zweite Zeile. Nur Text, ohne interaktives Feld. Andere Reiter und Berechnungen unverändert.
+- Interaktive Vorschau auf 390 px mit Wechsel durch alle Ansichten und zurück geprüft. Einstellungsbereich jeweils 62 px hoch. Modelltests bestanden. Vollständige CI, Freigabe und Veröffentlichung noch offen.
