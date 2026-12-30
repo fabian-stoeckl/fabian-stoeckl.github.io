@@ -514,9 +514,9 @@ function clearCharts(){charts.forEach(c=>c.destroy());charts=[];}
 let currentView="performance";
 function chartAsset(a,chosen){
   const card=document.createElement("article");card.className="card";
-  const today=todayISO(),series=new Map(chosen.map(y=>[y,forecastSeries(a,y,today)])),format=inPercent?pct:euro;
+  const today=todayISO(),series=new Map(chosen.map(y=>[y,forecastSeries(a,y,today)])),format=inPercent?pct:fullEuro;
   const recent=chosen.at(-1),last=series.get(recent).current;
-  const meta=a.isPortfolio?"6 ETFs · "+euro(a.monthly)+" monatlich":a.ticker+" · "+a.isin+(a.monthly?" · "+euro(a.monthly)+"/Monat":"");
+  const meta=a.isPortfolio?"6 ETFs · "+fullEuro(a.monthly)+" monatlich":a.ticker+" · "+a.isin+(a.monthly?" · "+fullEuro(a.monthly)+"/Monat":"");
   const opening=!inPercent && recent===2027;
   const latest=inPercent?format(last?last.y:series.get(recent).start):opening?fullEuro(series.get(recent).start):"–";
   card.innerHTML='<div class="head"><div><h2>'+a.short+'</h2><div class="meta">'+meta+'</div></div><div class="total"><div class="total-label">'+(inPercent?'Erwartete Rendite':'Geschätzter Ist-Wert')+'</div><div class="total-value">'+latest+'</div><div class="expected-total">'+(inPercent?'Jahresziel '+pct(series.get(recent).end):'('+ (a.rate*100).toLocaleString("de-AT",{minimumFractionDigits:2,maximumFractionDigits:2})+' % p.a.'+(a.isPortfolio?' · Durchschnittliche Renditeannahme gemäß Sparplan':'')+')')+'</div><div class="total-period">'+(opening?'Stand 01.01.2027':last?'Stand '+shortDate(last.date):'Startwert · '+shortDate(recent+'-01-01'))+'</div></div></div><div class="year-legend" aria-label="Jahre und Prognoseziele"></div><div class="chart"><canvas></canvas></div>';
@@ -534,7 +534,7 @@ function chartAsset(a,chosen){
   chosen.forEach((y,i)=>{
     const col=palette[years().indexOf(y)%palette.length],{current,start,end}=series.get(y);
     const b=document.createElement("button");b.type="button";b.className="year-key";b.setAttribute("aria-pressed","true");b.setAttribute("aria-label",y+": Prognoselinie ein- oder ausblenden");
-    b.innerHTML='<span class="year-name"><span class="year-dot" style="background:'+col+'"></span>'+y+'</span><span class="year-range"><span>01.01.'+(inPercent?'':' Startwert')+'</span><strong>'+(inPercent?format(start):fullEuro(start))+'</strong></span><span class="year-range"><span>31.12. Ziel</span><strong>'+format(end)+'</strong></span><span class="year-period">'+(current&&inPercent?'Stand '+shortDate(current.date)+' · '+format(current.y):'')+'</span>';
+    b.innerHTML='<span class="year-name"><span class="year-dot" style="background:'+col+'"></span>'+y+'</span><span class="year-range"><span>01.01.'+(inPercent?'':' Startwert')+'</span><strong>'+format(start)+'</strong></span><span class="year-range"><span>31.12. Ziel</span><strong>'+format(end)+'</strong></span><span class="year-period">'+(current&&inPercent?'Stand '+shortDate(current.date)+' · '+format(current.y):'')+'</span>';
     b.onclick=()=>{const visible=!chart.isDatasetVisible(2*i);chart.setDatasetVisibility(2*i,visible);chart.setDatasetVisibility(2*i+1,visible);if(y===recent&&ds.at(-1).isEstimate)chart.setDatasetVisibility(ds.length-1,visible);b.setAttribute("aria-pressed",String(visible));chart.update()};
     card.querySelector(".year-legend").appendChild(b);
   });

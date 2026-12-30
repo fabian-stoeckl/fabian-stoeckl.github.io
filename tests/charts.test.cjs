@@ -266,6 +266,10 @@ const c=Chart.getChart(document.querySelector('#longBreakdownCanvas'));
     card.querySelector('.total-label').textContent==='Geschätzter Ist-Wert' &&
     card.querySelector('.total-value').textContent===card.querySelector('.year-range strong').textContent)));
   assert.match(await before.locator('#forecastGrid .total-value').first().innerText(),/12.998,12/);
+  assert.ok(await before.evaluate(()=>[...document.querySelectorAll('#forecastView article')].every(card=>{
+    const amounts=card.innerText.match(/€\s*[\d.,]+/g);
+    return amounts?.length===(card.closest('#forecastExtraGrid')?3:4) && amounts.every(amount=>/,\d{2}$/.test(amount.trim()));
+  })), 'Forecast amounts must include cents');
   assert.equal(await before.locator('.estimate').count(),0);
   let requests=0;
   before.on('request',r=>{if(r.url().includes('etf_data.json'))requests++});
