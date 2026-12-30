@@ -1,7 +1,7 @@
 <!-- website-area: {"name": "ETF", "paths": ["Privat/ETFs/", "Privat/etfs/"]} -->
 # Bereichsprotokoll: ETF
 
-**Stand:** 30.12.2026. **Status:** Startwerte und künftiger Jahresverlauf im Entwurf.
+**Stand:** 30.12.2026. **Status:** Startwerte und künftiger Jahresverlauf veröffentlicht.
 
 ## Geltungsbereich
 
@@ -203,3 +203,9 @@ Quelle: ältere Chats insbesondere 02.–07.10.2026 über Personal Context; tech
 - Lokaler Branch etf-start-2027-values auf Basis von a2e21ec06584ea39575f8fff2a9691bb85f9190a. Depotstand nach Handelsschluss am 30.12. als Ausgangswerte für 2027, IUSN ohne Anfangsbestand, ATX separat. Altpositionen bleiben außerhalb des Modells. Kein Screenshot im Repository.
 - Privat/ETFs/index.html, tests/forecast.test.cjs und tests/charts.test.cjs. Vollständige Jahreskurve in Euro und Prozent, zukünftige Segmente ab dem Wiener Stichtag gestrichelt. Die Standanzeige bleibt auf den Stichtag begrenzt. Jahresperformance, Sparraten und Kursdaten unverändert.
 - Lokale Prognosevorschau auf 390 und 1440 px, Modelltests und Kontextprüfung erfolgreich. Browserprüfung 320–1440 px und Wechsel am Stichtag bestanden. Vorschau mit Jahresmitte und Langfristansicht als PDF vorgelegt. Veröffentlichung am 30.12.2026 freigegeben. GitHub-Build, Deployment und Live-Kontrolle ausstehend.
+
+## 30.12.2026 – Veröffentlichung und Live-Prüfung
+
+- [PR #427](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/427) nach Freigabe und erfolgreichen Tests zusammengeführt. Geprüfter Head aec500c22d9c3ef3870f7a115ce29fafa4686f9f, Merge 847c565f53b924ae927dd0e346cd6ae25a3a09c2. Rücknahme über Revert von #427. [Verify site](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52768019189) und [Pressespiegel gate](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52768019223) erfolgreich.
+- [Pages](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52768314085) und [Monitor](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52768316007) erfolgreich. Ausgeliefertes HTML identisch mit geprüftem Stand. Chromium mit HTTPS-Abruf über curl bei 390 und 1440 px, acht Karten, gestrichelte Jahresprognose, Euro-/Prozentumschaltung und Langfristszenarien geprüft. Keine Prüfung auf physischem Gerät. Der zukünftige Stichtagswechsel wurde lokal simuliert.
+- Startwerte ersetzt. Keine Änderung an Kursdaten oder Sparraten. Tatsächlicher Ausführungstag bleibt eine Modellannahme. Reine Dokumentationsnachpflege auf docs-etf-live-427.
