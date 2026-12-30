@@ -271,3 +271,9 @@ Quelle: ältere Chats insbesondere 02.–07.10.2026 über Personal Context; tech
 
 - Branch etf-nur-aktive-optionen, Basis 5891e7b6006f4d7431ec5ea037b915e9529630b4. Privat/ETFs/index.html und tests/charts.test.cjs. Ändert die bisherige Darstellung der deaktivierten Einheiten und Auswahlfelder aus #437. Performance ohne Zusatzoptionen, Prognose mit Euro und Prozent, 25 Jahre mit Kaufkraft und nur bei realer Darstellung mit Inflation. Eine Zeilenhöhe bleibt reserviert. Jahresregler und Berechnungen unverändert.
 - Interaktive Menüvorschau und Sichtbarkeit bei den Ansichtswechseln in Chromium geprüft. Modelltests bestanden. Vollständige CI, Freigabe, Veröffentlichung und Live-Kontrolle offen.
+
+## 30.12.2026 – Nur verfügbare Optionen veröffentlicht
+
+- [PR #439](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/439) nach Freigabe und erfolgreichen Tests zusammengeführt, Head 6861c619c1b2f606b0c169a0d3fca96ff3b553d7, Merge ae7862640406f34cc0bd3669751ec3111f7c1faf. Verify site 52852834387 und 52852828737 sowie Pressespiegel gate 52852834389 erfolgreich. Rücknahme über Revert von #439.
+- [Pages](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52853192168), [Live-Monitor](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52853193743) und Verify site 52853193701 erfolgreich. Öffentlich abgerufenes HTML bytegleich mit der geprüften Version. In Chromium mit öffentlichen HTML- und Kursdateien und lokalem Chart.js bei 320, 390 und 1440 px geprüft. Menühöhe beim Wechsel konstant, keine horizontalen Überläufe. Zweite Zeile bei Performance leer, bei Prognose Euro und Prozent, bei 25 Jahren Kaufkraft sowie bei realer Darstellung Inflation. Kein physisches Gerät. Nachpflege auf docs-etf-live-439.
+- Berechnungen und Kursdaten unverändert. Quartalsabgleich nach Erhalt der Ausführungen weiterhin offen.
