@@ -113,6 +113,10 @@ close(est('2027-01-05').plan,o.forecastRows(o.totalAsset,2027).findLast(p=>p.dat
 close(est('2027-01-05',{'SXR8.DE/2027-01':[{date:'2027-01-05',units:3}]}).value,est('2027-01-05').value-55);
 close(est('2027-01-05',{'SXR8.DE/2027-01':[]}).value,est('2027-01-05').value-385);
 close(est('2027-01-05',{},[atx]).value,4.895225*110);
+// A quarterly reconciliation changes earlier daily balances from the execution day.
+const corrected=est('2027-01-05',{'SXR8.DE/2027-01':[{date:'2027-01-05',units:3}]});
+close(corrected.history[1].y,initial.value+650);
+close(corrected.history[2].y,(initial.value+650+300)*1.1);
 sample[0].series[2027].pop();
 assert.equal(est('2027-01-05').date,'2027-01-04');
 sample[0].series[2027]=[{date:'2027-01-05',price:100}];

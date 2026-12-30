@@ -223,3 +223,9 @@ Quelle: ältere Chats insbesondere 02.–07.10.2026 über Personal Context; tech
 - [PR #429](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/429), freigegebene Vorschau f75adcb, geprüfter Head a49016c0d0a7e5c65cc919b6338de74df4a5bb9c, Merge 4b7c94652146f3ba57833d79627bf5ffd2bf5f33. [Verify site](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52779413396) und Pressespiegel gate erfolgreich. Rücknahme über Revert von #429.
 - [Pages](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52779720563) und [Live-Monitor](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52779723025) erfolgreich. HTML identisch mit freigegebenem Stand. Chromium mit HTTPS-Abruf über curl bei 390 und 1440 px, drei Reiter, acht Schätzwerte, separater ATX und durchgezogene Prognose bis Jahresende geprüft. Grüne Linie ab ersten Kursen 2027, vorab lokal mit simulierten Tageskursen getestet. Keine Prüfung auf physischem Gerät.
 - Offen bleibt der regelmäßige Abgleich tatsächlicher Ausführungen. Keine manuelle Kursaktualisierung. Dokumentationsnachpflege auf docs-etf-live-429.
+
+## 30.12.2026 – Ein laufender Depotwert (Entwurf)
+
+- Branch etf-ein-startwert, Basis aa981ab5898813047916d51165fb08b0da834d88. Privat/ETFs/index.html, tests/charts.test.cjs und tests/forecast.test.cjs. Ein Startwert je Karte bis zum ersten neuen Kurs, danach ein Depotwert zum Kursdatum. Keine Stückzahl- und Kursdetails, kein paralleler Sollbetrag. Prognoselinie und Jahresziel bleiben im Entwurf sichtbar.
+- Quartalsweise bestätigte Ausführungen in confirmedMonths ersetzen Modellkäufe rückwirkend ab dem jeweiligen Ausführungstag. Dafür sind Ausführungsdatum und Anteile nötig oder Kaufbetrag und Ausführungskurs je Kauf. Keine Änderung an Kursdaten oder tatsächlichen Buchungen.
+- Vorschau zum Jahreswechsel, vollständige Tests, Freigabe, Veröffentlichung und Live-Prüfung noch offen.
