@@ -245,3 +245,8 @@ Quelle: ältere Chats insbesondere 02.–07.10.2026 über Personal Context; tech
 - [PR #433](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/433), Head 7b59ba98866a08085e1ffcc59aeba2cf53a2b871, nach Freigabe und erfolgreichen Tests (Verify site 52848111085 und 52848107030, Pressespiegel gate 52848111255) zusammengeführt als 376e2412210c0ad23900f43a689c4b44e176e23b. Rücknahme über Revert von #433.
 - Vorschau für 390 und 1440 px zum 01.01. geprüft. [Pages](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52848413017) erfolgreich, öffentliche HTML-Datei per HTTPS bytegleich mit der geprüften Version. [Browser-Monitor](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52848414809) während der Bereitstellung erfolgreich. Keine Prüfung auf physischem Gerät.
 - Weiterhin kalendertägliche Modellrendite, kein Wechsel auf Handelstage. Quartalsabgleich nach Erhalt der Ausführungen. Dokumentationsnachpflege auf docs-etf-live-433.
+
+## 30.12.2026 – Einheitliche Nachkommastellen (Entwurf)
+
+- Branch etf-einheitliche-cent, Basis 2bcc38494623b709209c9ef01461b306e67df9ba. Privat/ETFs/index.html und tests/charts.test.cjs. Ist-Wert, Sparrate, Startwert und Jahresziel in der Depot-Prognose mit zwei Nachkommastellen. Achsen weiterhin in ganzen Euro. Keine Änderung der Berechnungen oder Kursdaten.
+- Vorschau, Freigabe, vollständige Tests und Veröffentlichung offen.
