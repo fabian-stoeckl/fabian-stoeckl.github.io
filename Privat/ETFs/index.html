@@ -79,6 +79,8 @@ nav.view-switch button{padding:11px 2px}
 .settings label,.settings>div,.settings select{min-width:0}
 .settings .option-title,.settings label{font-size:12px;line-height:16px;color:var(--muted);font-weight:600}
 .settings .option-title{margin-bottom:6px}
+#performanceOptions{grid-column:1/-1}
+#performanceOptions p{margin:0;line-height:40px;font-size:13px;color:var(--muted)}
 .settings .forecast-unit,.settings select,.settings #longInflation{min-width:0;width:100%;height:40px;margin:0;background:var(--card)}
 .settings .forecast-unit button{padding:0 3px;font-size:12px}
 .settings>div:has(#forecastEuro){grid-column:1/-1;max-width:220px}
@@ -102,7 +104,9 @@ nav.view-switch button{padding:11px 2px}
 <body><main class="wrap">
 <a class="back" href="../">← Privat</a>
 <div class="top"><div><h1 id="pageTitle">ETF-Depot</h1></div><div id="status" class="status" role="status" aria-live="polite">Daten werden geladen …</div></div>
-<nav class="view-switch" aria-label="Ansicht"><button id="performanceTab" type="button" aria-pressed="true">Performance</button><button id="forecastTab" type="button" aria-pressed="false">Prognose</button><button id="longTab" type="button" aria-pressed="false">25 Jahre</button></nav><div class="settings"><div><div class="option-title">Einheit</div><div class="view-switch forecast-unit" role="group" aria-label="Einheit">
+<nav class="view-switch" aria-label="Ansicht"><button id="performanceTab" type="button" aria-pressed="true">Performance</button><button id="forecastTab" type="button" aria-pressed="false">Prognose</button><button id="longTab" type="button" aria-pressed="false">25 Jahre</button></nav><div class="settings">
+<div id="performanceOptions"><div class="option-title">Optionen</div><p>Keine Option vorhanden</p></div>
+<div><div class="option-title">Einheit</div><div class="view-switch forecast-unit" role="group" aria-label="Einheit">
 <button type="button" disabled id="forecastEuro" aria-pressed="true">Euro</button>
 <button type="button" disabled id="forecastPercent" aria-pressed="false">Prozent</button>
 </div>
@@ -643,6 +647,7 @@ function updateStatus(){
  if(todayISO()>="2027-01-01" && payload.etfs.some(e=>dataState(e).kind!=="current")){status.classList.add("warning");status.textContent+=" · Kursdaten fehlen oder sind mehr als zwei Handelstage verspätet; vorhandene Daten bleiben erhalten.";}
 }
 function syncControls(){
+ document.getElementById("performanceOptions").hidden=currentView!=="performance";
  const forecast=currentView==="forecast",long=currentView==="long";
  const percent=forecast?inPercent:!long;
  for(const id of ["forecastEuro","forecastPercent"]){
