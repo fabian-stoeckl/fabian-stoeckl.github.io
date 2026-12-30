@@ -282,3 +282,9 @@ Quelle: ältere Chats insbesondere 02.–07.10.2026 über Personal Context; tech
 
 - Branch etf-performance-optionen, Basis 332a7be20b387b2ec1db79b286d8c170edd0ace2. Privat/ETFs/index.html und tests/charts.test.cjs. Unter Performance füllt „Optionen“ mit „Keine Option vorhanden“ die bisher freie zweite Zeile. Nur Text, ohne interaktives Feld. Andere Reiter und Berechnungen unverändert.
 - Interaktive Vorschau auf 390 px mit Wechsel durch alle Ansichten und zurück geprüft. Einstellungsbereich jeweils 62 px hoch. Modelltests bestanden. Vollständige CI, Freigabe und Veröffentlichung noch offen.
+
+## 30.12.2026 – Hinweis unter Performance veröffentlicht
+
+- [PR #441](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/441) nach Freigabe und erfolgreichen Tests zusammengeführt, Head 6baf9cfa357436c8887f1d8d664b5c078b2a9578, Merge 6bd5787cb703d48ab4b31b145b1f026089817cac. Verify site 52854093389 und 52854089282 sowie Pressespiegel gate 52854093323 erfolgreich. Rücknahme über Revert von #441.
+- [Pages](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52855312306), [Live-Monitor](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52855312925) und Verify site 52855312917 erfolgreich. Öffentlich abgerufenes HTML bytegleich mit der geprüften Version. In Chromium mit öffentlichen HTML- und Kursdateien und lokalem Chart.js bei 320, 390 und 1440 px geprüft. „Keine Option vorhanden“ nur unter Performance sichtbar, Menühöhe beim Wechsel konstant, keine horizontalen Überläufe. Kein physisches Gerät. Nachpflege auf docs-etf-live-441.
+- Berechnungen und Kursdaten unverändert. Quartalsabgleich nach Erhalt der Ausführungen weiterhin offen.
