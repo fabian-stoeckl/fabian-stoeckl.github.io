@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T15:23:01.413636+00:00",
+  "generated_at": "2026-12-30T02:11:16.204635+00:00",
   "last_successful_update_at": "2026-12-29T15:23:01.413636+00:00",
   "first_year": 2025,
   "years": [
@@ -1760,8 +1760,9 @@
         ]
       },
       "status": "ok",
+      "update_error": "Quelle liefert ältere Daten als der gespeicherte Stand",
       "last_price_date": "2026-12-29",
-      "expected_price_date": "2026-12-28",
+      "expected_price_date": "2026-12-29",
       "lag_sessions": 0,
       "stale": false
     },
@@ -3523,8 +3524,9 @@
         ]
       },
       "status": "ok",
+      "update_error": "Quelle liefert ältere Daten als der gespeicherte Stand",
       "last_price_date": "2026-12-29",
-      "expected_price_date": "2026-12-28",
+      "expected_price_date": "2026-12-29",
       "lag_sessions": 0,
       "stale": false
     },
@@ -5280,8 +5282,9 @@
         ]
       },
       "status": "ok",
+      "update_error": "Quelle liefert ältere Daten als der gespeicherte Stand",
       "last_price_date": "2026-12-29",
-      "expected_price_date": "2026-12-28",
+      "expected_price_date": "2026-12-29",
       "lag_sessions": 0,
       "stale": false
     },
@@ -7037,8 +7040,9 @@
         ]
       },
       "status": "ok",
+      "update_error": "Quelle liefert ältere Daten als der gespeicherte Stand",
       "last_price_date": "2026-12-29",
-      "expected_price_date": "2026-12-28",
+      "expected_price_date": "2026-12-29",
       "lag_sessions": 0,
       "stale": false
     },
@@ -8794,8 +8798,9 @@
         ]
       },
       "status": "ok",
+      "update_error": "Quelle liefert ältere Daten als der gespeicherte Stand",
       "last_price_date": "2026-12-29",
-      "expected_price_date": "2026-12-28",
+      "expected_price_date": "2026-12-29",
       "lag_sessions": 0,
       "stale": false
     },
@@ -10551,8 +10556,9 @@
         ]
       },
       "status": "ok",
+      "update_error": "Quelle liefert ältere Daten als der gespeicherte Stand",
       "last_price_date": "2026-12-29",
-      "expected_price_date": "2026-12-28",
+      "expected_price_date": "2026-12-29",
       "lag_sessions": 0,
       "stale": false
     },
@@ -12314,8 +12320,9 @@
         ]
       },
       "status": "ok",
+      "update_error": "Quelle liefert ältere Daten als der gespeicherte Stand",
       "last_price_date": "2026-12-29",
-      "expected_price_date": "2026-12-28",
+      "expected_price_date": "2026-12-29",
       "lag_sessions": 0,
       "stale": false
     }
@@ -14124,12 +14131,18 @@
             "day": 363,
             "price": 1.0675777196884155,
             "performance": 10.066617229585727
+          },
+          {
+            "date": "2026-12-30",
+            "day": 364,
+            "price": 1.062925100326538,
+            "performance": 10.548399129609919
           }
         ]
       },
       "status": "ok",
-      "last_price_date": "2026-12-29",
-      "expected_price_date": "2026-12-28",
+      "last_price_date": "2026-12-30",
+      "expected_price_date": "2026-12-29",
       "lag_sessions": 0,
       "stale": false
     },
@@ -15934,14 +15947,20 @@
           {
             "date": "2026-12-29",
             "day": 363,
-            "price": 173.67300415039062,
-            "performance": 6.040081062507152
+            "price": 173.54800415039062,
+            "performance": 6.116457683475529
+          },
+          {
+            "date": "2026-12-30",
+            "day": 364,
+            "price": 172.9409942626953,
+            "performance": 6.488918471825267
           }
         ]
       },
       "status": "ok",
-      "last_price_date": "2026-12-29",
-      "expected_price_date": "2026-12-28",
+      "last_price_date": "2026-12-30",
+      "expected_price_date": "2026-12-29",
       "lag_sessions": 0,
       "stale": false
     },
@@ -17746,14 +17765,20 @@
           {
             "date": "2026-12-29",
             "day": 363,
-            "price": 0.8342300057411194,
-            "performance": 4.533519690581422
+            "price": 0.8352500200271606,
+            "performance": 4.405862485076528
+          },
+          {
+            "date": "2026-12-30",
+            "day": 364,
+            "price": 0.8347799777984619,
+            "performance": 4.464650627577416
           }
         ]
       },
       "status": "ok",
-      "last_price_date": "2026-12-29",
-      "expected_price_date": "2026-12-28",
+      "last_price_date": "2026-12-30",
+      "expected_price_date": "2026-12-29",
       "lag_sessions": 0,
       "stale": false
     },
@@ -19558,14 +19583,20 @@
           {
             "date": "2026-12-29",
             "day": 363,
-            "price": 0.9243199825286865,
-            "performance": 0.6805022803136218
+            "price": 0.9228799939155579,
+            "performance": 0.8375961362900863
+          },
+          {
+            "date": "2026-12-30",
+            "day": 364,
+            "price": 0.92153000831604,
+            "performance": 0.9853171019076123
           }
         ]
       },
       "status": "ok",
-      "last_price_date": "2026-12-29",
-      "expected_price_date": "2026-12-28",
+      "last_price_date": "2026-12-30",
+      "expected_price_date": "2026-12-29",
       "lag_sessions": 0,
       "stale": false
     },
@@ -21370,14 +21401,20 @@
           {
             "date": "2026-12-29",
             "day": 363,
-            "price": 1.638659954071045,
-            "performance": 7.36455989331064
+            "price": 1.6382100582122803,
+            "performance": 7.39404504427279
+          },
+          {
+            "date": "2026-12-30",
+            "day": 364,
+            "price": 1.6350500583648682,
+            "performance": 7.601601482203657
           }
         ]
       },
       "status": "ok",
-      "last_price_date": "2026-12-29",
-      "expected_price_date": "2026-12-28",
+      "last_price_date": "2026-12-30",
+      "expected_price_date": "2026-12-29",
       "lag_sessions": 0,
       "stale": false
     },
@@ -23182,14 +23219,20 @@
           {
             "date": "2026-12-29",
             "day": 363,
-            "price": 7.1219000816345215,
-            "performance": 15.422992697968695
+            "price": 7.15679407119751,
+            "performance": 14.860231123098089
+          },
+          {
+            "date": "2026-12-30",
+            "day": 364,
+            "price": 7.081399917602539,
+            "performance": 16.083123490145823
           }
         ]
       },
       "status": "ok",
-      "last_price_date": "2026-12-29",
-      "expected_price_date": "2026-12-28",
+      "last_price_date": "2026-12-30",
+      "expected_price_date": "2026-12-29",
       "lag_sessions": 0,
       "stale": false
     },
@@ -24994,14 +25037,20 @@
           {
             "date": "2026-12-29",
             "day": 363,
-            "price": 1420.4000244140625,
-            "performance": 19.08546614761861
+            "price": 1426.75,
+            "performance": 18.555457524750295
+          },
+          {
+            "date": "2026-12-30",
+            "day": 364,
+            "price": 1420.0999755859375,
+            "performance": 19.110627372306045
           }
         ]
       },
       "status": "ok",
-      "last_price_date": "2026-12-29",
-      "expected_price_date": "2026-12-28",
+      "last_price_date": "2026-12-30",
+      "expected_price_date": "2026-12-29",
       "lag_sessions": 0,
       "stale": false
     },
@@ -26806,25 +26855,27 @@
           {
             "date": "2026-12-29",
             "day": 363,
-            "price": 35.25699996948242,
-            "performance": 4.3210802895478295
+            "price": 35.27980041503906,
+            "performance": 4.253660205432563
+          },
+          {
+            "date": "2026-12-30",
+            "day": 364,
+            "price": 35.14099884033203,
+            "performance": 4.665446229820613
           }
         ]
       },
       "status": "ok",
-      "last_price_date": "2026-12-29",
-      "expected_price_date": "2026-12-28",
+      "last_price_date": "2026-12-30",
+      "expected_price_date": "2026-12-29",
       "lag_sessions": 0,
       "stale": false
     }
   ],
-  "expected_etf_date": "2026-12-28",
+  "expected_etf_date": "2026-12-29",
   "stale_tolerance_sessions": 2,
   "xetra_session_closes": [
-    {
-      "date": "2026-11-19",
-      "close": "2026-11-19T16:30:00+00:00"
-    },
     {
       "date": "2026-11-20",
       "close": "2026-11-20T16:30:00+00:00"
@@ -27952,6 +28003,10 @@
     {
       "date": "2027-12-29",
       "close": "2027-12-29T16:30:00+00:00"
+    },
+    {
+      "date": "2027-12-30",
+      "close": "2027-12-30T13:00:00+00:00"
     }
   ],
   "update_status": "ok"
