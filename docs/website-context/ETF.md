@@ -234,3 +234,8 @@ Quelle: ältere Chats insbesondere 02.–07.10.2026 über Personal Context; tech
 
 - [PR #431](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/431), nach Freigabe und erfolgreichen Tests (Verify site 52843803877, Pressespiegel gate 52843803913) zusammengeführt. Head 935e634d468228ae48dd5bc29741f1686c69aeff, Merge 1797056084a2bafb3666d81db8c8d607fee035f6. Rücknahme über Revert von #431.
 - Startwert zum 01.01.2027 in der Vorschau bei 390 und 1440 px geprüft. [Pages](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52846765561) und [Live-Monitor](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52846767303) erfolgreich. Öffentliche HTML-Datei per HTTPS bytegleich mit dem geprüften Stand. Automatische Browserprüfung auf 390 und 1440 px, kein physisches Gerät. Quartalskorrektur mit Testdaten geprüft. Die tatsächlichen Ausführungen sind nach Erhalt abzugleichen. Nachpflege auf docs-etf-live-431.
+
+## 30.12.2026 – Startwert in der Jahresbox (Entwurf)
+
+- Branch etf-start-in-jahresbox, Basis 02a7312d24b43e90e7c2aae501b5b6c111862939. Privat/ETFs/index.html und tests/charts.test.cjs. Großer geschätzter Ist-Wert mit Datum, fester Modellstart je Jahr in der Euro-Jahresbox neben dem Jahresziel. Gleiche Centwerte zum Start 2027. Keine Änderung der Berechnungen, Kursdaten oder Ausführungstermine.
+- Vorschau, Freigabe, vollständige Tests und Veröffentlichung ausstehend.
