@@ -1,7 +1,7 @@
 <!-- website-area: {"name": "ETF", "paths": ["Privat/ETFs/", "Privat/etfs/"]} -->
 # Bereichsprotokoll: ETF
 
-**Stand:** 30.12.2026. **Status:** Startwerte und künftiger Jahresverlauf veröffentlicht.
+**Stand:** 30.12.2026. **Status:** Jahresprognose veröffentlicht, Ist-Schätzung in der Depot-Prognose im Entwurf.
 
 ## Geltungsbereich
 
@@ -209,3 +209,11 @@ Quelle: ältere Chats insbesondere 02.–07.10.2026 über Personal Context; tech
 - [PR #427](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/427) nach Freigabe und erfolgreichen Tests zusammengeführt. Geprüfter Head aec500c22d9c3ef3870f7a115ce29fafa4686f9f, Merge 847c565f53b924ae927dd0e346cd6ae25a3a09c2. Rücknahme über Revert von #427. [Verify site](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52768019189) und [Pressespiegel gate](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52768019223) erfolgreich.
 - [Pages](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52768314085) und [Monitor](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52768316007) erfolgreich. Ausgeliefertes HTML identisch mit geprüftem Stand. Chromium mit HTTPS-Abruf über curl bei 390 und 1440 px, acht Karten, gestrichelte Jahresprognose, Euro-/Prozentumschaltung und Langfristszenarien geprüft. Keine Prüfung auf physischem Gerät. Der zukünftige Stichtagswechsel wurde lokal simuliert.
 - Startwerte ersetzt. Keine Änderung an Kursdaten oder Sparraten. Tatsächlicher Ausführungstag bleibt eine Modellannahme. Reine Dokumentationsnachpflege auf docs-etf-live-427.
+
+## 30.12.2026 – Ist-Schätzung in der Depot-Prognose (lokaler Entwurf)
+
+- Nutzerkorrektur zum ersten Entwurf: kein zusätzlicher Reiter. Geschätzter Depotwert und Soll zum Kursdatum direkt in den acht bestehenden Karten. Grüne Linie in Euro für das jüngste ausgewählte Jahr. Sechs Sparplan-ETFs, ATX separat ohne geschätzte Zukäufe.
+- Basis 05ca99ecb383565c819917cc0b9a3f0446c4b80f, Branch etf-ist-in-prognose. Aggregierte Ausgangsstückzahlen, monatliche Käufe zu Xetra-Schlusskursen am Modelltag. Bestätigte Monatsbuchungen ersetzen die Schätzung vollständig, auch bei ausgefallenen Raten. Keine Dokumente, Transaktions-IDs oder Kontodaten übernehmen. Quartalsabgleich nach Erhalt der Unterlagen.
+- Privat/ETFs/index.html, tests/forecast.test.cjs, tests/charts.test.cjs und dieses Protokoll. Lokale Modelltests und Vorschau mit Schlusskursen vom 30.12. sowie simulierten Kursen zur Jahresmitte.
+
+- 30.12.2026, weitere Anpassung im Entwurf. Die Sollkurve der Depot-Prognose ist bis Jahresende durchgezogen, der grüne Ist-Verlauf endet mit dem letzten Kurs. Die Strichelung der anderen Ansichten bleibt erhalten. Änderung an HTML und Browserprüfungen, keine Änderung der Berechnungen. Veröffentlichung einschließlich Stückzahlen nach PDF-Vorschau f75adcb am 30.12. freigegeben. Kontext, Modelltests und Chromium 320–1440 px bestanden. CI, Deployment und Live-Kontrolle ausstehend.

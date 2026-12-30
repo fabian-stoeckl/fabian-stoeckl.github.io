@@ -67,6 +67,12 @@ a:hover{color:var(--accent)}
 @media(max-width:480px){.view-switch button{flex:1 1 90px;padding:9px 5px;font-size:12px}.weights th,.weights td{padding:7px 3px;font-size:11px}.long-chart{height:295px}}
 @media(max-width:480px){.view-switch button{flex:1 1 43%}.view-switch button:last-child{flex-basis:100%}}
 .forecast-unit{margin:0 0 18px}.view-switch.forecast-unit button{flex:1 1 auto;white-space:nowrap}
+.estimate{margin:12px 0 16px;padding:12px 14px;border:1px solid #c9dcd4;background:#eff6f2;border-radius:12px;color:#20564a;font-variant-numeric:tabular-nums}
+.estimate div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px;font-size:14px;font-weight:650}
+.estimate strong{font-size:21px;letter-spacing:-.03em}
+.estimate small{display:block;color:#445b54;line-height:1.55;margin-top:3px}
+.estimate summary{cursor:pointer;font-size:12px;margin-top:6px}
+.estimate summary+small{font-size:12px}
 </style>
 </head>
 <body><main class="wrap">
@@ -88,7 +94,7 @@ a:hover{color:var(--accent)}
 <button type="button" id="forecastPercent" aria-pressed="false">Prozent (%)</button>
 </div>
 <section aria-labelledby="forecastSavingsTitle"><h2 id="forecastSavingsTitle" class="group-title">Sparplan-ETFs</h2>
-<p class="group-note" style="line-height:1.6;margin:0 0 24px"><span id="euroIntro">Der erwartete Depotwert enthält die monatlichen Sparraten und den Zinseszins.</span><span id="percentIntro" hidden>Erwartete Rendite seit Jahresbeginn. Bei einem Startwert von 0 € beginnt die Linie mit der ersten Einzahlung. Einzahlungen zählen nicht als Gewinn.</span> Die Modellkurve ist bis heute durchgezogen und für die Zukunft gestrichelt. Der Punkt rechts markiert das Jahresziel. Wir rechnen mit einer Einzahlung am 2. des Monats oder am nächsten Xetra-Handelstag. Thesaurierung und laufende Fondskosten sind berücksichtigt. Persönliche Steuern und Spreads bleiben außen vor.</p><div id="forecastGrid" class="grid"></div></section>
+<p class="group-note" style="line-height:1.6;margin:0 0 24px"><span id="euroIntro">Der erwartete Depotwert enthält die monatlichen Sparraten und den Zinseszins.</span><span id="percentIntro" hidden>Erwartete Rendite seit Jahresbeginn. Bei einem Startwert von 0 € beginnt die Linie mit der ersten Einzahlung. Einzahlungen zählen nicht als Gewinn.</span> Die Prognose läuft bis zum Jahresende. Der Punkt rechts markiert das Jahresziel. Die grüne Linie zeigt in Euro den geschätzten Depotwert bis zum letzten verfügbaren Handelstag. Wir rechnen mit einer Einzahlung am 2. des Monats oder am nächsten Xetra-Handelstag. Thesaurierung und laufende Fondskosten sind berücksichtigt. Persönliche Steuern und Spreads bleiben außen vor.</p><div id="forecastGrid" class="grid"></div></section>
 <section class="separate" aria-labelledby="forecastPortfolioTitle"><h2 id="forecastPortfolioTitle" class="group-title">Sparplan gesamt</h2>
 <p class="group-note"><span id="euroTotal">Summe der sechs ETF-Werte ohne ATX.</span><span id="percentTotal" hidden>Die Rendite ohne ATX ergibt sich aus den täglichen ETF-Renditen, gewichtet nach den jeweiligen Depotwerten. Sie kann vom Durchschnitt gemäß Sparplan abweichen.</span><br>Monatlich 1.000 € · S&amp;P 500 35 % · Europa 22,5 % · Japan 10 % · Emerging Markets 12,5 % · Pacific 10 % · Small Cap 10 %</p><div id="forecastPortfolioGrid"></div>
 </section>
@@ -434,6 +440,78 @@ function forecastSeries(a,y,today){
   const current=today===y+"-01-01"?rows.find(r=>r.date===today):rows.findLast(r=>r.date<=today);
   return {rows,current,start:inPercent?(yearStart(a,y)>0?0:null):yearStart(a,y),end:rows.at(-1)?.y};
 }
+// Confirmed units, aggregated by ISIN. Never store broker documents here.
+const openingUnits={"SXR8.DE":17.201925,"VWCG.DE":116.840073,"DBXJ.DE":34.279297,"IS3N.DE":73.784736,"SXR1.DE":16.444932,"IUSN.DE":0,"XB4A.DE":4.895225};
+// Each confirmed month replaces its estimate, including [] for skipped orders.
+// Key = ticker/YYYY-MM, entries = {date, units} with signed units from executions.
+const confirmedMonths={};
+function estimateGroup(group,quotes,today,fills=confirmedMonths){
+ const prices=group.map(a=>new Map(Object.values(quotes.find(q=>q.ticker===a.ticker)?.series||{}).flat()
+   .filter(p=>p.date>="2026-12-30"&&p.date<=today&&Number.isFinite(p.price)&&p.price>0)
+   .map(p=>[p.date,p.price])));
+ const dates=[...prices[0].keys()].filter(d=>prices.every(p=>p.has(d))).sort();
+ const date=dates.at(-1);
+ if(!date)return {error:"Für diese Gruppe fehlt ein gemeinsamer Schlusskurs."};
+ const rows=[];
+ for(const [i,a] of group.entries()){
+   const tradesByDate=[];let estimated=0;
+   for(let year=2027;year<=Number(date.slice(0,4));year++){
+     for(const [month,day] of depositDates(year).entries()){
+       const due=asDate(Date.UTC(year,0,1)+day*DAY);
+       const key=year+"-"+String(month+1).padStart(2,"0");
+       if(key>date.slice(0,7))break;
+       const trades=fills[a.ticker+"/"+key];
+       if(trades){
+         for(const trade of trades)if(trade.date<=date)tradesByDate.push(trade);
+       }else if(a.monthly&&due<=date){
+         const price=prices[i].get(due);
+         if(!price)return {error:a.short+" · Kaufkurs vom "+shortDate(due)+" fehlt. Schätzung vorübergehend ausgesetzt."};
+         tradesByDate.push({date:due,units:a.monthly/price});estimated++;
+       }
+     }
+   }
+   tradesByDate.sort((l,r)=>l.date.localeCompare(r.date));
+   let units=openingUnits[a.ticker],next=0;
+   const values=dates.map(d=>{
+     while(next<tradesByDate.length&&tradesByDate[next].date<=d)units+=tradesByDate[next++].units;
+     return units*prices[i].get(d);
+   });
+   const price=prices[i].get(date);
+   const year=Number(date.slice(0,4));
+   const elapsed=modelElapsed(year,date);
+   const plan=year<2027?a.start:valueAt(a,year,elapsed)-(depositDates(year).includes(elapsed)?a.monthly:0);
+   rows.push({a,values,units,estimated,price,value:units*price,plan});
+ }
+ const sum=k=>rows.reduce((n,r)=>n+r[k],0);
+ const history=dates.map((date,i)=>({date,y:rows.reduce((v,r)=>v+r.values[i],0)}));
+ return {date,rows,history,value:sum("value"),plan:sum("plan"),estimated:sum("estimated")};
+}
+
+function showEstimate(card,a,recent,today,ds){
+ const group=a.isPortfolio?assets:[a];
+ const end=recent<Number(today.slice(0,4))?recent+"-12-31":today;
+ const g=estimateGroup(group,payload.etfs,end);
+ const box=document.createElement("div");
+ card.querySelector(".year-legend").before(box);
+ if(loading||loadError||g.error){
+   box.className="meta";box.textContent=loading?"Kurse werden geladen …":loadError?"Schätzung ohne Kursdaten nicht verfügbar.":g.error;return;
+ }
+ const current=end===today;
+ const stale=current&&(group.some(f=>dataState(payload.etfs.find(q=>q.ticker===f.ticker)).kind!=="current")||
+   (payload.xetra_session_closes||[]).filter(s=>s.date>g.date&&Date.parse(s.close)<=Date.now()).length>2);
+ const delta=Math.round((g.value-g.plan)*100)/100;
+ const details=g.rows.map(r=>r.a.short+" · "+r.units.toLocaleString("de-AT",{maximumFractionDigits:6})+" × "+r.price.toLocaleString("de-AT",{maximumFractionDigits:4})+" €").join("<br>");
+ box.className="estimate";
+ box.innerHTML='<div><span>Geschätzter Ist-Wert</span><strong>'+fullEuro(g.value)+'</strong></div>'+
+   '<small>'+shortDate(g.date)+' · Soll '+fullEuro(g.plan)+' · '+(delta>0?'+':'')+fullEuro(delta)+'</small>'+
+   (stale?'<small>Kurse verspätet · letzter verfügbarer Stand</small>':'')+
+   '<details><summary>Stückzahl und Kurs</summary><small>'+details+'<br>'+
+   (a.monthly?'Sparraten zum Xetra-Schlusskurs am Modelltag. Bestätigte Käufe ersetzen die Schätzung.':'Zusätzliche ATX-Käufe werden beim Abgleich ergänzt.')+'</small></details>';
+ if(inPercent)return;
+ const data=g.history.filter(p=>p.date.startsWith(recent+"-")).map(p=>({...p,x:calendarDay(p.date)}));
+ if(data.length)ds.push({label:"Ist geschätzt "+recent,isEstimate:true,data,borderColor:"#18735f",backgroundColor:"#18735f",borderWidth:2,pointRadius:ctx=>ctx.dataIndex===data.length-1?3:0,pointHoverRadius:4,tension:0,order:-1});
+}
+
 function clearCharts(){charts.forEach(c=>c.destroy());charts=[];}
 let currentView="performance";
 function chartAsset(a,chosen){
@@ -448,17 +526,17 @@ function chartAsset(a,chosen){
   chosen.forEach(y=>{
     const col=palette[years().indexOf(y)%palette.length];
     ds.push({label:String(y),data:series.get(y).rows,
-      segment:{borderDash:ctx=>ctx.p1.raw.date>today?[6,4]:[]},
       borderColor:col,backgroundColor:col,borderWidth:y===years().at(-1)?2.7:1.7,tension:0,pointRadius:ctx=>ctx.raw===series.get(y).current&&ctx.raw.date===today?3:0,pointHoverRadius:3});
     ds.push({label:"Ziel "+y,isTarget:true,data:[{x:366,y:series.get(y).end,date:y+"-12-31"}],borderColor:col,backgroundColor:"#fffaf4",pointBorderWidth:1.6,pointRadius:5,pointHoverRadius:6,showLine:false,clip:false});
   });
+  showEstimate(card,a,recent,today,ds);
   const chart=new Chart(card.querySelector("canvas"),{type:"line",data:{datasets:ds},options:{responsive:true,maintainAspectRatio:false,animation:false,layout:{padding:{right:9,top:8,bottom:3}},interaction:{mode:"nearest",intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{title(items){return items[0]?.raw?.date?shortDate(items[0].raw.date):""},label(ctx){return ctx.dataset.label+": "+(inPercent?pct:fullEuro)(ctx.parsed.y)}}}},scales:{x:{type:"linear",min:1,max:366,grid:{display:false},afterBuildTicks:axis=>{axis.ticks=monthStarts.map(value=>({value}))},ticks:{autoSkip:true,maxRotation:0,callback:v=>monthLabel(v)}},y:{beginAtZero:inPercent||a.start===0,ticks:{callback:inPercent?percentTick:euro},title:{display:true,text:inPercent?"Erwartete Rendite (%)":"Erwarteter Depotwert (€)"}}}}});
   charts.push(chart);
   chosen.forEach((y,i)=>{
     const col=palette[years().indexOf(y)%palette.length],{current,start,end}=series.get(y);
     const b=document.createElement("button");b.type="button";b.className="year-key";b.setAttribute("aria-pressed","true");b.setAttribute("aria-label",y+": Prognoselinie ein- oder ausblenden");
     b.innerHTML='<span class="year-name"><span class="year-dot" style="background:'+col+'"></span>'+y+'</span><span class="year-range"><span>01.01.</span><strong>'+format(start)+'</strong></span><span class="year-range"><span>31.12. Ziel</span><strong>'+format(end)+'</strong></span><span class="year-period">'+(current?'Stand '+shortDate(current.date)+' · '+format(current.y):'')+'</span>';
-    b.onclick=()=>{const visible=!chart.isDatasetVisible(2*i);chart.setDatasetVisibility(2*i,visible);chart.setDatasetVisibility(2*i+1,visible);b.setAttribute("aria-pressed",String(visible));chart.update()};
+    b.onclick=()=>{const visible=!chart.isDatasetVisible(2*i);chart.setDatasetVisibility(2*i,visible);chart.setDatasetVisibility(2*i+1,visible);if(y===recent&&ds.at(-1).isEstimate)chart.setDatasetVisibility(ds.length-1,visible);b.setAttribute("aria-pressed",String(visible));chart.update()};
     card.querySelector(".year-legend").appendChild(b);
   });
 }
@@ -583,7 +661,7 @@ async function init(){
  updateStatus();updateRangeUI();
  try{const r=await fetch("data/etf_data.json?v="+Date.now());if(!r.ok)throw Error("HTTP "+r.status);payload=normalizePayload(await r.json());}
  catch(e){loadError=true;}
- finally{loading=false;updateStatus();if(currentView==="performance")renderActive();}
+ finally{loading=false;updateStatus();if(currentView==="performance"||currentView==="forecast")renderActive();}
 }
 init();
 </script></body></html>

@@ -1,7 +1,7 @@
 const fs=require('fs'),assert=require('node:assert/strict');
 const html=fs.readFileSync('Privat/ETFs/index.html','utf8');
 const source=html.slice(html.indexOf('function pct('),html.indexOf('function clearCharts()'));
-const o=new Function(source+';return {initialETFs,savingsWeights,expectedRates,assetConfig,assets,totalAsset,depositDates,yearStart,valueAt,endValue,forecastRows,forecastReturns,daysInYear,expectedAnnualReturn,breakdown,modelWeights,modelElapsed,longProjection,longBreakdown,longBreakdownSeries,returnSeries,moneyRate};')();
+const o=new Function(source+';return {estimateGroup,openingUnits,initialETFs,savingsWeights,expectedRates,assetConfig,assets,totalAsset,depositDates,yearStart,valueAt,endValue,forecastRows,forecastReturns,daysInYear,expectedAnnualReturn,breakdown,modelWeights,modelElapsed,longProjection,longBreakdown,longBreakdownSeries,returnSeries,moneyRate};')();
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,a+' != '+b);
 assert.deepEqual(o.initialETFs,JSON.parse(fs.readFileSync('Privat/ETFs/etfs.json','utf8')));
 assert.equal(o.assets.length,6);
@@ -99,3 +99,23 @@ for(const year of [2027,2028]){
   close(portfolio.at(-1).y,100*(factor*o.endValue(o.totalAsset,year)/base-1));
   assert.ok(o.forecastReturns({start:0,monthly:100,rate:0},year).every(r=>r.y===0));
 }
+
+const sample=o.assetConfig.map(a=>({ticker:a.ticker,series:{2026:[{date:'2026-12-30',price:100}],2027:[{date:'2027-01-04',price:100},{date:'2027-01-05',price:110}]}}));
+const est=(day,fills,group=o.assets)=>o.estimateGroup(group,sample,day,fills);
+const initial=est('2026-12-30');
+close(est('2027-01-05').history[1].y,est('2027-01-04').value);
+close(est('2027-01-05').history.at(-1).y,est('2027-01-05').value);
+close(initial.plan,30818.56);
+close(initial.value,(17.201925+116.840073+34.279297+73.784736+16.444932)*100);
+close(est('2027-01-04').value,initial.value+1000);
+close(est('2027-01-05').value,(initial.value+1000)*1.1);
+close(est('2027-01-05').plan,o.forecastRows(o.totalAsset,2027).findLast(p=>p.date==='2027-01-05').y);
+close(est('2027-01-05',{'SXR8.DE/2027-01':[{date:'2027-01-05',units:3}]}).value,est('2027-01-05').value-55);
+close(est('2027-01-05',{'SXR8.DE/2027-01':[]}).value,est('2027-01-05').value-385);
+close(est('2027-01-05',{},[atx]).value,4.895225*110);
+sample[0].series[2027].pop();
+assert.equal(est('2027-01-05').date,'2027-01-04');
+sample[0].series[2027]=[{date:'2027-01-05',price:100}];
+assert.match(est('2027-01-05').error,/Kaufkurs/);
+assert.ok(o.estimateGroup(o.assets,[],'2027-01-05').error);
+console.log('PASS matching dates, opening units, monthly fills, replacements, skipped orders, missing quotes, separate ATX');

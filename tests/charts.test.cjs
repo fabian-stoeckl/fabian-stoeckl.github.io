@@ -123,6 +123,10 @@ const assert = require('assert');
     await page.locator('#from').evaluate(e=>{e.value=0;e.dispatchEvent(new Event('input'))});
     await page.locator('#forecastTab').click();
     assert.equal(await page.locator('#forecastView canvas').count(),8);
+    assert.equal(await page.locator('nav.view-switch button').count(),3);
+    assert.match(await page.locator('#forecastPortfolioGrid').innerText(),/Kaufkurs/);
+    assert.equal(await page.locator('#forecastExtraGrid .estimate').count(),1);
+    assert.ok(await page.evaluate(()=>charts.at(-1).data.datasets.at(-1).isEstimate));
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'forecast overflow');
     assert.deepEqual(await page.evaluate(()=>{
       const issues=[];
@@ -131,12 +135,11 @@ const assert = require('assert');
       for(const chart of charts){
         for(const [i,d] of chart.data.datasets.entries()){
           if(!d.isTarget){
-            const segments=chart.getDatasetMeta(i).dataset.segments;
-            const dashed=seg=>seg.style?.borderDash?.length>0;
+            const line=chart.getDatasetMeta(i).dataset;
+            if(line.options.borderDash?.length||line.segments.some(seg=>seg.style?.borderDash?.length))issues.push('dashed forecast');
+          }
+          if(!d.isTarget&&!d.isEstimate){
             if(d.data.at(-1)?.date!==d.label+'-12-31')issues.push('missing year end');
-            if(d.label==='2027'&&segments.some(dashed))issues.push('dashed past');
-            if(d.label==='2028'&&(!segments.some(dashed)||!segments.some(seg=>!dashed(seg))||
-              d.data[segments.find(dashed)?.start]?.date!=='2028-06-30'))issues.push('wrong forecast boundary');
           }
           if(chart.options.plugins.tooltip.callbacks.label({dataset:d,parsed:{y:1234.560000000001}})!==d.label+': '+fullEuro(1234.56))issues.push('unformatted forecast tooltip');
           if(chart.options.scales.y.ticks.callback(1234.560000000001)!==euro(1235))issues.push('unformatted forecast axis');
@@ -252,7 +255,7 @@ const c=Chart.getChart(document.querySelector('#longBreakdownCanvas'));
   assert.equal(await before.locator('#toLabel').innerText(),'2027');
   await before.locator('#forecastTab').click();
   assert.equal(await before.locator('#forecastView canvas').count(),8);
-  assert.ok(await before.evaluate(()=>charts.every(c=>c.data.datasets[0].data.at(-1).date==='2027-12-31'&&c.getDatasetMeta(0).dataset.segments.every(s=>s.style.borderDash.length>0)&&c.data.datasets[1].data.length===1)));
+  assert.ok(await before.evaluate(()=>charts.every(c=>c.data.datasets[0].data.at(-1).date==='2027-12-31'&&c.getDatasetMeta(0).dataset.segments.every(s=>!s.style?.borderDash?.length)&&c.data.datasets[1].data.length===1)));
   assert.doesNotMatch(await before.locator('#status').innerText(),/Beispielrechnung mit fiktiven Startwerten/);
   assert.doesNotMatch(await before.locator('#forecastView').innerText(),/Noch nicht begonnen/);
   let requests=0;
@@ -265,7 +268,7 @@ const c=Chart.getChart(document.querySelector('#longBreakdownCanvas'));
   assert.equal(requests,1);
   assert.equal(await before.locator('#status a').count(),0);
   await before.locator('#forecastTab').click();
-  assert.ok(await before.evaluate(()=>charts.every(c=>c.data.datasets[0].data.at(-1).date==='2027-12-31'&&c.getDatasetMeta(0).dataset.segments.every(s=>s.style.borderDash.length>0))));
+  assert.ok(await before.evaluate(()=>charts.every(c=>c.data.datasets[0].data.at(-1).date==='2027-12-31'&&c.getDatasetMeta(0).dataset.segments.every(s=>!s.style?.borderDash?.length))));
   await before.close();
   await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});
