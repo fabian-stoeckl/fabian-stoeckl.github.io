@@ -1,7 +1,7 @@
 const fs=require('fs'),assert=require('node:assert/strict');
 const html=fs.readFileSync('Privat/ETFs/index.html','utf8');
 const source=html.slice(html.indexOf('function pct('),html.indexOf('function clearCharts()'));
-const o=new Function(source+';return {estimateGroup,openingUnits,initialETFs,savingsWeights,expectedRates,assetConfig,assets,totalAsset,depositDates,yearStart,valueAt,endValue,forecastRows,forecastReturns,daysInYear,expectedAnnualReturn,breakdown,modelWeights,modelElapsed,longProjection,longBreakdown,longBreakdownSeries,returnSeries,moneyRate};')();
+const o=new Function(source+';return {actualYears,periodMoneyReturn,estimateGroup,openingUnits,initialETFs,savingsWeights,expectedRates,assetConfig,assets,totalAsset,depositDates,yearStart,valueAt,endValue,forecastRows,forecastReturns,daysInYear,expectedAnnualReturn,breakdown,modelWeights,modelElapsed,longProjection,longBreakdown,longBreakdownSeries,returnSeries,moneyRate};')();
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,a+' != '+b);
 assert.deepEqual(o.initialETFs,JSON.parse(fs.readFileSync('Privat/ETFs/etfs.json','utf8')));
 assert.equal(o.assets.length,6);
@@ -123,3 +123,28 @@ sample[0].series[2027]=[{date:'2027-01-05',price:100}];
 assert.match(est('2027-01-05').error,/Kaufkurs/);
 assert.ok(o.estimateGroup(o.assets,[],'2027-01-05').error);
 console.log('PASS matching dates, opening units, monthly fills, replacements, skipped orders, missing quotes, separate ATX');
+
+// Personal money-weighted return for the measured period. End-date contributions earn zero days.
+const r=o.periodMoneyReturn;
+close(r(100,110,[],'2027-01-01','2027-12-31'),10);
+close(r(100,210,[{date:'2027-12-31',amount:100}],'2027-01-01','2027-12-31'),10);
+close(r(100,190,[{date:'2027-12-31',amount:100}],'2027-01-01','2027-12-31'),-10);
+const fraction=(Date.parse('2027-12-31')-Date.parse('2027-07-01'))/86400000/365;
+close(r(100,100*1.12+200*1.12**fraction,[{date:'2027-07-01',amount:200}],'2027-01-01','2027-12-31'),12);
+assert.equal(r(100,110,[{date:'2027-02-01',amount:-20}],'2027-01-01','2027-12-31'),null);
+assert.equal(r(100,110,[{date:'2027-02-01',amount:null}],'2027-01-01','2027-12-31'),null);
+const fullSample=o.assetConfig.map(a=>({ticker:a.ticker,series:{2026:[{date:'2026-12-30',price:100}],2027:[{date:'2027-01-04',price:100},{date:'2027-01-05',price:110}]}}));
+const g=o.estimateGroup(o.assets,fullSample,'2027-01-05');
+const [actual]=o.actualYears(g,[2027]);
+close(actual.start,30818.56);close(actual.paid,1000);close(actual.growth,actual.value-actual.start-1000);assert.equal(actual.estimated,true);
+const confirmed=Object.fromEntries(o.assets.map(a=>[a.ticker+'/2027-01',[{date:'2027-01-04',units:a.monthly/100,amount:a.monthly+2}]]));
+const [reconciled]=o.actualYears(o.estimateGroup(o.assets,fullSample,'2027-01-05',confirmed),[2027]);
+close(reconciled.paid,1012);close(reconciled.growth,actual.growth-12);assert.equal(reconciled.estimated,false);
+delete confirmed['SXR8.DE/2027-01'][0].amount;
+const [unitsOnly]=o.actualYears(o.estimateGroup(o.assets,fullSample,'2027-01-05',confirmed),[2027]);
+close(unitsOnly.paid,1010);assert.equal(unitsOnly.estimated,true);
+confirmed['SXR8.DE/2027-01']=[];
+const [skipped]=o.actualYears(o.estimateGroup(o.assets,fullSample,'2027-01-05',confirmed),[2027]);
+close(skipped.paid,660);assert.equal(skipped.estimated,false);
+assert.deepEqual(o.actualYears(o.estimateGroup(o.assets,fullSample,'2026-12-31'),[2027]),[]);
+console.log('PASS actual annual cash flow breakdown, estimated and reconciled contributions, money-weighted returns');

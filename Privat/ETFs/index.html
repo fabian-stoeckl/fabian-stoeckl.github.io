@@ -68,6 +68,16 @@ a:hover{color:var(--accent)}
 @media(max-width:480px){.view-switch button{flex:1 1 43%}.view-switch button:last-child{flex-basis:100%}}
 .forecast-unit{margin:0 0 18px}.view-switch.forecast-unit button{flex:1 1 auto;white-space:nowrap}
 .total-value.estimate{color:#18735f}
+.target-gap{font-size:12px;font-weight:700;margin:5px 0;color:var(--muted)}
+.target-gap.positive{color:#18735f}.target-gap.negative{color:#a33}
+.actual-details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.actual-details summary{cursor:pointer;color:var(--link);font-size:14px;font-weight:700}
+.actual-details .meta{margin:10px 0}
+.actual-year{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px 14px;padding:12px;margin:10px 0;background:#f8f1e8;border:1px solid var(--line);border-radius:10px}
+.actual-year h3{grid-column:1/-1;font-size:14px;margin:0}
+.actual-year .actual-cell{min-width:0;overflow-wrap:anywhere;font-size:12px;color:var(--muted)}
+.actual-cell strong{display:block;color:var(--text);font-size:14px;margin-top:3px;font-variant-numeric:tabular-nums}
+.actual-year .meta{grid-column:1/-1;margin:0}
 
 
 .top{align-items:center;gap:4px 20px}
@@ -117,15 +127,15 @@ nav.view-switch button{padding:11px 2px}
 
 </section>
 
-<div id="performanceView"><section aria-labelledby="savingsTitle"><h2 id="savingsTitle" class="group-title">Sparplan-ETFs</h2><details class="group-note"><summary>Zur Berechnung</summary><div class="group-note" style="line-height:1.6;margin:0 0 24px">Die gestrichelte Linie zeigt das Jahresziel. Die Legende vergleicht die bisherige Rendite mit der Erwartung für denselben Zeitraum. Über mehrere Jahre zählt der Zinseszins. Ausgangspunkt ist der letzte Schlusskurs des Vorjahres. Fehlt er, beginnt der Vergleich beim ersten verfügbaren Kurs (Teilzeitraum).<br><span id="quoteSource">Bereinigte Schlusskurse von Yahoo Finance über yfinance, vor persönlichen Steuern. Historische Performance ist kein verlässlicher Indikator für zukünftige Ergebnisse.</span></div></details><div id="grid" class="grid"></div></section><section class="separate" aria-labelledby="portfolioTitle"><h2 id="portfolioTitle" class="group-title">Sparplan gesamt</h2><p class="group-note">S&P 500 35 % · Europa 22,5 % · Japan 10 % · Emerging Markets 12,5 % · Pacific 10 % · Small Cap 10 %.<br>Für jedes Jahr und den Gesamtzeitraum gewichten wir die ETF-Renditen mit denselben festen Sparplananteilen. Einzahlungen und persönliche Depotbestände bleiben außen vor.</p><div id="portfolioGrid"></div></section><section class="separate" aria-labelledby="extraTitle"><h2 id="extraTitle" class="group-title">Separat · ATX</h2><p class="group-note">Der ATX zählt separat. Die Annahme von 6 % pro Jahr gilt für die Depot-Prognose.</p><div id="extraGrid" class="grid"></div></section>
+<div id="performanceView"><section aria-labelledby="portfolioTitle"><h2 id="portfolioTitle" class="group-title">Sparplan gesamt</h2><p class="group-note">S&P 500 35 % · Europa 22,5 % · Japan 10 % · Emerging Markets 12,5 % · Pacific 10 % · Small Cap 10 %.<br>Für jedes Jahr und den Gesamtzeitraum gewichten wir die ETF-Renditen mit denselben festen Sparplananteilen. Einzahlungen und persönliche Depotbestände bleiben außen vor.</p><div id="portfolioGrid"></div></section><section class="separate" aria-labelledby="savingsTitle"><h2 id="savingsTitle" class="group-title">Sparplan-ETFs</h2><details class="group-note"><summary>Zur Berechnung</summary><div class="group-note" style="line-height:1.6;margin:0 0 24px">Die gestrichelte Linie zeigt das Jahresziel. Die Legende vergleicht die bisherige Rendite mit der Erwartung für denselben Zeitraum. Über mehrere Jahre zählt der Zinseszins. Ausgangspunkt ist der letzte Schlusskurs des Vorjahres. Fehlt er, beginnt der Vergleich beim ersten verfügbaren Kurs (Teilzeitraum).<br><span id="quoteSource">Bereinigte Schlusskurse von Yahoo Finance über yfinance, vor persönlichen Steuern. Historische Performance ist kein verlässlicher Indikator für zukünftige Ergebnisse.</span></div></details><div id="grid" class="grid"></div></section><section class="separate" aria-labelledby="extraTitle"><h2 id="extraTitle" class="group-title">Separat · ATX</h2><p class="group-note">Der ATX zählt separat. Die Annahme von 6 % pro Jahr gilt für die Depot-Prognose.</p><div id="extraGrid" class="grid"></div></section>
 <section class="separate" aria-labelledby="fxTitle"><h2 id="fxTitle" class="group-title">Euro &amp; Wechselkurse</h2><p class="group-note">Linie steigt: Du bekommst mehr Euro für einen Dollar, Yen oder eine andere Währung. Bleibt der Wert deiner ausländischen Aktien in ihrer Währung gleich, sind sie dadurch für dich mehr Euro wert.</p><div id="fxGrid"></div></section>
 
 </div><div id="forecastView" class="projection" hidden>
-<section aria-labelledby="forecastSavingsTitle"><h2 id="forecastSavingsTitle" class="group-title">Sparplan-ETFs</h2>
-<details class="group-note"><summary>Zur Berechnung</summary><p class="group-note" style="line-height:1.6;margin:0 0 24px"><span id="euroIntro">Der erwartete Depotwert enthält die monatlichen Sparraten und den Zinseszins.</span><span id="percentIntro" hidden>Erwartete Rendite seit Jahresbeginn. Bei einem Startwert von 0 € beginnt die Linie mit der ersten Einzahlung. Einzahlungen zählen nicht als Gewinn.</span> Die grüne Linie zeigt den Depotwert bis zum letzten verfügbaren Schlusskurs. Bis zum Quartalsabgleich rechnen wir mit geschätzten Käufen. Bestätigte Käufe korrigieren den Verlauf rückwirkend. Wir rechnen mit einer Einzahlung am 2. des Monats oder am nächsten Xetra-Handelstag. Thesaurierung und laufende Fondskosten sind berücksichtigt. Persönliche Steuern und Spreads bleiben außen vor.</p></details><div id="forecastGrid" class="grid"></div></section>
-<section class="separate" aria-labelledby="forecastPortfolioTitle"><h2 id="forecastPortfolioTitle" class="group-title">Sparplan gesamt</h2>
+<section aria-labelledby="forecastPortfolioTitle"><h2 id="forecastPortfolioTitle" class="group-title">Sparplan gesamt</h2>
 <p class="group-note"><span id="euroTotal">Summe der sechs ETF-Werte ohne ATX.</span><span id="percentTotal" hidden>Die Rendite ohne ATX ergibt sich aus den täglichen ETF-Renditen, gewichtet nach den jeweiligen Depotwerten. Sie kann vom Durchschnitt gemäß Sparplan abweichen.</span><br>Monatlich 1.000 € · S&amp;P 500 35 % · Europa 22,5 % · Japan 10 % · Emerging Markets 12,5 % · Pacific 10 % · Small Cap 10 %</p><div id="forecastPortfolioGrid"></div>
 </section>
+<section class="separate" aria-labelledby="forecastSavingsTitle"><h2 id="forecastSavingsTitle" class="group-title">Sparplan-ETFs</h2>
+<details class="group-note"><summary>Zur Berechnung</summary><p class="group-note" style="line-height:1.6;margin:0 0 24px"><span id="euroIntro">Der erwartete Depotwert enthält die monatlichen Sparraten und den Zinseszins.</span><span id="percentIntro" hidden>Erwartete Rendite seit Jahresbeginn. Bei einem Startwert von 0 € beginnt die Linie mit der ersten Einzahlung. Einzahlungen zählen nicht als Gewinn.</span> Die grüne Linie zeigt den Depotwert bis zum letzten verfügbaren Schlusskurs. Bis zum Quartalsabgleich rechnen wir mit geschätzten Käufen. Bestätigte Käufe korrigieren den Verlauf rückwirkend. Wir rechnen mit einer Einzahlung am 2. des Monats oder am nächsten Xetra-Handelstag. Thesaurierung und laufende Fondskosten sind berücksichtigt. Persönliche Steuern und Spreads bleiben außen vor.</p></details><div id="forecastGrid" class="grid"></div></section>
 <section class="separate" aria-labelledby="forecastAtxTitle"><h2 id="forecastAtxTitle" class="group-title">Separat · ATX</h2>
 <p class="group-note">Eigenständige Anlage außerhalb des Sparplans · Modellannahme von 6 % p.a. · ohne regelmäßige Einzahlungen.</p><div id="forecastExtraGrid" class="grid"></div></section>
 </div><div id="longView" hidden>
@@ -471,7 +481,9 @@ function forecastSeries(a,y,today){
 // Confirmed units, aggregated by ISIN. Never store broker documents here.
 const openingUnits={"SXR8.DE":17.201925,"VWCG.DE":116.840073,"DBXJ.DE":34.279297,"IS3N.DE":73.784736,"SXR1.DE":16.444932,"IUSN.DE":0,"XB4A.DE":4.895225};
 // Each confirmed month replaces its estimate, including [] for skipped orders.
-// Key = ticker/YYYY-MM, entries = {date, units} with signed units from executions.
+// Key = ticker/YYYY-MM, entries = {date, units, amount?} with signed units from executions.
+// Optional signed amount is actual cash paid (+) or received (-), including execution fees.
+// If only units are confirmed, execution cash flow remains an estimate until amount is supplied.
 const confirmedMonths={};
 function estimateGroup(group,quotes,today,fills=confirmedMonths){
  const prices=group.map(a=>new Map(Object.values(quotes.find(q=>q.ticker===a.ticker)?.series||{}).flat()
@@ -490,11 +502,15 @@ function estimateGroup(group,quotes,today,fills=confirmedMonths){
        if(key>date.slice(0,7))break;
        const trades=fills[a.ticker+"/"+key];
        if(trades){
-         for(const trade of trades)if(trade.date<=date)tradesByDate.push(trade);
+         for(const trade of trades)if(trade.date<=date){
+           const exact=Number.isFinite(trade.amount);
+           const quote=prices[i].get(trade.date);
+           tradesByDate.push({...trade,amount:exact?trade.amount:Number.isFinite(quote)?trade.units*quote:null,confirmed:exact});
+         }
        }else if(a.monthly&&due<=date){
          const price=prices[i].get(due);
          if(!price)return {error:a.short+" · Kaufkurs vom "+shortDate(due)+" fehlt. Schätzung vorübergehend ausgesetzt."};
-         tradesByDate.push({date:due,units:a.monthly/price});estimated++;
+         tradesByDate.push({date:due,units:a.monthly/price,amount:a.monthly,confirmed:false});estimated++;
        }
      }
    }
@@ -508,11 +524,84 @@ function estimateGroup(group,quotes,today,fills=confirmedMonths){
    const year=Number(date.slice(0,4));
    const elapsed=modelElapsed(year,date);
    const plan=year<2027?a.start:valueAt(a,year,elapsed)-(depositDates(year).includes(elapsed)?a.monthly:0);
-   rows.push({a,values,units,estimated,price,value:units*price,plan});
+   rows.push({a,values,units,estimated,price,value:units*price,plan,trades:tradesByDate});
  }
  const sum=k=>rows.reduce((n,r)=>n+r[k],0);
  const history=dates.map((date,i)=>({date,y:rows.reduce((v,r)=>v+r.values[i],0)}));
- return {date,rows,history,value:sum("value"),plan:sum("plan"),estimated:sum("estimated")};
+ return {date,rows,history,value:sum("value"),plan:sum("plan"),estimated:sum("estimated"),cashFlows:rows.flatMap(r=>r.trades)};
+}
+
+// Effective return over the measured portion of the year (not extrapolated p.a.).
+// Future-value equation, monotonic for contributions only. Mixed-sign flows
+// can have ambiguous IRRs; leave the rate blank rather than claim a unique one.
+function periodMoneyReturn(start,value,flows,from,to){
+ const duration=(stamp(to)-stamp(from))/DAY+1;
+ if(!(duration>0&&start>0&&value>=0)||flows.some(f=>!Number.isFinite(f.amount)||f.amount<0))return null;
+ const terms=flows.map(f=>({amount:f.amount,weight:(stamp(to)-stamp(f.date))/DAY/duration}));
+ const fv=logRate=>start*Math.exp(logRate)+terms.reduce((n,f)=>n+f.amount*Math.exp(logRate*f.weight),0);
+ let lo=-50,hi=50;
+ if(fv(lo)>value||fv(hi)<value)return null;
+ for(let i=0;i<100;i++){
+   const mid=(lo+hi)/2;
+   if(fv(mid)<value)lo=mid;else hi=mid;
+ }
+ return 100*Math.expm1((lo+hi)/2);
+}
+function actualYears(g,chosen){
+ if(g.error||!g.date||g.date<"2027-01-02")return [];
+ return chosen.filter(y=>y<=Number(g.date.slice(0,4))).map(y=>{
+   const from=y+"-01-01",last=g.history.findLast(p=>p.date.startsWith(y+"-"));
+   if(!last)return {year:y,error:"Keine gemeinsamen Kurse für dieses Jahr."};
+   const prev=g.history.findLast(p=>p.date<from);
+   const start=y===2027?yearStart(totalAsset,2027):prev&&stamp(from)-stamp(prev.date)<=7*DAY?prev.y:null;
+   const flows=g.cashFlows.filter(f=>f.date>=from&&f.date<=last.date);
+   const known=flows.every(f=>Number.isFinite(f.amount));
+   const paid=known?flows.reduce((n,f)=>n+f.amount,0):null;
+   const estimated=flows.some(f=>!f.confirmed);
+   const growth=start!==null&&paid!==null?last.y-start-paid:null;
+   return {year:y,date:last.date,start,value:last.y,paid,growth,estimated,
+     rate:known&&start!==null?periodMoneyReturn(start,last.y,flows,from,last.date):null};
+ });
+}
+const signedEuro=v=>Number.isFinite(v)?(Math.abs(v)<.005?0:v).toLocaleString("de-AT",{style:"currency",currency:"EUR",minimumFractionDigits:2,maximumFractionDigits:2,signDisplay:"always"}):"–";
+function appendActualDetails(card,chosen,today){
+ const detail=document.createElement("details");detail.className="actual-details";
+ detail.innerHTML='<summary>Vermögensentwicklung je Jahr</summary><p class="meta">Sechs Sparplan-ETFs ohne ATX. Alle Beträge nominal in Euro, vor persönlichen Steuern. Die geldgewichtete Rendite berücksichtigt die Zeitpunkte der Einzahlungen und gilt für den jeweiligen Zeitraum, nicht hochgerechnet auf ein volles Jahr.</p>';
+ const currentYear=Number(today.slice(0,4));
+ const rows=loading||loadError||today<="2027-01-01"?[]:chosen.filter(y=>y<=currentYear).flatMap(y=>{
+   const g=estimateGroup(assets,payload.etfs,y<currentYear?y+"-12-31":today);
+   if(g.error)return [{year:y,error:g.error}];
+   return actualYears(g,[y]);
+ });
+ if(!rows.length){
+   const note=document.createElement("p");note.className="meta";
+   note.textContent=loading?"Kurse werden geladen …":loadError?"Kursdaten fehlen.":"Verfügbar ab den ersten gemeinsamen Schlusskursen des ausgewählten Jahres.";
+   detail.appendChild(note);
+ }
+ for(const r of rows){
+   const box=document.createElement("section");box.className="actual-year";
+   const fmt=v=>Number.isFinite(v)?fullEuro(v):"–";
+   box.innerHTML='<h3>'+r.year+(r.date?' · Stand '+shortDate(r.date):'')+'</h3>';
+   if(r.error){const note=document.createElement("p");note.className="meta";note.textContent=r.error;box.appendChild(note);}
+   else{
+     for(const [label,val] of [["Anfangswert",fmt(r.start)],["Netto-Einzahlungen",fmt(r.paid)],["Wertzuwachs",signedEuro(r.growth)],["Endwert",fmt(r.value)],["Geldgewichtete Rendite",pct(r.rate)]]){
+       const cell=document.createElement("div");cell.className="actual-cell";cell.innerHTML=label+'<strong>'+val+'</strong>';box.appendChild(cell);
+     }
+     const note=document.createElement("p");note.className="meta";
+     note.textContent=r.estimated?"Einzahlungen teilweise geschätzt · Quartalsabgleich ausstehend.":"Erfasste Einzahlungen bestätigt · Wert anhand der Schlusskurse.";
+     if(r.rate===null)note.textContent+=" Rendite mangels vollständiger oder eindeutiger Zahlungsdaten nicht berechenbar.";
+     box.appendChild(note);
+   }
+   detail.appendChild(box);
+ }
+ card.appendChild(detail);
+}
+function showTargetGap(card,g){
+ const difference=g.value-g.plan,rounded=Math.round(difference*100)/100;
+ const line=document.createElement("div");line.className="target-gap"+(rounded>0?" positive":rounded<0?" negative":"");
+ line.textContent=rounded===0?"Auf Soll (0,00 €)":fullEuro(Math.abs(rounded))+(rounded>0?" über Soll":" unter Soll");
+ line.title="Geschätzter Depotwert minus Prognosewert am gleichen Kursdatum.";
+ card.querySelector(".total-period").after(line);
 }
 
 function showEstimate(card,a,recent,today,ds){
@@ -536,6 +625,7 @@ function showEstimate(card,a,recent,today,ds){
  value.classList.add("estimate");
  value.textContent=fullEuro(g.value);
  period.textContent="Stand "+shortDate(g.date)+(stale?" · Kurse verspätet":"");
+ if(a.isPortfolio)showTargetGap(card,g);
  const data=g.history.filter(p=>p.date>"2027-01-01"&&p.date.startsWith(recent+"-")).map(p=>({...p,x:calendarDay(p.date)}));
  if(recent===2027&&data.length)data.unshift({x:1,date:"2027-01-01",y:yearStart(a,2027)});
  if(data.length)ds.push({label:"Depotwert "+recent,isEstimate:true,data,borderColor:"#18735f",backgroundColor:"#18735f",borderWidth:2,pointRadius:ctx=>ctx.dataIndex===data.length-1?3:0,pointHoverRadius:4,tension:0,order:-1});
@@ -569,6 +659,7 @@ function chartAsset(a,chosen){
     b.onclick=()=>{const visible=!chart.isDatasetVisible(2*i);chart.setDatasetVisibility(2*i,visible);chart.setDatasetVisibility(2*i+1,visible);if(y===recent&&ds.at(-1).isEstimate)chart.setDatasetVisibility(ds.length-1,visible);b.setAttribute("aria-pressed",String(visible));chart.update()};
     card.querySelector(".year-legend").appendChild(b);
   });
+  if(a.isPortfolio)appendActualDetails(card,chosen,today);
 }
 const breakdownColors=["#9b9184","#234f63","#607d44"];
 const decimalPct=v=>v===null?"–":v.toLocaleString("de-AT",{minimumFractionDigits:1,maximumFractionDigits:1})+" %";
