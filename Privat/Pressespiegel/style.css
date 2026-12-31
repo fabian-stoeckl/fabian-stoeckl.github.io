@@ -256,3 +256,7 @@ body.preferences-view .topline #profile-toggle{display:none!important}
 .feedback-suggestions-private{display:flex;flex-wrap:wrap;gap:7px;flex:1 1 100%;width:100%;border-top:1px solid var(--line);padding-top:9px;margin-top:3px}
 .feedback-suggestions-private .small{flex:1 1 100%;width:100%;margin:0 0 4px}
 .feedback-suggestions-private button{max-width:100%;white-space:normal;text-align:left}
+
+.eyebrow.regular-column{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.025em;text-transform:none;border-bottom:2px solid currentColor;padding-bottom:2px}
+
+#articles article,.lead-grid article{overflow-wrap:anywhere}

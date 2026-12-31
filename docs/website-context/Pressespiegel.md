@@ -1,7 +1,7 @@
 <!-- website-area: {"name": "Pressespiegel", "paths": ["Privat/Pressespiegel/"]} -->
 # Bereichsprotokoll: Pressespiegel
 
-**Stand:** 25.12.2026
+**Stand:** 31.12.2026
 
 Eigenständige neue Zeitung: `Privat/Pressespiegel/`. Die vertraute klassische V3-Oberfläche wird bewusst als Grundlage kopiert: Papierfarben, Typografie, die Tabs „Heute wichtig“/„Vertiefungen“, Bewertungen und Schnellgründe, stets offenes Freitextfeedback mit Formulierungsvorschlägen, eigene Präferenzseite.
 
@@ -168,3 +168,9 @@ Eigenständige neue Zeitung: `Privat/Pressespiegel/`. Die vertraute klassische V
 
 - [PR #420](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/420) nach erfolgreichen Prüfungen des Commits `ecea58b8b2e0b7705ae05216dfdc68f31ffde823` zusammengeführt. Website-Build, Kontextprüfung, redaktionelle Tests, Feedback- und Browsertests sowie Publikationsprüfung erfolgreich.
 - Prompt und Protokoll auf `main` bei `7264120723c425b2da859b1b477260de8ecbf963` vollständig mit dem geprüften Stand verglichen. Damit ist die Regel für die nächste Recherche verfügbar. Beide Dateien sind vom Pages-Build ausgeschlossen. Keine Änderung der Live-Ansicht und keine separate Freigabe nötig. Die tatsächliche Auswahl lässt sich erst nach der nächsten Recherche im privaten Dossier beurteilen. Abschluss-PR und Prüfungen dieser Nachpflege siehe GitHub-PR-Metadaten.
+
+## 31.12.2026 – Handelsblatt-Kolumnen zuerst
+
+- Entwurf auf `pressespiegel/kolumnen-20261231`, Rücknahmebasis `94b345af552ad14ca3992cd7f4e288c8dedbb890`. Bestätigte Folgen von „Lars Felds Ordnungsruf“ und „Der Chefökonom“ stehen am Anfang der Vertiefungen mit unterstrichenem Reihennamen. Keine leeren Plätze, keine Hochstufung bloßer Erwähnungen.
+- app.js, style.css und index.html im Pressespiegel sowie services/morgenzeitung-neu/RECHERCHE.md. Quellenfeld für künftige Ausgaben und Original-URLs für vorhandene Folgen. Keine Ausgabedateien oder Bewertungs-IDs geändert.
+- Lokaler Browsertest 390/1280 px mit 26., 27., 30. und 31.12. (Reihenfolge, Links, IDs, Überlauf). Vorschau als HTML-Auszug vom 26./27.12. Freigabe, vollständige CI, Veröffentlichung und Live-Prüfung offen.
