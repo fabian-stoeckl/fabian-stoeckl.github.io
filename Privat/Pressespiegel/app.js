@@ -61,6 +61,17 @@ function githubRating(a,section='Vertiefungen') {
   wrapper.append(reason);details.append(wrapper);box.append(details);
   return box;
 }
+// Identify the series, not articles mentioning or interviewing the authors.
+function regularColumn(a){
+  const u=new URL(a.url);
+  if(!/^(www\.)?handelsblatt\.com$/.test(u.hostname))return '';
+  if(a.source==='Handelsblatt – Lars Felds Ordnungsruf')return 'Lars Felds Ordnungsruf';
+  if(a.source==='Handelsblatt – Der Chefökonom')return 'Der Chefökonom';
+  const slug=u.pathname.toLowerCase();
+  if(/\/lars-felds-ordnungsruf[-/]/.test(slug)||slug.endsWith('/100279359.html'))return 'Lars Felds Ordnungsruf';
+  if(/\/der-chefoekonom[-/]/.test(slug))return 'Der Chefökonom';
+  return '';
+}
 function article(a,index,section='Vertiefungen'){
   const isHeadline=section==='Heute wichtig';
   const isNewPerspective=!isHeadline&&typeof a.new_perspective==='string'&&a.new_perspective.trim().length>0;
@@ -70,7 +81,12 @@ function article(a,index,section='Vertiefungen'){
   node.dataset.section=section;
   const intro=el('div');
   intro.append(el('span',isHeadline?'NACHRICHT':(isNewPerspective?'UNGEWÖHNLICHER BLICKWINKEL':(a.treat?'DAS ZUCKERL':a.topic)),'eyebrow'));
-  const details=[a.source];
+  const column=!isHeadline&&regularColumn(a);
+  if(column){
+    intro.firstChild.textContent=column;
+    intro.firstChild.classList.add('regular-column');
+  }
+  const details=[column && a.source===`Handelsblatt – ${column}`?'Handelsblatt':a.source];
   if(!isHeadline&&a.kind)details.push(a.kind);
   details.push(fmt(a.published_at));
   if(a.paywall)details.push('Paywall');
@@ -157,9 +173,11 @@ function render(){
   // Only editorially flagged, source-verified unusual angles appear in "Neues".
   // Keep them in visibleArticles, exactly once, with original IDs and the
   // existing "Vertiefungen" rating/feedback pipeline.
-  const standard=readerState.visibleArticles.filter(a=>!a.new_perspective);
-  const unusual=readerState.visibleArticles.filter(a=>a.new_perspective);
-  standard.forEach((a,i)=>(i<3&&!a.treat?lead:rest).append(article(a,i)));
+  const columns=readerState.visibleArticles.filter(regularColumn);
+  const others=readerState.visibleArticles.filter(a=>!regularColumn(a));
+  const standard=columns.concat(others.filter(a=>!a.new_perspective));
+  const unusual=others.filter(a=>a.new_perspective);
+  standard.forEach((a,i)=>(i<3&&(!a.treat||regularColumn(a))?lead:rest).append(article(a,i)));
   $('articles').append(lead,rest);
   if(unusual.length){
     const section=el('section',undefined,'new-perspectives');

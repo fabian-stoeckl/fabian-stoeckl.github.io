@@ -32,7 +32,7 @@ Prüfe bei jeder Recherche für „Vertiefungen“ beide Handelsblatt-Kolumnen e
 - Lars Feld – „Lars Felds Ordnungsruf“
 - Bert Rürup – „Der Chefökonom“
 
-Gleiche die Fundstücke anhand von Autor, Originaldatum, Titel und kanonischer URL mit bisherigen Ausgaben ab. Nimm jede neue, noch nicht berücksichtigte Folge grundsätzlich in die nächste Ausgabe unter „Vertiefungen“ auf. Kennzeichne sie als Meinungsbeitrag und trenne die These des Autors von belegten Tatsachen. Die bestehenden Regeln zu Quellenzugriff, Belegtiefe und Dopplungen gelten weiter. Fehlt eine neue Folge, entfällt der Eintrag. Halte im privaten Tagesdossier je Reihe den letzten geprüften Beitrag oder einen erfolglosen Suchversuch fest und begründe kurz, falls du eine gefundene neue Folge zurückstellst.
+Gleiche die Fundstücke anhand von Autor, Originaldatum, Titel und kanonischer URL mit bisherigen Ausgaben ab. Nimm jede neue, noch nicht berücksichtigte Folge grundsätzlich in die nächste Ausgabe unter „Vertiefungen“ auf. Setze diese Folgen in der Artikelliste an den Anfang, vor die übrigen Vertiefungen. Verwende für bestätigte Folgen im Feld `source` genau `Handelsblatt – Lars Felds Ordnungsruf` bzw. `Handelsblatt – Der Chefökonom`, damit die Anzeige auch bei wechselnden URL-Formaten stimmt. Kennzeichne sie als Meinungsbeitrag und trenne die These des Autors von belegten Tatsachen. Die bestehenden Regeln zu Quellenzugriff, Belegtiefe und Dopplungen gelten weiter. Fehlt eine neue Folge, entfällt der Eintrag. Halte im privaten Tagesdossier je Reihe den letzten geprüften Beitrag oder einen erfolglosen Suchversuch fest und begründe kurz, falls du eine gefundene neue Folge zurückstellst.
 
 ## Auswahl ohne Paywall-Verzerrung
 
