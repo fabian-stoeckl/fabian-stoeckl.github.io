@@ -109,6 +109,27 @@ nav.view-switch button{padding:11px 2px}
 @media(max-width:369px){
  nav.view-switch button{font-size:11px}
 }
+ .comparison,.milestones{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;font-variant-numeric:tabular-nums}
+.comparison summary{cursor:pointer;color:var(--link);font-size:14px;font-weight:700}
+.comparison p,.milestones p{font-size:12px;line-height:1.55;color:var(--muted);margin:10px 0}
+.comparison .compare-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;border-bottom:1px solid var(--line);padding:11px 0;font-size:14px}
+.compare-row small{flex-basis:100%;font-size:12px;color:var(--muted)}
+.compare-row:first-of-type{color:#20564a}
+.milestones h3{margin:0;font-size:16px}
+.mile-row{display:grid;grid-template-columns:1.1fr repeat(3,1fr);align-items:center;font-size:13px;border-bottom:1px solid var(--line)}
+.mile-row>*{padding:10px;text-align:right}
+.mile-row strong{text-align:left}
+.mile-row b{background:#e8eff2;color:#234f63}
+.mile-row.headings{color:var(--muted);font-size:12px}
+@media(max-width:680px){
+ .mile-row.headings{display:none}
+ .mile-row{grid-template-columns:1fr 1fr;padding:8px 0;gap:4px}
+ .mile-row>*{padding:4px;font-size:12px}
+ .mile-row strong{font-size:15px;grid-row:1;grid-column:1;align-self:center}
+ .mile-row b{grid-row:1;grid-column:2;border-radius:6px}
+ .mile-row span:first-of-type{text-align:left}
+ .mile-row [data-label]::before{content:attr(data-label);display:block;font-size:11px;margin-bottom:3px;color:var(--muted)}
+}
 </style>
 </head>
 <body><main class="wrap">
@@ -143,7 +164,7 @@ nav.view-switch button{padding:11px 2px}
 <div class="card"><div class="head"><div><h2>Sparplan gesamt · 2027–2051</h2><div class="meta">1.000 € monatlich · ohne ATX</div></div></div>
 
 <p class="group-note" style="margin:0 0 12px">Im pessimistischen Szenario liegt die Rendite jedes ETF 3 Prozentpunkte unter der Basisannahme, im optimistischen 3 Punkte darüber. Die Sparraten bleiben nominal gleich. Persönliche Steuern und Umschichtungen sind nicht eingerechnet.</p>
-<div id="longSummary" class="long-summary"></div><div class="chart long-chart"><canvas id="longCanvas"></canvas></div><div class="long-detail"><h3>Dein Sparplan</h3><p class="group-note" id="longSparplan" style="margin:0 0 12px"></p><table class="weights"><thead><tr><th scope="col">ETF</th><th scope="col">Monatlich</th><th scope="col">Anteil</th><th scope="col">Rendite p.a.</th></tr></thead><tbody id="longSavingsRows"></tbody></table><p class="meta">Für den Durchschnitt gewichten wir die Renditeannahmen nach der monatlichen Sparrate je ETF. Für die Prognose berechnen wir jeden ETF einzeln und addieren die Werte. Wachsen einzelne ETFs schneller, steigt ihr Anteil am Depot.</p></div><div class="long-detail">
+<div id="longSummary" class="long-summary"></div><div class="chart long-chart"><canvas id="longCanvas"></canvas></div><section id="milestones" class="milestones"></section><div class="long-detail"><h3>Dein Sparplan</h3><p class="group-note" id="longSparplan" style="margin:0 0 12px"></p><table class="weights"><thead><tr><th scope="col">ETF</th><th scope="col">Monatlich</th><th scope="col">Anteil</th><th scope="col">Rendite p.a.</th></tr></thead><tbody id="longSavingsRows"></tbody></table><p class="meta">Für den Durchschnitt gewichten wir die Renditeannahmen nach der monatlichen Sparrate je ETF. Für die Prognose berechnen wir jeden ETF einzeln und addieren die Werte. Wachsen einzelne ETFs schneller, steigt ihr Anteil am Depot.</p></div><div class="long-detail">
 <h3>Erwartete Jahresrendite im Basisszenario</h3>
 <p class="meta">Die durchgezogene Linie zeigt die erwartete Rendite des Bestands am 1. Jänner. Die Depot-Prognose berücksichtigt zusätzlich, wie sich die ETF-Anteile durch die Sparraten im Jahresverlauf ändern. Die gestrichelte Linie zeigt den festen Sparplandurchschnitt. Beide Angaben sind nominal.</p>
 <div class="chart" style="height:245px"><canvas id="returnCanvas" role="img" aria-label="Erwartete Jahresrendite und Sparplanvergleich 2027 bis 2051"></canvas></div>
@@ -564,6 +585,77 @@ function actualYears(g,chosen){
  });
 }
 const signedEuro=v=>Number.isFinite(v)?(Math.abs(v)<.005?0:v).toLocaleString("de-AT",{style:"currency",currency:"EUR",minimumFractionDigits:2,maximumFractionDigits:2,signDisplay:"always"}):"–";
+const comparisonFunds=[["MSCI World","EUNL.DE"],["MSCI ACWI IMI","SPYI.DE"]];
+function compareFunds(g,quotes=[]){
+ if(g.error)return {error:g.error};
+ if(!g.date||g.date<="2027-01-01")return {error:"Ab dem ersten gemeinsamen Schlusskurs 2027 verfügbar."};
+ const prices=comparisonFunds.map(([,ticker])=>new Map(Object.values(quotes.find(q=>q.ticker===ticker)?.series||{}).flat()
+   .filter(p=>Number.isFinite(p.price)&&p.price>0).map(p=>[p.date,p.price])));
+ const point=g.history.findLast(p=>p.date>"2027-01-01"&&p.date<=g.date&&prices.every(m=>m.has(p.date)));
+ if(!point)return {error:"Noch kein gemeinsamer Schlusskurs für das Depot und beide Vergleichs-ETFs."};
+ const flows=g.cashFlows.filter(f=>f.date<=point.date);
+ if(flows.some(f=>!Number.isFinite(f.amount)))return {error:"Für den Vergleich fehlt ein Zahlungsbetrag."};
+ const rows=[];
+ for(const [i,[name,ticker]] of comparisonFunds.entries()){
+   const m=prices[i],base="2026-12-30";
+   let units=0;
+   for(const f of [{date:base,amount:yearStart(totalAsset,2027)},...flows]){
+     if(!m.has(f.date))return {error:ticker+" · Kurs vom "+shortDate(f.date)+" fehlt."};
+     units+=f.amount/m.get(f.date);
+   }
+   const value=units*m.get(point.date);
+   rows.push({name,ticker,value,gap:point.y-value});
+ }
+ return {date:point.date,value:point.y,rows,estimated:flows.some(f=>!f.confirmed),lag:point.date<g.date||quotes.some(q=>q.stale)};
+}
+function comparisonHTML(result){
+ let html='<summary>Vergleich mit MSCI World und ACWI IMI</summary>';
+ if(result.error)return html+'<p>'+result.error+'</p>';
+ const row=(name,value,note)=>'<div class="compare-row"><strong>'+name+'</strong><strong>'+fullEuro(value)+'</strong><small>'+note+'</small></div>';
+ html+='<p>Seit 01.01.2027 · Stand '+shortDate(result.date)+(result.lag?' · Vergleichskurse verzögert':'')+'</p>';
+ html+=row("Dein Sparplan",result.value,result.estimated?"Einzahlungen teilweise geschätzt":"Sechs ETFs ohne ATX");
+ for(const r of result.rows){
+   const diff=(Math.round(result.value*100)-Math.round(r.value*100))/100;
+   html+=row(r.name,r.value,r.ticker+' · '+(diff===0?'Gleichstand':'Dein Depot liegt '+fullEuro(Math.abs(diff))+(diff>0?' darüber':' darunter')));
+ }
+ return html+'<p>Gleicher Startwert ohne ATX, gleiche Zahlungen an denselben Tagen. Vergleich über zwei ETFs zu bereinigten Xetra-Schlusskursen in Euro, mit Bruchstücken und ohne persönliche Steuern. Startkurs vom 30.12.2026. Bestätigte Käufe ersetzen die Schätzungen.</p>';
+}
+function appendComparison(card,year,today){
+ const panel=document.createElement("details");panel.className="comparison";
+ const end=today<year+"-12-31"?today:year+"-12-31";
+ const result=loading||loadError?{error:loading?"Kurse werden geladen …":"Kursdaten fehlen."}:
+   end<="2027-01-01"?{error:"Ab dem ersten gemeinsamen Schlusskurs 2027 verfügbar."}:
+   compareFunds(estimateGroup(assets,payload.etfs,end),payload.benchmarks);
+ panel.innerHTML=comparisonHTML(result);
+ card.appendChild(panel);
+}
+const goals=[50000,100000,250000,500000,1000000];
+function milestoneDates(offset,inflation){
+ const funds=assets.map(a=>({...a,rate:a.rate+offset}));
+ const dates=goals.map(()=>null);
+ let next=0;
+ for(let y=2027;y<=2051;y++){
+   for(let m=1;m<=12;m++){
+     const last=Date.UTC(y,m,0),elapsed=(last-Date.UTC(y,0,1))/DAY+1;
+     const nominal=funds.reduce((v,a)=>v+valueAt(a,y,elapsed),0);
+     const value=nominal/Math.pow(1+inflation,y-2027+elapsed/daysInYear(y));
+     while(next<goals.length&&value>=goals[next])dates[next++]=asDate(last);
+     if(next===goals.length)return dates;
+   }
+ }
+ return dates;
+}
+function milestoneHTML(inflation){
+ const dates=scenarios.map(sc=>milestoneDates(sc.offset,inflation));
+ const month=d=>d?d.slice(5,7)+"/"+d.slice(0,4):"–";
+ const lines=goals.map((goal,i)=>'<div class="mile-row"><strong>'+euro(goal)+'</strong>'+scenarios.map((sc,j)=>{
+    const tag=j===1?"b":"span";
+    return '<'+tag+' data-label="'+sc.name+'">'+month(dates[j][i])+'</'+tag+'>';
+ }).join("")+'</div>').join("");
+ return '<h3>Vermögensmeilensteine</h3><p>Erstes Monatsende, an dem das Ziel erreicht wird · '+(inflation?"Kaufkraft 2027 bei "+decimalPct(inflation*100)+" Inflation":"nominal")+' · ohne ATX</p>'+
+ '<div class="mile-row headings"><strong>Ziel</strong><span>Pessimistisch</span><b>Basis</b><span>Optimistisch</span></div>'+lines+
+ '<p>– bedeutet, dass das Modell den Betrag bis Ende 2051 nicht erreicht. Die Termine sind Schätzungen.</p>';
+}
 function appendActualDetails(card,chosen,today){
  const detail=document.createElement("details");detail.className="actual-details";
  detail.innerHTML='<summary>Vermögensentwicklung je Jahr</summary><p class="meta">Sechs Sparplan-ETFs ohne ATX. Alle Beträge nominal in Euro, vor persönlichen Steuern. Die geldgewichtete Rendite berücksichtigt die Zeitpunkte der Einzahlungen und gilt für den jeweiligen Zeitraum, nicht hochgerechnet auf ein volles Jahr.</p>';
@@ -659,7 +751,7 @@ function chartAsset(a,chosen){
     b.onclick=()=>{const visible=!chart.isDatasetVisible(2*i);chart.setDatasetVisibility(2*i,visible);chart.setDatasetVisibility(2*i+1,visible);if(y===recent&&ds.at(-1).isEstimate)chart.setDatasetVisibility(ds.length-1,visible);b.setAttribute("aria-pressed",String(visible));chart.update()};
     card.querySelector(".year-legend").appendChild(b);
   });
-  if(a.isPortfolio)appendActualDetails(card,chosen,today);
+  if(a.isPortfolio){appendActualDetails(card,chosen,today);if(!inPercent)appendComparison(card,recent,today);}
 }
 const breakdownColors=["#9b9184","#234f63","#607d44"];
 const decimalPct=v=>v===null?"–":v.toLocaleString("de-AT",{minimumFractionDigits:1,maximumFractionDigits:1})+" %";
@@ -683,6 +775,7 @@ function renderLong(){
   }).join("");
  }
  document.getElementById("longSummary").innerHTML=cards(series);
+ document.getElementById("milestones").innerHTML=milestoneHTML(inflation);
  document.getElementById("longSparplan").textContent="Monatliche Aufteilung und nominale Renditeannahmen im Basisszenario";
  document.getElementById("longSavingsRows").innerHTML=assets.map(a=>'<tr><th scope="row">'+a.short+'</th><td>'+euro(a.monthly)+'</td><td>'+decimalPct(savingsWeights[a.ticker]*100)+'</td><td>'+ (a.rate*100).toLocaleString("de-AT",{minimumFractionDigits:2,maximumFractionDigits:2})+' %</td></tr>').join("")+'<tr><th scope="row">Gesamt</th><td>'+euro(totalAsset.monthly)+'</td><td>100 %</td><td>'+ (totalAsset.rate*100).toLocaleString("de-AT",{minimumFractionDigits:2,maximumFractionDigits:2})+' %</td></tr>';
  document.getElementById("longBreakdownNote").textContent=mode==="real"?"Basisszenario, in Kaufkraft von 2027. Einzahlungen werden zum jeweiligen Zahlungsdatum inflationsbereinigt; Wertzuwachs ist die verbleibende Differenz. Die obere Linie zeigt den gesamten erwarteten Depotwert. Ohne ATX.":"Basisszenario, nominal in Euro. Die obere Linie zeigt den gesamten erwarteten Depotwert. Ohne ATX.";

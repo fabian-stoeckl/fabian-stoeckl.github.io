@@ -1,7 +1,7 @@
 const fs=require('fs'),assert=require('node:assert/strict');
 const html=fs.readFileSync('Privat/ETFs/index.html','utf8');
 const source=html.slice(html.indexOf('function pct('),html.indexOf('function clearCharts()'));
-const o=new Function(source+';return {actualYears,periodMoneyReturn,estimateGroup,openingUnits,initialETFs,savingsWeights,expectedRates,assetConfig,assets,totalAsset,depositDates,yearStart,valueAt,endValue,forecastRows,forecastReturns,daysInYear,expectedAnnualReturn,breakdown,modelWeights,modelElapsed,longProjection,longBreakdown,longBreakdownSeries,returnSeries,moneyRate};')();
+const o=new Function(source+';return {compareFunds,milestoneDates,goals,actualYears,periodMoneyReturn,estimateGroup,openingUnits,initialETFs,savingsWeights,expectedRates,assetConfig,assets,totalAsset,depositDates,yearStart,valueAt,endValue,forecastRows,forecastReturns,daysInYear,expectedAnnualReturn,breakdown,modelWeights,modelElapsed,longProjection,longBreakdown,longBreakdownSeries,returnSeries,moneyRate};')();
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,a+' != '+b);
 assert.deepEqual(o.initialETFs,JSON.parse(fs.readFileSync('Privat/ETFs/etfs.json','utf8')));
 assert.equal(o.assets.length,6);
@@ -148,3 +148,24 @@ const [skipped]=o.actualYears(o.estimateGroup(o.assets,fullSample,'2027-01-05',c
 close(skipped.paid,660);assert.equal(skipped.estimated,false);
 assert.deepEqual(o.actualYears(o.estimateGroup(o.assets,fullSample,'2026-12-31'),[2027]),[]);
 console.log('PASS actual annual cash flow breakdown, estimated and reconciled contributions, money-weighted returns');
+
+{
+ const prices=['EUNL.DE','SPYI.DE'].map((ticker,i)=>({ticker,series:{2026:[{date:'2026-12-30',price:100}],2027:[{date:'2027-01-04',price:110},{date:'2027-01-05',price:120+i}]}}));
+ const a={date:'2027-01-05',history:[{date:'2027-01-04',y:34000},{date:'2027-01-05',y:37000}],cashFlows:[{date:'2027-01-04',amount:650},{date:'2027-01-05',amount:350,confirmed:true}]};
+ const r=o.compareFunds(a,prices);
+ close(r.rows[0].value,(30818.56/100+650/110)*120+350);
+ close(r.rows[1].gap,37000-(30818.56/100+650/110+350/121)*121);
+ assert.ok(o.compareFunds({...a,cashFlows:[{date:'2027-01-04',amount:null}]},prices).error);
+ prices[1].series[2027].pop();
+ const lag=o.compareFunds(a,prices);
+ assert.equal(lag.date,'2027-01-04');close(lag.rows[0].value,30818.56*1.1+650);
+ prices[0].series[2026]=[];assert.ok(o.compareFunds(a,prices).error);
+ for(const offset of [-.03,0,.03])for(const inflation of [0,.015,.02,.025]){
+   const dates=o.milestoneDates(offset,inflation), annual=o.longProjection(offset,false,inflation);
+   o.goals.forEach((goal,i)=>{
+     const first=annual.find(p=>p.value>=goal);
+     assert.equal(dates[i]?.slice(0,4),first?String(first.year-1):undefined);
+   });
+ }
+ console.log('PASS matching benchmark cash flows, missing prices and milestone years');
+}

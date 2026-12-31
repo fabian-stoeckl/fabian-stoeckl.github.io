@@ -61,6 +61,8 @@ class UpdateTests(unittest.TestCase):
      with patch.object(u,'CONFIG',config),patch.object(u,'OUT',out),patch.object(u,'FX_PAIRS',[]),patch.object(u,'expected_etf_date',return_value=expected),patch.object(u,'xetra_session_closes',return_value=[]),patch.object(u,'fetch',**fetch_args),redirect_stdout(log):
       self.assertEqual(u.main(),code)
      saved=json.loads(out.read_text())
+     self.assertEqual([x['ticker'] for x in saved['benchmarks']],['EUNL.DE','SPYI.DE'])
+     self.assertEqual(len(saved['etfs']),1)
      self.assertEqual(saved['etfs'][0]['series'],series)
      self.assertIn('update_error',saved['etfs'][0])
      self.assertEqual(saved['last_successful_update_at'],'previous-success')
