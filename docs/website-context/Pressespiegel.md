@@ -174,3 +174,9 @@ Eigenständige neue Zeitung: `Privat/Pressespiegel/`. Die vertraute klassische V
 - Entwurf auf `pressespiegel/kolumnen-20261231`, Rücknahmebasis `94b345af552ad14ca3992cd7f4e288c8dedbb890`. Bestätigte Folgen von „Lars Felds Ordnungsruf“ und „Der Chefökonom“ stehen am Anfang der Vertiefungen mit unterstrichenem Reihennamen. Keine leeren Plätze, keine Hochstufung bloßer Erwähnungen.
 - app.js, style.css und index.html im Pressespiegel sowie services/morgenzeitung-neu/RECHERCHE.md. Quellenfeld für künftige Ausgaben und Original-URLs für vorhandene Folgen. Keine Ausgabedateien oder Bewertungs-IDs geändert.
 - Lokaler Browsertest 390/1280 px mit 26., 27., 30. und 31.12. (Reihenfolge, Links, IDs, Überlauf). Vorschau als HTML-Auszug vom 26./27.12. Freigabe, vollständige CI, Veröffentlichung und Live-Prüfung offen.
+
+### Abschluss der Kolumnenanzeige am 31.12.2026
+
+- HTML-Vorschau freigegeben. PR #448 mit geprüftem Stand `20cf7c1f0bc346f839e64adffd8f12f07edb78e9` nach erfolgreichen PR-Prüfungen zusammengeführt. GitHub Pages hat `ab0dd25e0d0a772db62d03d52a8d9f21300d5f5e` veröffentlicht (Lauf 53022486752).
+- HTTPS-Abruf von HTML, CSS und App mit dem getesteten Stand abgeglichen. Der direkte Chromium-Abruf lieferte ERR_EMPTY_RESPONSE. Die per HTTPS geladenen Produktionsdateien wurden deshalb lokal in Chromium bei 390 und 1280 px geprüft. 26.12. beide Reihen, 27.12. Rürup zuerst, 30.12. Feld zuerst, 31.12. keine Reihenmarkierung. Links, Artikel-IDs und Breiten geprüft. Die Verwendung des Quellenfelds für künftige Folgen zeigt sich erst in neuen Ausgaben.
+- Nur Protokollnachtrag. Prüfungen und Merge dieses Nachtrags siehe PR-Metadaten.
