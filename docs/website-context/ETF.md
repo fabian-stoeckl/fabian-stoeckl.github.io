@@ -1,7 +1,7 @@
 <!-- website-area: {"name": "ETF", "paths": ["Privat/ETFs/", "Privat/etfs/"]} -->
 # Bereichsprotokoll: ETF
 
-**Stand:** 30.12.2026. **Status:** Jahresprognose veröffentlicht, ein laufender Depotwert je Karte und stabiles Menü veröffentlicht.
+**Stand:** 31.12.2026. **Status:** Gesamtübersicht zuerst, Soll-Abweichung und jährliche Vermögensentwicklung veröffentlicht; bisherige Prognose und stabiles Menü bleiben erhalten.
 
 ## Geltungsbereich
 
@@ -294,3 +294,10 @@ Quelle: ältere Chats insbesondere 02.–07.10.2026 über Personal Context; tech
 - Branch etf-portfolio-overview, Rücknahmebasis 42b02f904818e8b3704a928578790cf505a29097. Die Gesamtkarte steht vor den sechs Einzel-ETFs in Performance und Prognose. In der Euro-Prognose zeigt sie die Differenz zwischen geschätztem Depotwert und Soll am selben Schlusskurstag. Kein Sollvergleich bei fehlenden Kursen oder vor dem ersten neuen Kurs.
 - Aufklappbare Jahresdetails in der Gesamtkarte: Anfangswert, Netto-Einzahlungen, Wertzuwachs, Endwert und effektive geldgewichtete Rendite für den gemessenen Zeitraum (nicht annualisiert). Schätzung aus bereits vorhandenen Kursen und Kaufannahmen. Bestätigte Monatsbuchungen ersetzen Schätzungen; optionaler tatsächlicher Zahlungsbetrag je bestätigter Ausführung ermöglicht die exakte Cashflow-Berechnung. Bei fehlendem Betrag weiterhin Schätzung, bei fehlenden/eindeutig nicht bestimmbaren Zahlungsdaten keine Rendite. Keine neuen Transaktionsdaten veröffentlicht. ATX ausgeschlossen; Steuern bleiben außen vor. Keine Änderung der Kursdaten, Sparplangewichte, Modelle oder Menüoptionen.
 - Dateien: Privat/ETFs/index.html, tests/forecast.test.cjs, tests/charts.test.cjs und dieses Protokoll. Lokale ETF-Modell-, Kontext- und Routentests bestanden; Chromium-Browsertests bei sechs Breiten (320–1440 px), zusätzlicher vollständiger simulierte Kaufverlauf bei 320/390/1440 px mit Sollvergleich und Jahresdetails. Interaktive Vorschau mit ausdrücklich simulierten Kursen zum 30.06.2027. Jekyll lokal nicht verfügbar; vollständiger CI-Build, Freigabe, Veröffentlichung und Live-Prüfung ausstehend.
+
+
+## 31.12.2026 – Gesamtübersicht veröffentlicht und live geprüft
+
+- [PR #444](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/pull/444) mit Head 308a592f452d4dd5feb0141b597a381b0b02fb25 nach ausdrücklicher Freigabe um 17:27 MEZ und erfolgreichen Tests zusammengeführt; Merge 3fb33cbae7daaf5b4d17f022b279aba249af495f. Rücknahme über Revert von #444. [Verify site](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52999361411), [Pressespiegel gate](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52999361506) sowie Verify site 52999346324 erfolgreich.
+- [Pages](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52999628780) und [Live-Monitor](https://github.com/fabian-stoeckl/fabian-stoeckl.github.io/actions/runs/52999630862) für den Merge erfolgreich. Öffentliche HTML-Datei am 31.12. um 17:29 MEZ per HTTPS bytegleich mit dem freigegebenen Stand; öffentliche HTML- und Kursdateien mit lokalem Chart.js in Chromium bei 390 und 1440 px geprüft. Gesamtkarte zuerst in Performance und Prognose, aufklappbare Jahresdetails, korrekter Hinweis vor ersten Kursen 2027, keine vorgetäuschte Soll-Abweichung, Euro/Prozent und 25 Jahre funktionsfähig, keine Seitenfehler oder Überläufe. Keine Prüfung auf physischem Gerät. Der positive Testfall mit Soll-Abweichung und Rendite wurde vorab mit simulierten Kursen geprüft.
+- Keine Änderung an Kursdaten, Sparraten oder bestehenden Prognoseannahmen, kein manueller Daten-Updater. Für den Quartalsabgleich werden neben Datum und Anteilen die tatsächlichen Kaufbeträge benötigt; keine Veröffentlichung neuer privater Transaktionsdaten ohne Freigabe. Reine Dokumentationsnachpflege auf docs-etf-live-444.
