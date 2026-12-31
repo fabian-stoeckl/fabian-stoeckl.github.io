@@ -34,6 +34,7 @@ const assert = require('assert');
     await page.goto('https://chart-test.invalid/');
     await page.waitForFunction(()=>!loading);
     await page.waitForSelector('.year-key');
+    assert.equal(await page.locator('#performanceView section').first().getAttribute('aria-labelledby'),'portfolioTitle');
     await page.waitForTimeout(800);
     const theme=await page.evaluate(()=>{
       const css=getComputedStyle(document.documentElement);
@@ -139,6 +140,11 @@ const assert = require('assert');
     assert.equal(await page.locator('#forecastView canvas').count(),8);
     assert.equal(await page.locator('nav.view-switch button').count(),3);
     assert.match(await page.locator('#forecastPortfolioGrid').innerText(),/Kaufkurs/);
+    assert.equal(await page.locator('#forecastView section').first().getAttribute('aria-labelledby'),'forecastPortfolioTitle');
+    assert.equal(await page.locator('#forecastPortfolioGrid .target-gap').count(),0);
+    await page.locator('.actual-details summary').click();
+    assert.match(await page.locator('.actual-details').innerText(),/Kaufkurs/);
+    await page.locator('.actual-details summary').click();
     assert.equal(await page.locator('#forecastExtraGrid .estimate').count(),1);
     assert.equal(await page.locator('.estimate details').count(),0);
     assert.ok(await page.evaluate(()=>charts.at(-1).data.datasets.at(-1).isEstimate));
@@ -308,5 +314,51 @@ const c=Chart.getChart(document.querySelector('#longBreakdownCanvas'));
   await before.locator('#forecastTab').click();
   assert.ok(await before.evaluate(()=>charts.every(c=>c.data.datasets[0].data.at(-1).date==='2027-12-31'&&c.getDatasetMeta(0).dataset.segments.every(s=>!s.style?.borderDash?.length))));
   await before.close();
+  // Valid simulated data: all modeled executions through June, plus common closing quote.
+  for(const width of [320,390,1440]){
+    const page=await browser.newPage({viewport:{width,height:900}});
+    const today='2027-06-30';
+    const validData={...data,years:[2026,2027],generated_at:today+'T16:00:00Z',etfs:config.map((e,i)=>({
+      ...e,status:'ok',lag_sessions:0,series:{2026:[{date:'2026-12-30',price:100+i}],2027:[]}
+    }))};
+    await page.clock.setFixedTime(new Date(today+'T16:00:00Z'));
+    await page.route('**/*',route=>{
+      const url=route.request().url();
+      if(url.includes('chart.umd'))return route.fulfill({contentType:'application/javascript',body:chart});
+      if(url.includes('etf_data.json'))return route.fulfill({contentType:'application/json',body:JSON.stringify(validData)});
+      return route.fulfill({contentType:'text/html',body:html});
+    });
+    const dates=['2027-01-04','2027-02-02','2027-03-02','2027-04-02','2027-05-03','2027-06-02',today];
+    validData.etfs.forEach((e,i)=>{
+      e.series[2026][0].price=[755.62,61.98,107.55,44.955,217.4,8.0,134.08][i];
+      e.series[2027]=dates.map((date,j)=>({date,price:e.series[2026][0].price*(1.015+.009*j)}));
+    });
+    const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    await page.goto('https://chart-test.invalid/');
+    await page.waitForFunction(()=>!loading);
+    await page.locator('#forecastTab').click();
+    assert.equal(await page.locator('#forecastPortfolioGrid .target-gap').count(),1);
+    assert.ok(await page.evaluate(()=>{
+      const g=estimateGroup(assets,payload.etfs,todayISO()),gap=document.querySelector('.target-gap');
+      return !g.error&&gap.textContent.includes(fullEuro(Math.abs(Math.round((g.value-g.plan)*100)/100)))&&gap.textContent.includes(g.value>g.plan?'über Soll':'unter Soll');
+    }));
+    assert.equal(await page.locator('.actual-details').getAttribute('open'),null);
+    await page.locator('.actual-details summary').click();
+    assert.match(await page.locator('.actual-details').innerText(),/Quartalsabgleich ausstehend/);
+    assert.match(await page.locator('.actual-details').innerText(),/6.000,00/);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    if(width===390||width===1440){
+      await page.locator('#forecastPortfolioGrid .card').screenshot({path:'artifacts/screenshots/etf-overview-expanded-'+width+'.png'});
+      await page.locator('.actual-details summary').click();
+      await page.evaluate(()=>scrollTo(0,0));
+      await page.screenshot({path:'artifacts/screenshots/etf-overview-'+width+'.png'});
+    }
+    await page.locator('#forecastPercent').click();
+    assert.equal(await page.locator('#forecastPortfolioGrid .target-gap').count(),0);
+    assert.equal(await page.locator('.actual-details').count(),1);
+    assert.deepEqual(errors,[]);
+    console.log('PASS '+width+'px portfolio first, real-value gap and expandable yearly breakdown');
+    await page.close();
+  }
   await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});
