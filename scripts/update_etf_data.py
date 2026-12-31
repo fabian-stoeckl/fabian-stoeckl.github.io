@@ -40,6 +40,9 @@ def fetch(ticker, is_fx=False):
         out[str(year)]=pts
     return out
 
+# Separate EUR comparison funds, never part of the savings allocation.
+BENCHMARKS = [{"ticker": "EUNL.DE"}, {"ticker": "SPYI.DE"}]
+
 FX_PAIRS = [
     ("USD", "US-Dollar", "EURUSD=X"),
     ("JPY", "Japanischer Yen", "EURJPY=X"),
@@ -115,10 +118,15 @@ def main():
                "xetra_session_closes": xetra_session_closes(now)}
     for group, configs, is_fx, target in [
         ("etfs", items, False, expected),
+        ("benchmarks", BENCHMARKS, False, expected),
         ("fx", [{"code": c, "name": n, "ticker": t, "quote_units": "foreign_per_eur", "performance_units": "eur_per_foreign"} for c,n,t in FX_PAIRS], True, expected_fx),
     ]:
         old = {e["ticker"]: e for e in previous.get(group, [])}
         payload[group] = [refresh_item(e, old.get(e["ticker"]), target, is_fx) for e in configs]
+    # An unavailable benchmark must not block publication of portfolio quotes.
+    for ref in payload["benchmarks"]:
+        if ref["stale"] or ref.get("update_error"):
+            print(f"::warning::{ref['ticker']}: Vergleichskurs {ref['last_price_date'] or 'fehlt'} · {ref.get('update_error', 'verspätet')}")
     all_items = payload["etfs"] + payload["fx"]
     # Apply the same grace period as the dashboard to retained valid data.
     # Keep fetch diagnostics, but fail only when usable data is missing or stale.
